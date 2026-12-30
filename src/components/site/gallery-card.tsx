@@ -34,7 +34,14 @@ export function GalleryCard({
             {!published ? "Coming soon" : aicss ? "React · Vue · Svelte" : recreated ? "React · Tailwind · Original build" : `${variants} variant${variants === 1 ? "" : "s"}${pro ? " · Pro" : ""}`}
           </p>
         </div>
-        {published && <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-(--muted-foreground) transition-colors group-hover:text-(--foreground)" />}
+        {published && (
+          <ArrowUpRight
+            size={15}
+            strokeWidth={1.5}
+            aria-hidden="true"
+            className="shrink-0 text-(--muted-foreground) transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)"
+          />
+        )}
       </div>
       <span className="sr-only">{description}</span>
     </>

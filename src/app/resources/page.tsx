@@ -31,7 +31,16 @@ export default function ResourcesPage() {
 
       <p className="mt-10 text-sm text-(--muted-foreground)">
         Curated by hand, with source attribution. Some resources are freemium — check the vendor
-        for current pricing and terms.
+        for current pricing and terms. Looking for official brand design systems and Figma kits?
+        Browse the{" "}
+        <a href="/design-systems" className="font-medium text-(--foreground) underline underline-offset-4">
+          Design Systems Hub
+        </a>{" "}
+        or{" "}
+        <a href="/design-systems/figma" className="font-medium text-(--foreground) underline underline-offset-4">
+          Figma Design System Kits
+        </a>
+        .
       </p>
     </div>
   );

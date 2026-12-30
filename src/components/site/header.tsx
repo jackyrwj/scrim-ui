@@ -54,8 +54,8 @@ export function SiteHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-(--border) bg-(--background)/85 backdrop-blur-xl">
-      <div className="site-container flex h-14 items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-(--border)/80 bg-(--background)/80 backdrop-blur-xl supports-[backdrop-filter]:bg-(--background)/70">
+      <div className="site-container flex h-15 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
           <ScrimBadge />
           <span>Scrim UI</span>

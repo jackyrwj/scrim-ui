@@ -8,6 +8,7 @@ export function SiteFooter() {
         <p>© {new Date().getFullYear()} <Link href="/" className="font-medium text-(--foreground)">Scrim UI</Link>. Built for AI interfaces.</p>
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
           <Link href="/components" className="transition-colors hover:text-(--foreground)">Components</Link>
+          <Link href="/design-systems" className="transition-colors hover:text-(--foreground)">Design Systems</Link>
           <Link href="/resources" className="transition-colors hover:text-(--foreground)">Resources</Link>
           <Link href="/privacy" className="transition-colors hover:text-(--foreground)">Privacy</Link>
           <OutboundLink href="https://github.com/jackyrwj/scrim-ui/issues" item="feedback" className="transition-colors hover:text-(--foreground)">Feedback ↗</OutboundLink>

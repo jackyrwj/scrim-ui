@@ -6,6 +6,7 @@ import { inspirationEntries } from "@/lib/inspiration";
 import { publishedTools } from "@/lib/tools";
 import { publishedTemplates } from "@/lib/templates";
 import { resources, resourceCategories, resourceSlug } from "@/lib/resources";
+import { DESIGN_SYSTEM_COLLECTIONS } from "@/lib/design-systems";
 import { iconGuide, iconSlug } from "@/lib/icon-guide";
 import { SITE_URL as BASE_URL } from "@/lib/site";
 import contentDates from "@/lib/content-dates.json";
@@ -35,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/components`, lastModified: lastModified("src/app/components/page.tsx", now), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/patterns`, lastModified: lastModified("src/app/patterns/page.tsx", now), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/tools`, lastModified: lastModified("src/app/tools/page.tsx", now), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/design-systems`, lastModified: lastModified("src/app/design-systems/page.tsx", now), changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE_URL}/icons`, lastModified: lastModified("src/app/icons/page.tsx", now), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/resources`, lastModified: lastModified("src/app/resources/page.tsx", now), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/inspiration`, lastModified: lastModified("src/app/inspiration/page.tsx", now), changeFrequency: "weekly", priority: 0.8 },
@@ -119,6 +121,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const designSystemCollectionPages: MetadataRoute.Sitemap = DESIGN_SYSTEM_COLLECTIONS.map((c) => ({
+    url: `${BASE_URL}/design-systems/${c.slug}`,
+    lastModified: lastModified("src/lib/design-systems.ts", now),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
   const templatePages: MetadataRoute.Sitemap = publishedTemplates.map((t) => ({
     url: `${BASE_URL}/templates/${t.slug}`,
     lastModified: lastModified(`templates/${t.dir}`, now),
@@ -128,6 +137,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...templatePages,
+    ...designSystemCollectionPages,
     ...iconPages,
     ...resourceCategoryPages,...staticPages, ...toolPages, ...componentPages, ...aicssPages, ...recreatedPages, ...categoryPages, ...patternPages, ...inspirationPages, ...resourcePages];
 }

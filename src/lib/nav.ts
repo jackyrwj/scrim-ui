@@ -10,6 +10,7 @@
 export const siteNav = [
   { href: "/components", label: "Components" },
   { href: "/tools", label: "Tools" },
+  { href: "/design-systems", label: "Design Systems" },
   { href: "/patterns", label: "Patterns" },
   { href: "/templates", label: "Templates" },
   { href: "/icons", label: "Icons" },

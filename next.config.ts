@@ -18,6 +18,8 @@ const TEMPLATE_FILES = [
 ];
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+
   /* The dev server is also opened from other machines on the local network.
      Next blocks its HMR and client chunks for non-localhost origins unless
      the host is listed explicitly; without them the server HTML appears but

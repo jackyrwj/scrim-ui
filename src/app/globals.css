@@ -36,27 +36,27 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.5rem;
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --muted: #f4f5f7;
-  --muted-foreground: #666970;
-  --border: #e6e8ec;
+  --radius: 0.625rem;
+  --background: #fcfcfd;
+  --foreground: #111215;
+  --muted: #f2f3f6;
+  --muted-foreground: #5f636e;
+  --border: #e5e7ec;
   --card: #ffffff;
-  --stage: #fafafa;
-  --accent: #0b0d12;
+  --stage: #f6f7f9;
+  --accent: #111215;
   --accent-foreground: #ffffff;
-  --primary: #0b0d12;
+  --primary: #111215;
   --primary-foreground: #ffffff;
-  --primary-hover: #2a2f3a;
-  --primary-muted: #f0f1f3;
-  --primary-muted-foreground: #34373e;
-  --gradient-primary: linear-gradient(135deg, #0b0d12, #34373e);
-  --gradient-subtle: linear-gradient(135deg, var(--stage), var(--background));
+  --primary-hover: #272930;
+  --primary-muted: #eeeff3;
+  --primary-muted-foreground: #2f323b;
+  --gradient-primary: linear-gradient(135deg, #111215, #343741);
+  --gradient-subtle: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
   --gradient-glow: none;
-  --shadow-sm: 0 1px 2px rgb(13 18 28 / 0.04);
-  --shadow-md: 0 6px 24px -8px rgb(13 18 28 / 0.12);
-  --shadow-lg: 0 24px 60px -20px rgb(13 18 28 / 0.18);
+  --shadow-sm: 0 1px 2px rgb(15 20 30 / 0.04), 0 0 0 1px rgb(15 20 30 / 0.02);
+  --shadow-md: 0 10px 30px -12px rgb(15 20 30 / 0.12), 0 2px 6px -2px rgb(15 20 30 / 0.05);
+  --shadow-lg: 0 24px 64px -20px rgb(15 20 30 / 0.16), 0 6px 18px -6px rgb(15 20 30 / 0.06);
   --shadow-glow: 0 0 0 1px var(--border);
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
@@ -68,24 +68,24 @@
 
 .dark {
   color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #f5f5f5;
-  --muted: #242424;
-  --muted-foreground: #a3a3a3;
-  --border: #303030;
-  --card: #141414;
-  --stage: #101010;
-  --accent: #f5f5f5;
-  --accent-foreground: #0a0a0a;
-  --primary: #f5f5f5;
-  --primary-foreground: #0a0a0a;
-  --primary-hover: #d4d4d4;
-  --primary-muted: #242424;
-  --primary-muted-foreground: #d4d4d4;
-  --gradient-primary: linear-gradient(135deg, #f5f5f5, #a3a3a3);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-md: 0 6px 24px -8px rgb(0 0 0 / 0.4);
-  --shadow-lg: 0 24px 60px -20px rgb(0 0 0 / 0.5);
+  --background: #09090b;
+  --foreground: #f4f4f6;
+  --muted: #18181c;
+  --muted-foreground: #9b9da6;
+  --border: #26262c;
+  --card: #111114;
+  --stage: #0d0d10;
+  --accent: #f4f4f6;
+  --accent-foreground: #09090b;
+  --primary: #f4f4f6;
+  --primary-foreground: #09090b;
+  --primary-hover: #dcdce2;
+  --primary-muted: #1c1c21;
+  --primary-muted-foreground: #d4d4dc;
+  --gradient-primary: linear-gradient(135deg, #f4f4f6, #a1a1aa);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --shadow-md: 0 12px 32px -12px rgb(0 0 0 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --shadow-lg: 0 28px 64px -20px rgb(0 0 0 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
 
 /* <BrandIcon tone="brand"> ships both appearances of a brand color as custom
@@ -129,28 +129,25 @@ body {
   text-wrap: balance;
 }
 
-/* Preserve the original homepage hero without changing other page headings. */
+/* Clean, high-contrast studio hero surface without muddy purple glow. */
 .home-hero {
-  --display-top: #18181b;
-  --display-bottom: #52525b;
-  --display-shadow: 0 1px 2px rgb(0 0 0 / 0.14);
-  --gradient-glow: radial-gradient(ellipse at 50% 0%, #ede9fe 0%, transparent 60%);
+  --display-top: #09090b;
+  --display-bottom: #3f3f46;
+  --gradient-glow: radial-gradient(ellipse 70% 50% at 50% 0%, rgb(15 23 42 / 0.045) 0%, transparent 72%);
 }
 
 .dark .home-hero {
   --display-top: #ffffff;
-  --display-bottom: #8b8b95;
-  --display-shadow: 0 2px 6px rgb(0 0 0 / 0.55);
-  --gradient-glow: radial-gradient(ellipse at 50% 0%, rgba(46, 16, 101, 0.3) 0%, transparent 60%);
+  --display-bottom: #a1a1aa;
+  --gradient-glow: radial-gradient(ellipse 70% 50% at 50% 0%, rgb(255 255 255 / 0.06) 0%, transparent 72%);
 }
 
 .home-hero .display-title--hero {
-  background-image: linear-gradient(to bottom, var(--display-top) 0%, var(--display-bottom) 64%);
+  background-image: linear-gradient(180deg, var(--display-top) 0%, var(--display-bottom) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  text-shadow: var(--display-shadow);
 }
 
 .site-container {
@@ -208,14 +205,25 @@ body {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--card);
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 220ms var(--ease-out-expo),
+    border-color 180ms ease,
+    box-shadow 220ms var(--ease-out-expo);
 }
 
 .gallery-card:hover {
-  border-color: color-mix(in srgb, var(--foreground) 25%, var(--border));
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--foreground) 22%, var(--border));
   box-shadow: var(--shadow-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card:hover {
+    transform: none;
+  }
 }
 
 .gallery-card .cp {

@@ -112,6 +112,18 @@ export default async function ResourceCategoryPage({
           >
             Search all {resources.length} &rarr;
           </Link>
+          <Link
+            href="/design-systems"
+            className="rounded-lg border border-(--border) px-3 py-1.5 text-sm transition-colors hover:border-(--primary)/40 hover:bg-(--primary-muted)"
+          >
+            Design Systems Hub (153) &rarr;
+          </Link>
+          <Link
+            href="/design-systems/figma"
+            className="rounded-lg border border-(--border) px-3 py-1.5 text-sm transition-colors hover:border-(--primary)/40 hover:bg-(--primary-muted)"
+          >
+            Figma Design System Kits &rarr;
+          </Link>
         </div>
       </section>
     </div>

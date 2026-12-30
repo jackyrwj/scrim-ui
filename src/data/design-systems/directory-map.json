@@ -1,0 +1,362 @@
+{
+  "mirotone-css-components": {
+    "light": "extra-si-miro-light.svg"
+  },
+  "patternfly-design-system": {
+    "light": "extra-si-redhat-light.svg"
+  },
+  "evergreen-design-system": {
+    "light": "extra-twilio.svg"
+  },
+  "paste-design-system": {
+    "light": "extra-twilio.svg"
+  },
+  "garden-design-system": {
+    "light": "extra-si-zendesk-light.svg"
+  },
+  "aws-amplify-ui": {
+    "light": "extra-aws_light.svg",
+    "dark": "extra-aws_dark.svg"
+  },
+  "forma-36-design-system": {
+    "light": "extra-si-contentful-light.svg"
+  },
+  "porsche-design-system": {
+    "light": "extra-si-porsche-light.svg"
+  },
+  "leafygreen-design-system": {
+    "light": "extra-mongodb-icon-light.svg",
+    "dark": "extra-mongodb-icon-dark.svg"
+  },
+  "mozilla-protocol-design-system": {
+    "light": "extra-firefox.svg"
+  },
+  "blueprint-design-system": {
+    "light": "extra-si-palantir-light.svg"
+  },
+  "geist-design-system": {
+    "light": "extra-vercel.svg",
+    "dark": "extra-vercel_dark.svg"
+  },
+  "wise-design-system": {
+    "light": "extra-si-wise-light.svg"
+  },
+  "mailchimp-pattern-library": {
+    "light": "extra-si-mailchimp-light.svg"
+  },
+  "cloudscape-design-system": {
+    "light": "extra-aws_light.svg",
+    "dark": "extra-aws_dark.svg"
+  },
+  "fiori-design-guidelines": {
+    "light": "extra-si-sap-light.svg"
+  },
+  "semi-design": {
+    "light": "extra-si-bytedance-light.svg"
+  },
+  "momentum-design-system": {
+    "light": "extra-cisco_light.svg",
+    "dark": "extra-cisco_dark.svg"
+  },
+  "pajamas-design-system": {
+    "light": "extra-gitlab.svg"
+  },
+  "line-design-system": {
+    "light": "extra-si-line-light.svg"
+  },
+  "one-ui": {
+    "light": "extra-si-samsung-light.svg"
+  },
+  "elastic-ui-framework": {
+    "light": "extra-si-elastic-light.svg"
+  },
+  "dell-design-system": {
+    "light": "extra-si-dell-light.svg"
+  },
+  "goldman-sach-design-system": {
+    "light": "extra-si-goldmansachs-light.svg"
+  },
+  "pluralsight-design-system": {
+    "light": "extra-si-pluralsight-light.svg"
+  },
+  "gestalt-design-system": {
+    "light": "extra-pinterest.svg"
+  },
+  "audi-design-guides": {
+    "light": "extra-si-audi-light.svg"
+  },
+  "tailwind-ui": {
+    "light": "extra-tailwindcss.svg"
+  },
+  "radix-ui": {
+    "light": "extra-radix-ui_light.svg",
+    "dark": "extra-radix-ui_dark.svg"
+  },
+  "semantic-ui": {
+    "light": "extra-si-semanticui-light.svg"
+  },
+  "bootstrap-v5-3": {
+    "light": "extra-bootstrap.svg"
+  },
+  "lemon-squeezy-wedges": {
+    "light": "extra-lemonsqueezy.svg"
+  },
+  "shadcn-ui": {
+    "light": "extra-shadcn-ui.svg",
+    "dark": "extra-shadcn-ui_dark.svg"
+  },
+  "flowbite-library": {
+    "light": "extra-flowbite.svg"
+  },
+  "supabase-ui": {
+    "light": "extra-supabase.svg"
+  },
+  "progress-design-system": {
+    "light": "extra-si-progress-light.svg"
+  },
+  "druids-design-system": {
+    "light": "extra-datadog.svg"
+  },
+  "fido-alliance-design-system": {
+    "light": "extra-si-fidoalliance-light.svg"
+  },
+  "duolingo-brand-guidelines": {
+    "light": "extra-si-duolingo-light.svg"
+  },
+  "volvo-cars-design-portal": {
+    "light": "extra-si-volvo-light.svg"
+  },
+  "starbucks-creative-expression": {
+    "light": "extra-si-starbucks-light.svg"
+  },
+  "orange-design-system": {
+    "light": "extra-si-orange-light.svg"
+  },
+  "figma-design-system": {
+    "light": "extra-figma.svg"
+  },
+  "chakra-ui": {
+    "light": "extra-chakra-ui.svg"
+  },
+  "intergalactic-design-system": {
+    "light": "extra-si-semrush-light.svg"
+  },
+  "paradigm-design-systems": {
+    "light": "extra-si-maildotru-light.svg"
+  },
+  "vaadin-design-system": {
+    "light": "extra-si-vaadin-light.svg"
+  },
+  "vkui-styleguide": {
+    "light": "extra-vk.svg"
+  },
+  "block-kit": {
+    "light": "extra-slack.svg"
+  },
+  "vtex-design-system": {
+    "light": "extra-si-vtex-light.svg"
+  },
+  "mixpanel-design-system": {
+    "light": "extra-si-mixpanel-light.svg"
+  },
+  "fundamental-library": {
+    "light": "extra-si-sap-light.svg"
+  },
+  "bolt-design-system": {
+    "light": "extra-bolt-new.svg",
+    "dark": "extra-bolt-new_dark.svg"
+  },
+  "dynatrace-design-system": {
+    "light": "extra-si-dynatrace-light.svg"
+  },
+  "instructure-ui": {
+    "light": "extra-si-instructure-light.svg"
+  },
+  "vanilla-framework": {
+    "light": "extra-si-canonical-light.svg"
+  },
+  "thumbprint-design-system": {
+    "light": "extra-si-thumbtack-light.svg"
+  },
+  "daisyui": {
+    "light": "extra-daisyui.svg"
+  },
+  "nextui": {
+    "light": "extra-heroui_black.svg",
+    "dark": "extra-heroui_light.svg"
+  },
+  "vitamin-design-system-web": {
+    "light": "site-vitamin-design-system-web.svg"
+  },
+  "vitamin-design-system-android": {
+    "light": "site-vitamin-design-system-android.svg"
+  },
+  "vitamin-design-system-ios": {
+    "light": "site-vitamin-design-system-ios.svg"
+  },
+  "biings-design-system": {
+    "light": "site-biings-design-system.svg"
+  },
+  "wanda-design-system": {
+    "light": "site-wanda-design-system.png"
+  },
+  "sprout-s-component-library": {
+    "light": "site-sprout-s-component-library.png"
+  },
+  "canvas-design-system": {
+    "light": "site-canvas-design-system.svg"
+  },
+  "nord-design-system": {
+    "light": "site-nord-design-system.png"
+  },
+  "w3c-design-system": {
+    "light": "site-w3c-design-system.ico"
+  },
+  "flowind-design-system": {
+    "light": "site-flowind-design-system.png"
+  },
+  "kolibri-public-ui": {
+    "light": "site-kolibri-public-ui.ico"
+  },
+  "open-ui": {
+    "light": "site-open-ui.png"
+  },
+  "liquid-oxygen-design-system": {
+    "light": "site-liquid-oxygen-design-system.png"
+  },
+  "hudl-uniform-design-system": {
+    "light": "site-hudl-uniform-design-system.svg"
+  },
+  "reshaped-design-system": {
+    "light": "site-reshaped-design-system.svg"
+  },
+  "tetrisly-design-system": {
+    "light": "site-tetrisly-design-system.png"
+  },
+  "preline-ui": {
+    "light": "site-preline-ui.ico"
+  },
+  "grommet-ui": {
+    "light": "site-grommet-ui.png"
+  },
+  "morningstar-design-system": {
+    "light": "site-morningstar-design-system.png"
+  },
+  "clarity-design-system": {
+    "light": "site-clarity-design-system.ico"
+  },
+  "cms-design-system": {
+    "light": "site-cms-design-system.png"
+  },
+  "marvel-styleguide": {
+    "light": "site-marvel-styleguide.png"
+  },
+  "duet-design-system": {
+    "light": "site-duet-design-system.png"
+  },
+  "prime-design-system": {
+    "light": "site-prime-design-system.png"
+  },
+  "clarity-design": {
+    "light": "site-clarity-design.png"
+  },
+  "fusion-design": {
+    "light": "site-fusion-design.png"
+  },
+  "vant-weapp": {
+    "light": "site-vant-weapp.png"
+  },
+  "mand-mobile-design-system": {
+    "light": "site-mand-mobile-design-system.png"
+  },
+  "view-design": {
+    "light": "site-view-design.png"
+  },
+  "klein-design": {
+    "light": "site-klein-design.png"
+  },
+  "nutui": {
+    "light": "site-nutui.png"
+  },
+  "devui-design": {
+    "light": "site-devui-design.ico"
+  },
+  "chicago-design-system": {
+    "light": "site-chicago-design-system.png"
+  },
+  "u-s-web-design-system": {
+    "light": "site-u-s-web-design-system.png"
+  },
+  "gov-uk-design-system": {
+    "light": "site-gov-uk-design-system.svg"
+  },
+  "material-minimal-design-system": {
+    "light": "site-material-minimal-design-system.ico"
+  },
+  "goodbarber-design-system": {
+    "light": "site-goodbarber-design-system.png"
+  },
+  "floatgrids-vr-design-system": {
+    "light": "site-floatgrids-vr-design-system.svg"
+  },
+  "untitled-ui": {
+    "light": "site-untitled-ui.png"
+  },
+  "bold-design-system": {
+    "light": "site-bold-design-system.png"
+  },
+  "moon-design-system": {
+    "light": "site-moon-design-system.ico"
+  },
+  "friday-design-system": {
+    "light": "site-friday-design-system.ico"
+  },
+  "palmetto-design-system": {
+    "light": "site-palmetto-design-system.ico"
+  },
+  "newskit-design-system": {
+    "light": "site-newskit-design-system.png"
+  },
+  "nativebase-library": {
+    "light": "site-nativebase-library.svg"
+  },
+  "vibe-design-system": {
+    "light": "site-vibe-design-system.ico"
+  },
+  "kyper-design-system": {
+    "light": "site-kyper-design-system.ico"
+  },
+  "anvil-design-system": {
+    "light": "site-anvil-design-system.png"
+  },
+  "nsw-digital-design-system": {
+    "light": "site-nsw-digital-design-system.ico"
+  },
+  "skyline-design-system": {
+    "light": "site-skyline-design-system.png"
+  },
+  "yoga-design-system": {
+    "light": "site-yoga-design-system.png"
+  },
+  "ratio-design-system": {
+    "light": "site-ratio-design-system.png"
+  },
+  "astro-design-system": {
+    "light": "site-astro-design-system.png"
+  },
+  "clay-ui": {
+    "light": "site-clay-ui.ico"
+  },
+  "liferay-design": {
+    "light": "site-liferay-design.png"
+  },
+  "island-is-design-system": {
+    "light": "site-island-is-design-system.png"
+  },
+  "fast-ui-frame": {
+    "light": "site-fast-ui-frame.ico"
+  },
+  "latitude-design-system": {
+    "light": "site-latitude-design-system.png"
+  }
+}
