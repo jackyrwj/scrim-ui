@@ -78,8 +78,12 @@ const structuredData = {
       "@id": `${BASE_URL}/#organization`,
       name: SITE_NAME,
       url: BASE_URL,
+      sameAs: [
+        "https://x.com/scrimuidev",
+        "https://github.com/jackyrwj/scrim-ui",
+      ],
       description:
-        "Free in-browser tools and copy-ready components for building AI product interfaces.",
+        "Copy-ready motion, shader & AI React components, interactive workflows, and 146 official design systems.",
     },
     {
       "@type": "WebSite",
@@ -137,6 +141,11 @@ export default function RootLayout({
           /* JSON.stringify, not a template literal: the values are ours, but
              serialising by hand is how a stray quote becomes broken markup. */
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <script
+          defer
+          src="https://cloud.umami.is/script.js"
+          data-website-id="471a6099-b6d7-4908-a86e-e5af83ebf243"
         />
         <GoogleAnalytics />
         <MicrosoftClarity />
