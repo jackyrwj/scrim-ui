@@ -1,0 +1,22 @@
+name: Monthly Design Systems Link Check
+
+on:
+  schedule:
+    # Run at 02:00 UTC on the 1st of every month
+    - cron: "0 2 1 * *"
+  workflow_dispatch:
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check all Design Systems links
+        run: node scripts/check-design-systems.mjs
