@@ -45,12 +45,15 @@ export default async function ProPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-16 sm:px-6">
       <div className="text-center">
-        <h1 className="text-5xl font-medium tracking-[-0.04em] sm:text-6xl">
+        <span className="inline-flex items-center rounded-full border border-(--border) bg-(--card) px-3 py-1 text-xs font-medium text-(--muted-foreground) shadow-(--shadow-sm)">
+          One-time payment · Lifetime updates · Commercial license
+        </span>
+        <h1 className="mt-5 text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">
           Unlock all access
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-balance text-lg text-(--muted-foreground)">
-          Go beyond individual components with complete app templates, production workflows,
-          and lifetime updates.
+        <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-(--muted-foreground)">
+          Pair our 18 flagship open-source AI components, Chart Studio, and 153 design systems
+          with complete Next.js Pro app templates and production workflows.
         </p>
       </div>
 
@@ -62,7 +65,7 @@ export default async function ProPage() {
           and the list below is the justification, not the gate. */}
       <div className="mt-14 grid gap-x-5 md:grid-cols-2">
         {/* ---------------------------------------------------------- Free */}
-        <div className="row-span-4 grid grid-rows-subgrid rounded-xl border border-(--border) p-7">
+        <div className="row-span-4 grid grid-rows-subgrid rounded-2xl border border-(--border) bg-(--card) p-7 shadow-(--shadow-sm)">
           <div className="border-b border-(--border) pb-5">
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-semibold">{FREE_PLAN.name}</h2>
@@ -94,7 +97,7 @@ export default async function ProPage() {
 
         {/* ----------------------------------------------------------- Pro */}
         <div
-          className="row-span-4 grid grid-rows-subgrid rounded-xl border border-(--primary)/30 bg-(--card) p-7 max-md:mt-5"
+          className="row-span-4 grid grid-rows-subgrid rounded-2xl border border-(--primary)/35 bg-(--card) p-7 max-md:mt-5"
           style={{ boxShadow: "var(--shadow-md)" }}
         >
           <div className="border-b border-(--primary)/20 pb-5">

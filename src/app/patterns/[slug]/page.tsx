@@ -13,13 +13,22 @@ import { InstallCommand } from "@/components/component-page/install-command";
 import { PatternAgentPrompt } from "@/components/component-page/pattern-agent-prompt";
 import { SITE_URL } from "@/lib/site";
 import { AdsterraBanner } from "@/components/ads/adsterra-banner";
+import { flagshipPatterns, getFlagshipPattern } from "@/lib/flagship-patterns";
+import { FlagshipPatternDetail } from "@/components/component-page/flagship-pattern-detail";
 
 export function generateStaticParams() {
-  return patterns.map((p) => ({ slug: p.slug }));
+  return [...flagshipPatterns, ...patterns].map((p) => ({ slug: p.slug }));
 }
 
 export function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   return params.then(({ slug }) => {
+    const flagship = getFlagshipPattern(slug);
+    if (flagship) {
+      return {
+        title: `${flagship.name} — Interactive AI UI Pattern`,
+        description: flagship.description,
+      };
+    }
     const entry = getPattern(slug);
     if (!entry) return {};
     return { title: `${entry.name} — AI UI Pattern`, description: entry.description };
@@ -36,6 +45,7 @@ function readPatternSource(slug: string, file: string): string {
 
 export default async function PatternPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (getFlagshipPattern(slug)) return <FlagshipPatternDetail slug={slug} />;
   const entry = getPattern(slug);
   const config = patternConfigs[slug];
   if (!entry || !config) notFound();

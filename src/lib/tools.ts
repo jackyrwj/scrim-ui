@@ -24,6 +24,17 @@ export type Tool = {
 
 export const tools: Tool[] = [
   {
+    slug: "chart-studio",
+    name: "Chart Studio",
+    description:
+      "Interactive Apache ECharts data visualization studio. Import CSV/Excel, pick presets, customize themes, and export publication-grade SVG, PNG, or PDF charts in your browser.",
+    tagline: "Build & export publication-grade ECharts visualizations in your browser",
+    cta: "Launch studio",
+    status: "published",
+    featured: true,
+    isNew: true,
+  },
+  {
     slug: "workshop",
     name: "AI Component Workshop",
     description:

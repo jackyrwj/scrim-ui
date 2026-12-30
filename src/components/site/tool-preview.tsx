@@ -10,6 +10,7 @@
 import { ModelIcon } from "@/components/brands/brand-icon";
 
 const previews: Record<string, () => React.ReactElement> = {
+  "chart-studio": ChartStudioPreview,
   "model-switcher": ModelSwitcherPreview,
   "chat-mockup": ChatMockupPreview,
   "theme-generator": ThemeGeneratorPreview,
@@ -341,6 +342,45 @@ function PlaygroundPreview() {
               className="tp-line h-1.5 rounded-full bg-(--border)"
               style={{ width: w, animationDelay: `${0.3 + i * 0.3}s`, transformOrigin: "left center" }}
             />
+          ))}
+        </div>
+      </div>
+    </Stage>
+  );
+}
+
+function ChartStudioPreview() {
+  const bars = [
+    { h: "42%", label: "Q1" },
+    { h: "68%", label: "Q2" },
+    { h: "55%", label: "Q3" },
+    { h: "92%", label: "Q4" },
+    { h: "76%", label: "Q5" },
+  ];
+  return (
+    <Stage>
+      <div
+        className="rounded-xl border border-(--border) bg-(--card) p-3"
+        style={{ boxShadow: "var(--shadow-sm)" }}
+      >
+        <div className="mb-2.5 flex items-center justify-between">
+          <span className="text-[10px] font-medium text-(--foreground)">ECharts Studio</span>
+          <span className="rounded bg-(--primary-muted) px-1.5 py-0.5 text-[9px] text-(--muted-foreground)">
+            SVG · PNG · PDF
+          </span>
+        </div>
+        <div className="flex h-20 items-end justify-between gap-2 px-1">
+          {bars.map((bar, i) => (
+            <div key={bar.label} className="flex flex-1 flex-col items-center gap-1">
+              <div
+                className="w-full rounded-t-md transition-all"
+                style={{
+                  height: bar.h,
+                  background: i === 3 ? "var(--primary)" : "var(--border)",
+                }}
+              />
+              <span className="text-[8px] text-(--muted-foreground)">{bar.label}</span>
+            </div>
           ))}
         </div>
       </div>

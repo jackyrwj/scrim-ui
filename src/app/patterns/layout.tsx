@@ -1,12 +1,18 @@
-import { patterns } from "@/lib/registry";
+import { flagshipPatterns } from "@/lib/flagship-patterns";
 import { CatalogLayout } from "@/components/site/catalog-layout";
 
-const groups = [{
-  slug: "patterns",
-  name: "Interface patterns",
-  items: patterns.map(({ slug, name, tier }) => ({ slug, name, pro: tier === "pro" })),
-}];
+const groups = [
+  {
+    slug: "flagship-patterns",
+    name: "Flagship Interactive",
+    items: flagshipPatterns.map(({ slug, name }) => ({ slug, name })),
+  },
+];
 
 export default function PatternsLayout({ children }: { children: React.ReactNode }) {
-  return <CatalogLayout href="/patterns" label="Patterns" groups={groups}>{children}</CatalogLayout>;
+  return (
+    <CatalogLayout href="/patterns" label="Patterns" groups={groups}>
+      {children}
+    </CatalogLayout>
+  );
 }

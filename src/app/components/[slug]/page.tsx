@@ -20,14 +20,28 @@ import { aicssComponents, getAicssComponent } from "@/lib/aicss-catalog";
 import { AicssDetail } from "@/components/component-page/aicss-detail";
 import { recreatedComponents, getRecreatedComponent } from "@/lib/recreated-catalog";
 import { RecreatedDetail } from "@/components/component-page/recreated-detail";
+import { kokonutAIComponents, getKokonutAIComponent } from "@/lib/kokonut-ai-catalog";
+import { KokonutAIDetail } from "@/components/component-page/kokonut-ai-detail";
 import { componentDependencies } from "@/lib/component-dependencies";
 
 export function generateStaticParams() {
-  return [...components.filter((c) => c.status === "published"), ...aicssComponents, ...recreatedComponents].map((c) => ({ slug: c.slug }));
+  return [
+    ...kokonutAIComponents,
+    ...components.filter((c) => c.status === "published"),
+    ...aicssComponents,
+    ...recreatedComponents,
+  ].map((c) => ({ slug: c.slug }));
 }
 
 export function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   return params.then(({ slug }) => {
+    const kokonutEntry = getKokonutAIComponent(slug);
+    if (kokonutEntry) {
+      return {
+        title: `${kokonutEntry.name} — Interactive AI UI Component`,
+        description: kokonutEntry.description,
+      };
+    }
     const entry = getComponent(slug);
     const aicssEntry = getAicssComponent(slug);
     const recreatedEntry = getRecreatedComponent(slug);
@@ -56,6 +70,7 @@ function readShowcaseSource(slug: string, file: string): string {
 
 export default async function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (getKokonutAIComponent(slug)) return <KokonutAIDetail slug={slug} />;
   if (getAicssComponent(slug)) return <AicssDetail slug={slug} />;
   if (getRecreatedComponent(slug)) return <RecreatedDetail slug={slug} />;
   const entry = getComponent(slug);

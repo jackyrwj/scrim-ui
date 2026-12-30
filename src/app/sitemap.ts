@@ -7,6 +7,8 @@ import { publishedTools } from "@/lib/tools";
 import { publishedTemplates } from "@/lib/templates";
 import { resources, resourceCategories, resourceSlug } from "@/lib/resources";
 import { DESIGN_SYSTEM_COLLECTIONS } from "@/lib/design-systems";
+import { kokonutAIComponents } from "@/lib/kokonut-ai-catalog";
+import { flagshipPatterns } from "@/lib/flagship-patterns";
 import { iconGuide, iconSlug } from "@/lib/icon-guide";
 import { SITE_URL as BASE_URL } from "@/lib/site";
 import contentDates from "@/lib/content-dates.json";
@@ -121,6 +123,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const flagshipPatternPages: MetadataRoute.Sitemap = flagshipPatterns.map((p) => ({
+    url: `${BASE_URL}/patterns/${p.slug}`,
+    lastModified: lastModified("src/lib/flagship-patterns.ts", now),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  const kokonutAIPages: MetadataRoute.Sitemap = kokonutAIComponents.map((c) => ({
+    url: `${BASE_URL}/components/${c.slug}`,
+    lastModified: lastModified(`src/components/kokonut-ai/${c.sourceFile}`, now),
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
   const designSystemCollectionPages: MetadataRoute.Sitemap = DESIGN_SYSTEM_COLLECTIONS.map((c) => ({
     url: `${BASE_URL}/design-systems/${c.slug}`,
     lastModified: lastModified("src/lib/design-systems.ts", now),
@@ -137,6 +153,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...templatePages,
+    ...flagshipPatternPages,
+    ...kokonutAIPages,
     ...designSystemCollectionPages,
     ...iconPages,
     ...resourceCategoryPages,...staticPages, ...toolPages, ...componentPages, ...aicssPages, ...recreatedPages, ...categoryPages, ...patternPages, ...inspirationPages, ...resourcePages];

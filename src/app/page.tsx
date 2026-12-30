@@ -1,107 +1,78 @@
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Compass, Layers, LayoutTemplate, Sparkles } from "lucide-react";
-import { HeroTemplateCarousel } from "@/components/site/hero-template-carousel";
-import { components, patterns } from "@/lib/registry";
-import { aicssComponents } from "@/lib/aicss-catalog";
-import { recreatedComponents } from "@/lib/recreated-catalog";
+import { ArrowUpRight, BarChart3, Layers, Sparkles } from "lucide-react";
+import { HeroBentoShowcase } from "@/components/site/hero-bento-showcase";
+import { HeroAnimatedHeader } from "@/components/site/hero-animated-title";
+import { DesignSystemsMarquee } from "@/components/site/design-systems-marquee";
 import { featuredTools } from "@/lib/tools";
 import { designSystems, figmaDesignSystemCount } from "@/lib/design-systems";
-import { GalleryCard } from "@/components/site/gallery-card";
-import { PatternPreview } from "@/components/site/pattern-preview";
+import { kokonutAIComponents } from "@/lib/kokonut-ai-catalog";
+import { flagshipPatterns } from "@/lib/flagship-patterns";
+import { KokonutAIPreview } from "@/components/component-page/kokonut-ai-preview";
 import { ToolCard } from "@/components/site/tool-card";
 import DotField from "@/components/ui/dot-field";
-import SlideTextButton from "@/components/ui/slide-text-button";
 
-const popularSlugs = [
-  "prompt-input",
-  "streaming-message",
-  "reasoning",
-  "tool-call",
-  "code-execution",
-  "citation-ui",
-];
+const HERO_BENTO_SLUGS = new Set([
+  "status-island",
+  "liquid-gauge",
+  "detent-dial",
+  "split-flap-text",
+  "liquid-slider",
+  "pull-cord",
+  "tear-button",
+  "slide-to-confirm",
+  "hold-button",
+]);
 
 export default function Home() {
-  const published = components.filter((component) => component.status === "published");
-  const totalComponents = published.length + aicssComponents.length + recreatedComponents.length;
+  const totalComponents = kokonutAIComponents.length;
+  const galleryKokonutComponents = kokonutAIComponents
+    .filter((item) => !HERO_BENTO_SLUGS.has(item.slug))
+    .slice(0, 9);
 
   return (
     <div>
-      {/* Hero with interactive physical DotField */}
+      {/* Hero with interactive physical DotField + subtle drifting ambient glow */}
       <section className="home-hero relative overflow-hidden border-b border-(--border)/60">
         {/* Interactive halftone membrane background */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_80%_75%_at_50%_30%,#000_45%,transparent_100%)] dark:opacity-30"
+          className="absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_18%,#000_25%,transparent_100%)] dark:opacity-18"
         >
-          <DotField spacing={22} seed={42} className="h-full w-full" />
+          <DotField spacing={26} seed={42} className="h-full w-full" />
         </div>
+        <div
+          aria-hidden="true"
+          className="animate-ambient-drift pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-sky-500/[0.07] via-emerald-400/[0.05] to-indigo-500/[0.07] blur-3xl dark:from-sky-400/[0.09] dark:via-emerald-400/[0.06] dark:to-indigo-400/[0.09]"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{ background: "var(--gradient-glow)" }}
         />
 
-        <div className="pointer-events-none relative mx-auto max-w-[1536px] px-4 pt-12 sm:px-6 sm:pt-20">
-          <div className="mx-auto max-w-4xl text-center">
-            {/* Announcement pill pointing to the newly integrated Design Systems Hub */}
-            <div className="pointer-events-auto mb-6 flex justify-center">
-              <Link
-                href="/design-systems"
-                className="group inline-flex items-center gap-2 rounded-full border border-(--border) bg-(--card)/85 px-3.5 py-1.5 text-xs font-medium text-(--muted-foreground) shadow-(--shadow-sm) backdrop-blur-md transition-all duration-200 hover:border-(--foreground)/25 hover:text-(--foreground)"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                <span>
-                  Design Systems Hub · {designSystems.length} systems &amp;{" "}
-                  {figmaDesignSystemCount} Figma kits
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            </div>
-
-            <h1 className="display-title display-title--hero relative z-10 pb-[0.08em] text-4xl leading-[1.06] font-semibold tracking-[-0.04em] text-balance sm:text-6xl">
-              Design and build better AI interfaces
-            </h1>
-            <p className="relative z-0 mx-auto mt-4 max-w-2xl text-balance text-base leading-7 text-(--muted-foreground) sm:text-lg sm:leading-8">
-              Copy-ready React components, complete agent patterns, practical browser tools, and{" "}
-              {designSystems.length} official design systems in one workspace.
-            </p>
-
-            {/* Primary & Secondary SlideTextButton CTAs */}
-            <div className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-3">
-              <SlideTextButton
-                href="/components"
-                text="Browse Components"
-                hoverText={`Explore ${totalComponents}+ Components →`}
-                className="h-11 rounded-full px-6 text-sm shadow-(--shadow-md) md:min-w-52"
-              />
-              <SlideTextButton
-                href="/design-systems"
-                text="Design Systems Hub"
-                hoverText={`${designSystems.length} Official Systems →`}
-                variant="ghost"
-                className="h-11 rounded-full border-(--border) bg-(--card)/85 px-6 text-sm shadow-(--shadow-sm) backdrop-blur-md md:min-w-52"
-              />
-            </div>
-          </div>
+        <div className="pointer-events-none relative mx-auto max-w-[1280px] px-4 pt-10 sm:px-6 sm:pt-14">
+          <HeroAnimatedHeader
+            designSystemsCount={designSystems.length}
+            figmaCount={figmaDesignSystemCount}
+            componentCount={totalComponents}
+          />
         </div>
 
-        <div className="relative mt-10 pb-8 sm:mt-12 sm:pb-12">
-          <HeroTemplateCarousel />
+        <div className="relative mt-9 pb-14 sm:mt-11 sm:pb-16">
+          <HeroBentoShowcase />
         </div>
       </section>
+
+      <DesignSystemsMarquee total={designSystems.length} />
 
       <div id="components" className="site-container scroll-mt-24 pt-14 pb-24">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-(--border) pb-5">
           <div>
             <p className="text-xs font-medium tracking-wide text-(--muted-foreground) uppercase">
-              Component Library
+              Motion &amp; AI Component Library
             </p>
             <h2 className="mt-1 text-xl font-semibold tracking-[-0.025em] text-(--foreground)">
-              Production-ready AI components
+              More interactive components
             </h2>
           </div>
           <Link
@@ -115,40 +86,15 @@ export default function Home() {
 
         <section>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {popularSlugs
-              .map((slug) => published.find((component) => component.slug === slug))
-              .filter((component) => component !== undefined)
-              .map((component) => (
-                <GalleryCard
-                  key={component.slug}
-                  {...component}
-                  variants={component.variants.length}
-                  pro={component.tier === "pro"}
-                />
-              ))}
-            {aicssComponents
-              .filter((component) => ["orbs", "code-block", "file-diff"].includes(component.slug))
-              .map((component) => (
-                <GalleryCard key={component.slug} {...component} aicss />
-              ))}
-          </div>
-        </section>
-
-        <section className="mt-20">
-          <SectionHeading
-            eyebrow="Workflows"
-            title="Complete interface patterns"
-            href="/patterns"
-            label="All patterns"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {patterns.slice(0, 3).map((pattern) => (
-              <Link key={pattern.slug} href={`/patterns/${pattern.slug}`} className="gallery-card group">
-                <PatternPreview slug={pattern.slug} />
+            {galleryKokonutComponents.map((item) => (
+              <article key={item.slug} className="gallery-card group">
+                <KokonutAIPreview slug={item.slug} compact />
                 <div className="flex items-center justify-between gap-3 px-5 py-4">
-                  <div>
-                    <h3 className="text-sm font-medium tracking-[-0.01em]">{pattern.name}</h3>
-                    <p className="mt-1 text-xs text-(--muted-foreground)">React + Tailwind</p>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-medium tracking-[-0.01em]">{item.name}</h3>
+                    <p className="mt-1 truncate text-xs text-(--muted-foreground)">
+                      {item.tagline}
+                    </p>
                   </div>
                   <ArrowUpRight
                     size={15}
@@ -157,7 +103,47 @@ export default function Home() {
                     className="shrink-0 text-(--muted-foreground) transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)"
                   />
                 </div>
-              </Link>
+                <Link
+                  href={`/components/${item.slug}`}
+                  aria-label={`View ${item.name}`}
+                  className="absolute inset-0 z-10 rounded-2xl"
+                />
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-20">
+          <SectionHeading
+            eyebrow="Interactive Workflows"
+            title="Complete interface patterns"
+            href="/patterns"
+            label="All patterns"
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {flagshipPatterns.slice(0, 3).map((pattern) => (
+              <article key={pattern.slug} className="gallery-card group">
+                <KokonutAIPreview slug={pattern.heroComponentSlug} compact />
+                <div className="flex items-center justify-between gap-3 px-5 py-4">
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-medium tracking-[-0.01em]">{pattern.name}</h3>
+                    <p className="mt-1 truncate text-xs text-(--muted-foreground)">
+                      {pattern.componentSlugs.length} interactive modules · {pattern.eyebrow}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    size={15}
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                    className="shrink-0 text-(--muted-foreground) transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)"
+                  />
+                </div>
+                <Link
+                  href={`/patterns/${pattern.slug}`}
+                  aria-label={`View ${pattern.name}`}
+                  className="absolute inset-0 z-10 rounded-2xl"
+                />
+              </article>
             ))}
           </div>
         </section>
@@ -190,7 +176,7 @@ export default function Home() {
           <nav aria-label="More from Scrim UI" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             <Link
               href="/design-systems"
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-(--border) bg-(--card) p-6 shadow-(--shadow-sm) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--foreground)/25 hover:shadow-(--shadow-md) lg:col-span-3"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-(--border) bg-(--card) p-6 shadow-(--shadow-sm) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--foreground)/25 hover:shadow-(--shadow-md) lg:col-span-2"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-(--border) bg-(--stage) text-(--foreground)">
@@ -206,78 +192,59 @@ export default function Home() {
                   <ArrowUpRight className="h-4 w-4 text-(--muted-foreground) transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)" />
                 </h3>
                 <p className="mt-1.5 text-xs leading-5 text-(--muted-foreground)">
-                  Browse official design systems from Apple, Google, Shopify, Ant Design, GitHub,
-                  and more — with direct Figma kits and platform filters.
+                  Official design systems from Apple, Google, Shopify, Ant Design, GitHub, and
+                  more — with direct Figma kits and platform filters.
                 </p>
               </div>
             </Link>
 
             <Link
-              href="/templates"
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-(--border) bg-(--card) p-6 shadow-(--shadow-sm) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--foreground)/25 hover:shadow-(--shadow-md) lg:col-span-3"
+              href="/tools/chart-studio"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-(--border) bg-(--card) p-6 shadow-(--shadow-sm) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--foreground)/25 hover:shadow-(--shadow-md) lg:col-span-2"
             >
               <div className="flex items-start justify-between gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-(--border) bg-(--stage) text-(--foreground)">
-                  <LayoutTemplate className="h-5 w-5" />
+                  <BarChart3 className="h-5 w-5" />
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-(--primary) px-2.5 py-1 text-[11px] font-medium text-(--primary-foreground)">
-                  Pro Templates
+                <span className="inline-flex items-center gap-1 rounded-full bg-(--primary-muted) px-2.5 py-1 text-[11px] font-medium text-(--foreground)">
+                  Free Browser Studio
                 </span>
               </div>
               <div className="mt-6">
                 <h3 className="flex items-center gap-1.5 text-base font-semibold tracking-[-0.015em] text-(--foreground)">
-                  <span>Full-Stack AI App Templates</span>
+                  <span>Chart Studio</span>
                   <ArrowUpRight className="h-4 w-4 text-(--muted-foreground) transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)" />
                 </h3>
                 <p className="mt-1.5 text-xs leading-5 text-(--muted-foreground)">
-                  Start with complete Next.js applications — streaming chat, RAG Q&amp;A, voice
-                  assistant, and resumable agent consoles.
+                  Design interactive charts visually in your browser with Apache ECharts — tweak
+                  themes, edit data live, and export clean configs.
                 </p>
               </div>
             </Link>
 
-            {[
-              {
-                href: "/icons",
-                label: "Icons",
-                description: "Find the right visual language for AI actions",
-                icon: Sparkles,
-              },
-              {
-                href: "/resources",
-                label: "Resources",
-                description: "Curated libraries, generators & design tools",
-                icon: BookOpen,
-              },
-              {
-                href: "/inspiration",
-                label: "Inspiration",
-                description: "Teardowns of real AI product interfaces",
-                icon: Compass,
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="group flex flex-col justify-between rounded-2xl border border-(--border) bg-(--card) p-5 shadow-(--shadow-sm) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--foreground)/25 hover:shadow-(--shadow-md) lg:col-span-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-(--border) bg-(--stage) text-(--muted-foreground) transition-colors group-hover:text-(--foreground)">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-(--muted-foreground) transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)" />
-                  </div>
-                  <div className="mt-5">
-                    <span className="text-sm font-medium text-(--foreground)">{item.label}</span>
-                    <p className="mt-1 text-xs leading-5 text-(--muted-foreground)">
-                      {item.description}
-                    </p>
-                  </div>
-                </Link>
-              );
-            })}
+            <Link
+              href="/pro"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-(--border) bg-(--card) p-6 shadow-(--shadow-sm) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--foreground)/25 hover:shadow-(--shadow-md) lg:col-span-2"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-(--border) bg-(--stage) text-(--foreground)">
+                  <Sparkles className="h-5 w-5" />
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-(--primary) px-2.5 py-1 text-[11px] font-medium text-(--primary-foreground)">
+                  One-time Pro
+                </span>
+              </div>
+              <div className="mt-6">
+                <h3 className="flex items-center gap-1.5 text-base font-semibold tracking-[-0.015em] text-(--foreground)">
+                  <span>Scrim UI Pro</span>
+                  <ArrowUpRight className="h-4 w-4 text-(--muted-foreground) transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)" />
+                </h3>
+                <p className="mt-1.5 text-xs leading-5 text-(--muted-foreground)">
+                  Unlock full-stack Next.js AI templates, pro component packs, and lifetime
+                  updates with a single one-time payment.
+                </p>
+              </div>
+            </Link>
           </nav>
         </section>
       </div>

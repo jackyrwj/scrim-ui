@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./bencho-tokens.css";
 @import "./tool-previews.css";
 @import "./hero-showcase.css";
 @import "./component-previews.css";
@@ -371,4 +372,42 @@ body {
 }
 .tcd :is(button, a, input, textarea, select, summary, [role="button"]) {
   pointer-events: auto;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.group\/marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.06);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-ambient-drift {
+    animation: none;
+  }
 }
