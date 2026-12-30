@@ -3,13 +3,11 @@ import { ThemeToggle } from "./theme-toggle";
 import { MobileNav } from "./mobile-nav";
 import { Search } from "./search";
 import { ScrimBadge } from "./scrim-mark";
-import { components, patterns } from "@/lib/registry";
-import { aicssComponents, aicssComponentPath } from "@/lib/aicss-catalog";
-import { recreatedComponents } from "@/lib/recreated-catalog";
+import { kokonutAIComponents } from "@/lib/kokonut-ai-catalog";
+import { flagshipPatterns } from "@/lib/flagship-patterns";
+import { DESIGN_SYSTEM_COLLECTIONS } from "@/lib/design-systems";
 import { resources } from "@/lib/resources";
 import { inspirationEntries } from "@/lib/inspiration";
-import { publishedTools } from "@/lib/tools";
-import { publishedTemplates } from "@/lib/templates";
 import { SITE_REPO } from "@/lib/site";
 import { PrimaryNav } from "./primary-nav";
 import { AccountNav } from "@/components/account/account-nav";
@@ -17,31 +15,32 @@ import { AccountNav } from "@/components/account/account-nav";
 function buildSearchItems() {
   const items: { title: string; href: string; type: "Component" | "Pattern" | "Resource" | "Inspiration" | "Tool" | "Template"; description?: string }[] = [];
 
-  for (const t of publishedTemplates) {
-    items.push({ title: `${t.name} Template`, href: `/templates/${t.slug}`, type: "Template", description: t.description });
-  }
+  items.push({
+    title: "Chart Studio (Figma Plugin & Web Sandbox)",
+    href: "/chart-studio",
+    type: "Tool",
+    description: "43 ECharts visualizations in your browser or directly inside Figma.",
+  });
 
-  for (const c of components.filter((c) => c.status === "published")) {
-    items.push({ title: c.name, href: `/components/${c.slug}`, type: "Component", description: c.description });
+  for (const c of kokonutAIComponents) {
+    items.push({ title: c.name, href: `/components/${c.slug}`, type: "Component", description: c.tagline });
   }
-  for (const c of aicssComponents) {
-    items.push({ title: c.slug === "aicss-message-actions" ? "Message Actions (AICSS)" : c.name, href: aicssComponentPath(c.slug), type: "Component", description: c.description });
-  }
-  for (const c of recreatedComponents) {
-    items.push({ title: c.name, href: `/components/${c.slug}`, type: "Component", description: c.description });
-  }
-  for (const p of patterns) {
+  for (const p of flagshipPatterns) {
     items.push({ title: p.name, href: `/patterns/${p.slug}`, type: "Pattern", description: p.description });
   }
-  for (const r of resources.slice(0, 30)) {
-    items.push({ title: r.name, href: r.url, type: "Resource", description: r.description });
+  for (const col of DESIGN_SYSTEM_COLLECTIONS) {
+    items.push({
+      title: `${col.title} Design Systems`,
+      href: `/design-systems/${col.slug}`,
+      type: "Resource",
+      description: col.description,
+    });
   }
   for (const e of inspirationEntries) {
     items.push({ title: e.title, href: `/inspiration/${e.slug}`, type: "Inspiration", description: e.summary });
   }
-
-  for (const t of publishedTools) {
-    items.push({ title: t.name, href: `/tools/${t.slug}`, type: "Tool", description: t.tagline });
+  for (const r of resources.slice(0, 30)) {
+    items.push({ title: r.name, href: r.url, type: "Resource", description: r.description });
   }
 
   return items;

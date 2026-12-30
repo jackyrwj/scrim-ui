@@ -60,18 +60,18 @@ export function HeroAnimatedHeader({
         initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         transition={{ duration: 0.55, delay: 0.06, ease: EASE_OUT }}
-        className="display-title display-title--hero relative z-10 text-4xl leading-[1.08] font-semibold tracking-[-0.04em] sm:text-6xl"
+        className="display-title display-title--hero relative z-10 text-4xl leading-[1.12] font-semibold tracking-[-0.04em] sm:text-6xl"
       >
         <span className="block">Design and build</span>
-        <span className="relative mt-1 inline-flex h-[1.2em] w-full items-center justify-center overflow-hidden">
-          <AnimatePresence mode="wait" initial={false}>
+        <span className="relative mt-1 block h-[1.24em] w-full overflow-hidden">
+          <AnimatePresence initial={false}>
             <motion.span
               key={ROTATING_PHRASES[index]}
-              initial={{ y: "85%", opacity: 0, filter: "blur(6px)" }}
-              animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-              exit={{ y: "-85%", opacity: 0, filter: "blur(6px)" }}
-              transition={{ duration: 0.45, ease: EASE_OUT }}
-              className="display-title--hero inline-block pb-[0.08em]"
+              initial={{ y: "115%", opacity: 0 }}
+              animate={{ y: "0%", opacity: 1 }}
+              exit={{ y: "-115%", opacity: 0 }}
+              transition={{ duration: 0.5, ease: EASE_OUT }}
+              className="display-title--hero absolute inset-x-0 top-0 inline-block whitespace-nowrap pb-[0.08em]"
             >
               {ROTATING_PHRASES[index]}
             </motion.span>
@@ -85,7 +85,7 @@ export function HeroAnimatedHeader({
         transition={{ duration: 0.5, delay: 0.14, ease: EASE_OUT }}
         className="relative z-0 mx-auto mt-3 max-w-2xl text-balance text-base leading-7 text-(--muted-foreground) sm:text-lg sm:leading-8"
       >
-        Copy-ready motion &amp; AI React components, complete agent patterns, browser tools, and{" "}
+        Copy-ready motion &amp; AI React components, complete agent patterns, and{" "}
         {designSystemsCount} official design systems in one workspace.
       </motion.p>
 
@@ -100,13 +100,6 @@ export function HeroAnimatedHeader({
           text="Browse Components"
           hoverText={`Explore ${componentCount} Flagship Components →`}
           className="h-11 rounded-full px-6 text-sm shadow-(--shadow-md) md:min-w-52"
-        />
-        <SlideTextButton
-          href="/design-systems"
-          text="Design Systems Hub"
-          hoverText={`${designSystemsCount} Official Systems →`}
-          variant="ghost"
-          className="h-11 rounded-full border-(--border) bg-(--card)/85 px-6 text-sm shadow-(--shadow-sm) backdrop-blur-md md:min-w-52"
         />
       </motion.div>
     </div>

@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { type ComponentType, useEffect, useRef, useState } from "react";
+import { useAutoDemo } from "@/lib/use-auto-demo";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const registry: Record<string, ComponentType<any>> = {
@@ -146,6 +147,62 @@ const registry: Record<string, ComponentType<any>> = {
   "undo-button": dynamic(() => import("@/components/kokonut-ai/undo-button"), { ssr: false }),
   "uptime-card": dynamic(() => import("@/components/kokonut-ai/uptime-card"), { ssr: false }),
   "v0-button": dynamic(() => import("@/components/kokonut-ai/v0-button"), { ssr: false }),
+  "bencho-drag-ball": dynamic(() => import("@/components/bencho/drag-ball/Ball"), { ssr: false }),
+  "bencho-huddle": dynamic(() => import("@/components/bencho/huddle/Huddle"), { ssr: false }),
+  "dot-field": dynamic(() => import("@/components/kokonut-ai/dot-field"), { ssr: false }),
+  "smooth-drawer": dynamic(() => import("@/components/kokonut-ai/smooth-drawer"), { ssr: false }),
+  "slide-text-button": dynamic(() => import("@/components/kokonut-ai/slide-text-button"), { ssr: false }),
+  "pro-support-composer": dynamic(() => import("@/components/kokonut-ai/pro-support-composer"), { ssr: false }),
+  "pro-image-generation-card": dynamic(() => import("@/components/kokonut-ai/pro-image-generation-card"), { ssr: false }),
+  "pro-leaderboard": dynamic(() => import("@/components/kokonut-ai/pro-leaderboard"), { ssr: false }),
+  "pro-stats-headline": dynamic(() => import("@/components/kokonut-ai/pro-stats-headline"), { ssr: false }),
+  "pro-trial-status-banner": dynamic(() => import("@/components/kokonut-ai/pro-trial-status-banner"), { ssr: false }),
+  "pro-split-button": dynamic(() => import("@/components/kokonut-ai/pro-split-button"), { ssr: false }),
+  "pro-date-range-picker": dynamic(() => import("@/components/kokonut-ai/pro-date-range-picker"), { ssr: false }),
+  "pro-upgrade-dialog": dynamic(() => import("@/components/kokonut-ai/pro-upgrade-dialog"), { ssr: false }),
+  "pro-filter-toolbar": dynamic(() => import("@/components/kokonut-ai/pro-filter-toolbar"), { ssr: false }),
+  "pro-activity-feed": dynamic(() => import("@/components/kokonut-ai/pro-activity-feed"), { ssr: false }),
+  "pro-action-search-bar": dynamic(() => import("@/components/kokonut-ai/pro-action-search-bar"), { ssr: false }),
+  "letter-swap": dynamic(() => import("@/components/fancy/examples/text/letter-swap-demo"), { ssr: false }),
+  "letter-3d-swap": dynamic(() => import("@/components/fancy/examples/text/letter-3d-swap-demo"), { ssr: false }),
+  "random-letter-swap": dynamic(() => import("@/components/fancy/examples/text/random-letter-swap-demo"), { ssr: false }),
+  "vertical-cut-reveal": dynamic(() => import("@/components/fancy/examples/text/vertical-cut-reveal-demo"), { ssr: false }),
+  "text-rotate": dynamic(() => import("@/components/fancy/examples/text/text-rotate-demo"), { ssr: false }),
+  "variable-font-hover-by-letter": dynamic(() => import("@/components/fancy/examples/text/variable-font-hover-by-letter-demo"), { ssr: false }),
+  "variable-font-hover-by-random-letter": dynamic(() => import("@/components/fancy/examples/text/variable-font-hover-by-random-letter-demo"), { ssr: false }),
+  "scroll-and-swap": dynamic(() => import("@/components/fancy/examples/text/scroll-and-swap-text-demo"), { ssr: false }),
+  "text-cursor-proximity": dynamic(() => import("@/components/fancy/examples/text/text-cursor-proximity-demo"), { ssr: false }),
+  "variable-font-and-cursor": dynamic(() => import("@/components/fancy/examples/text/variable-font-and-cursor-demo"), { ssr: false }),
+  "variable-font-cursor-proximity": dynamic(() => import("@/components/fancy/examples/text/variable-font-cursor-proximity-demo"), { ssr: false }),
+  "breathing-text": dynamic(() => import("@/components/fancy/examples/text/breathing-text-demo"), { ssr: false }),
+  "underline-animation": dynamic(() => import("@/components/fancy/examples/text/underline-demo"), { ssr: false }),
+  "underline-to-background": dynamic(() => import("@/components/fancy/examples/text/underline-to-background-demo"), { ssr: false }),
+  "basic-number-ticker": dynamic(() => import("@/components/fancy/examples/text/basic-number-ticker-demo"), { ssr: false }),
+  "typewriter": dynamic(() => import("@/components/fancy/examples/text/typewriter-demo"), { ssr: false }),
+  "scramble-hover": dynamic(() => import("@/components/fancy/examples/text/scramble-hover-demo"), { ssr: false }),
+  "text-highlighter": dynamic(() => import("@/components/fancy/examples/text/text-highlighter-demo"), { ssr: false }),
+  "scramble-in": dynamic(() => import("@/components/fancy/examples/text/scramble-in-demo"), { ssr: false }),
+  "text-along-path": dynamic(() => import("@/components/fancy/examples/text/text-along-path-demo"), { ssr: false }),
+  "box-carousel": dynamic(() => import("@/components/fancy/examples/carousel/box-carousel-demo"), { ssr: false }),
+  "animated-gradient-svg": dynamic(() => import("@/components/fancy/examples/background/animated-gradient-demo"), { ssr: false }),
+  "pixel-trail": dynamic(() => import("@/components/fancy/examples/background/pixel-trail-demo"), { ssr: false }),
+  "elastic-line": dynamic(() => import("@/components/fancy/examples/physics/elastic-line-demo"), { ssr: false }),
+  "gravity": dynamic(() => import("@/components/fancy/examples/physics/gravity-demo"), { ssr: false }),
+  "cursor-attractor-and-gravity": dynamic(() => import("@/components/fancy/examples/physics/cursor-attractor-and-gravity-demo"), { ssr: false }),
+  "image-trail": dynamic(() => import("@/components/fancy/examples/image/image-trail-demo"), { ssr: false }),
+  "parallax-floating": dynamic(() => import("@/components/fancy/examples/image/parallax-floating-demo"), { ssr: false }),
+  "gooey-svg-filter": dynamic(() => import("@/components/fancy/examples/filter/gooey-svg-filter-demo"), { ssr: false }),
+  "pixelate-svg-filter": dynamic(() => import("@/components/fancy/examples/filter/pixelate-svg-filter-demo"), { ssr: false }),
+  "drag-elements": dynamic(() => import("@/components/fancy/examples/blocks/drag-elements-demo"), { ssr: false }),
+  "circling-elements": dynamic(() => import("@/components/fancy/examples/blocks/circling-elements-demo"), { ssr: false }),
+  "media-between-text": dynamic(() => import("@/components/fancy/examples/blocks/media-between-text-demo"), { ssr: false }),
+  "css-box": dynamic(() => import("@/components/fancy/examples/blocks/css-box-demo"), { ssr: false }),
+  "screensaver": dynamic(() => import("@/components/fancy/examples/blocks/screensaver-demo"), { ssr: false }),
+  "sticky-footer": dynamic(() => import("@/components/fancy/examples/blocks/sticky-footer-demo"), { ssr: false }),
+  "float": dynamic(() => import("@/components/fancy/examples/blocks/float-demo"), { ssr: false }),
+  "stacking-cards": dynamic(() => import("@/components/fancy/examples/blocks/stacking-cards-demo"), { ssr: false }),
+  "simple-marquee": dynamic(() => import("@/components/fancy/examples/blocks/simple-marquee-demo"), { ssr: false }),
+  "marquee-along-svg-path": dynamic(() => import("@/components/fancy/examples/blocks/marquee-along-svg-path-demo"), { ssr: false }),
 };
 
 function BenchoGooFilter() {
@@ -174,6 +231,7 @@ export function KokonutAIPreview({
 }) {
   const Comp = registry[slug];
   const hostRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(!compact);
 
   useEffect(() => {
@@ -196,29 +254,53 @@ export function KokonutAIPreview({
     return () => io.disconnect();
   }, [compact, visible]);
 
+  useAutoDemo(stageRef, {
+    enabled: compact && visible,
+    mode: "auto",
+    seed: slug,
+    intervalMs: 2600,
+  });
+
   if (!Comp) return null;
   const isBencho = slug.startsWith("bencho-");
+  const isFullBleed =
+    slug.endsWith("-background") ||
+    slug === "flow-field" ||
+    slug === "dot-field" ||
+    slug === "background-paths" ||
+    slug === "pixel-trail" ||
+    slug === "animated-gradient-with-svg" ||
+    slug === "gravity" ||
+    slug === "parallax-floating";
 
   if (compact) {
     return (
       <div
         ref={hostRef}
-        className={`relative flex h-[240px] w-full items-center justify-center overflow-hidden bg-(--stage) p-4 ${
-          isBencho ? "bencho-scope" : ""
-        }`}
+        className={`relative flex h-[272px] w-full items-center justify-center overflow-hidden rounded-[22px] bg-[#f4f5f7] ring-1 ring-inset ring-black/[0.055] transition-[background-color,box-shadow] duration-300 group-hover:bg-[#eff0f4] group-hover:ring-black/[0.13] dark:bg-[#131316] dark:ring-white/[0.08] dark:group-hover:bg-[#17171b] dark:group-hover:ring-white/[0.16] ${
+          isFullBleed ? "p-0" : "p-5"
+        } ${isBencho ? "bencho-scope" : ""}`}
       >
         {isBencho && visible && <BenchoGooFilter />}
         {visible ? (
-          <div className="pointer-events-none flex w-[480px] shrink-0 origin-center scale-[0.68] items-center justify-center">
-            <Comp />
-          </div>
+          isFullBleed ? (
+            <div
+              ref={stageRef}
+              className="pointer-events-none flex h-[440px] w-[640px] shrink-0 origin-center scale-[0.64] items-center justify-center overflow-hidden"
+            >
+              <Comp />
+            </div>
+          ) : (
+            <div
+              ref={stageRef}
+              className="pointer-events-none flex w-[460px] shrink-0 origin-center scale-[0.75] items-center justify-center"
+            >
+              <Comp />
+            </div>
+          )
         ) : (
           <div className="h-24 w-48 animate-pulse rounded-xl bg-(--muted)/60" aria-hidden="true" />
         )}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-(--stage) to-transparent"
-        />
       </div>
     );
   }

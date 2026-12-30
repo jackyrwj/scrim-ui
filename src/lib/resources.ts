@@ -386,6 +386,18 @@ export const resources: ResourceEntry[] = [
 
   /* ---------------------------- Design Tools -------------------------- */
   {
+    name: "Chart Studio (Figma Plugin)",
+    url: "https://www.figma.com/community/plugin/1688934672862377167/chart-studio-line-chart-bar-chart-area-chart-pie-chart-scatter-chart-radar-chart",
+    category: "design",
+    description:
+      "Our companion Figma plugin for building 43 Apache ECharts types with CSV/Excel import and custom themes directly in Figma, FigJam & Slides.",
+    free: true,
+    ai_native: false,
+    source: "official",
+    notes: "Built by Scrim UI — try the live web sandbox at /chart-studio before installing.",
+    tags: ["figma", "charts", "echarts", "plugin"],
+  },
+  {
     name: "Figma Community",
     url: "https://www.figma.com/community",
     category: "design",

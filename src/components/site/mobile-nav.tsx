@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { siteNav } from "@/lib/nav";
+import { exploreNav, siteNav } from "@/lib/nav";
 
 export function MobileNav({ account }: { account?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -27,7 +27,7 @@ export function MobileNav({ account }: { account?: React.ReactNode }) {
   }, [open]);
 
   return (
-    <div className="xl:hidden">
+    <div className="md:hidden">
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -76,6 +76,21 @@ export function MobileNav({ account }: { account?: React.ReactNode }) {
                   {item.label}
                 </Link>
               ))}
+              <div className="mt-2 border-t border-(--border) pt-2">
+                <p className="px-3 pb-1 text-[11px] font-semibold tracking-wider text-(--muted-foreground) uppercase">
+                  Explore
+                </p>
+                {exploreNav.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="flex flex-col rounded-lg px-3 py-2 transition-colors hover:bg-(--muted)"
+                  >
+                    <span className="text-sm font-medium text-(--foreground)">{item.label}</span>
+                    <span className="text-xs text-(--muted-foreground)">{item.description}</span>
+                  </Link>
+                ))}
+              </div>
               {account && (
                 <div className="mt-2 flex flex-col gap-1 border-t border-(--border) pt-2">
                   {account}

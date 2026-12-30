@@ -53,9 +53,10 @@ export const FREE_PLAN = {
   priceCents: 0,
   currency: "USD",
   features: [
-    "Full source for every component — all of them",
-    "MIT licensed for commercial projects",
-    "Install with shadcn CLI or copy and paste — no account required",
+    "Full source for 99 free motion & AI React components",
+    "All 153 official Design Systems & 82 Figma kit links",
+    "Interactive previews for every component — no account required",
+    "MIT licensed for personal & commercial projects",
   ],
 } as const;
 
@@ -68,11 +69,11 @@ export const PRO_PLAN = {
   billing: "One-time payment",
   features: [
     "Everything in Free",
-    "Complete AI app templates with real routes and data flow",
-    "Resumable agents, grounded retrieval, streaming and async jobs",
-    "Full source for every Pro template",
+    "Full TypeScript source for all 42 Pro flagship components",
+    "Shader backgrounds, physics micro-interactions & AI agent workflows",
+    "Complete AI app templates and multi-component patterns",
     "Unlimited personal and client projects",
-    "Lifetime access and future Pro releases",
+    "Lifetime access and all future Pro component releases",
     "Ad-free browsing across Scrim UI",
   ],
 } as const;

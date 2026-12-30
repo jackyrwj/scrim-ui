@@ -1,26 +1,71 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { components } from "@/lib/registry";
-import { publishedTemplates } from "@/lib/templates";
+import {
+  FLAGSHIP_GROUPS,
+  freeFlagshipCount,
+  isFlagshipPro,
+  kokonutAIComponents,
+  proFlagshipCount,
+} from "@/lib/kokonut-ai-catalog";
 import { FREE_PLAN, FREE_PRICE, PRO_PLAN, PRO_PRICE } from "@/lib/pro";
 import { hasActiveEntitlement } from "@/lib/account-store.server";
 import { clerkConfigured, getViewer } from "@/lib/auth.server";
 import { databaseConfigured } from "@/lib/db.server";
 import { stripeApiConfigured } from "@/lib/stripe-client.server";
 import { ProBadge } from "@/components/pro/pro-badge";
+import { KokonutAIPreview } from "@/components/component-page/kokonut-ai-preview";
+
+const PRO_SHOWCASE_SLUGS = [
+  "liquid-gauge",
+  "caustics-background",
+  "ai-tool-approval",
+  "detent-dial",
+] as const;
+
+const proShowcaseItems = PRO_SHOWCASE_SLUGS.map((slug) =>
+  kokonutAIComponents.find((c) => c.slug === slug),
+).filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const PRO_FAQS = [
+  {
+    q: "Is this really a one-time payment?",
+    a: "Yes. You pay $19.99 once during early-bird pricing (regularly $49) and get lifetime access to all current and future Pro components. No recurring subscription and no automatic renewals.",
+  },
+  {
+    q: "What stack and dependencies do the components use?",
+    a: "Every component is written in clean TypeScript for React 19 and Tailwind CSS, powered by Motion and Lucide icons. Copy-paste straight into Next.js, Vite, or Remix projects with zero proprietary runtime lock-in.",
+  },
+  {
+    q: "Can I use Pro components in commercial and client projects?",
+    a: "Yes. A single Pro license covers unlimited personal, commercial SaaS, and client projects. The only restriction is redistributing the raw library itself as a competing component kit.",
+  },
+  {
+    q: "How do I get the source code after checkout?",
+    a: "Right after Stripe checkout completes, Pro unlocks automatically on your account. Every Pro component page immediately reveals its full copy-ready TypeScript source whenever you are signed in.",
+  },
+  {
+    q: "Are upstream open-source attributions preserved?",
+    a: "Yes. Scrim UI transparently preserves upstream MIT attributions where applicable. Pro supports our curated multi-library integration, interactive sandboxes, production polish, and ongoing new releases.",
+  },
+  {
+    q: "What if I run into a bug or compatibility issue?",
+    a: "DM @scrimuidev on X or open an issue on GitHub via the footer links. We actively maintain compatibility with the latest React, Next.js, and Tailwind releases.",
+  },
+];
 
 export const metadata: Metadata = {
-  title: "Pricing — Free UI Components and Pro Workflows",
-  description:
-    "Free gives you reusable AI interface components. Pro gives you complete application templates and production workflows with one payment and lifetime updates.",
+  title: "Pricing — Free UI Components and Pro Access",
+  description: `Start with ${freeFlagshipCount} free motion & AI React components and 153 official design systems. Unlock full source for all ${proFlagshipCount} Pro physics, shader & AI workflow components with one payment.`,
 };
 
-/* Counted here rather than written into lib/pro.ts on purpose: the tier
-   feature lists describe what the licence COVERS, which does not change, and
-   this describes what is in the box TODAY, which does. Deriving it means the
-   page cannot promise a component that has not shipped, and cannot forget to
-   mention one that has. */
-const proComponents = components.filter((c) => c.status === "published" && c.tier === "pro");
+/* Derived directly from the flagship catalog at render time so the inventory
+   always matches the real Pro gate on component pages. */
+const proComponentsByGroup = FLAGSHIP_GROUPS.map((group) => ({
+  group: group.key,
+  items: kokonutAIComponents.filter(
+    (c) => c.group === group.key && isFlagshipPro(c.slug),
+  ),
+})).filter((entry) => entry.items.length > 0);
 
 function CheckIcon() {
   return (
@@ -52,8 +97,9 @@ export default async function ProPage() {
           Unlock all access
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-(--muted-foreground)">
-          Pair our 18 flagship open-source AI components, Chart Studio, and 153 design systems
-          with complete Next.js Pro app templates and production workflows.
+          Start with {freeFlagshipCount} free React components and 153 official design systems.
+          Upgrade once to unlock full source for all {proFlagshipCount} Pro physics, shader &amp;
+          AI workflow components — plus lifetime updates.
         </p>
       </div>
 
@@ -101,14 +147,24 @@ export default async function ProPage() {
           style={{ boxShadow: "var(--shadow-md)" }}
         >
           <div className="border-b border-(--primary)/20 pb-5">
-            <div className="flex items-center gap-2.5">
-              <h2 className="text-lg font-semibold">{PRO_PLAN.name}</h2>
-              <span className="size-2 rounded-full bg-(--primary)" aria-hidden />
-              <ProBadge />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-lg font-semibold">{PRO_PLAN.name}</h2>
+                <span className="size-2 rounded-full bg-(--primary)" aria-hidden />
+                <ProBadge />
+              </div>
+              <span className="rounded-full bg-(--primary)/10 px-2.5 py-0.5 text-[11px] font-semibold text-(--primary)">
+                Early-bird · Save 60%
+              </span>
             </div>
-            <p className="mt-1 text-sm text-(--muted-foreground)">Lifetime access</p>
+            <p className="mt-1 text-sm text-(--muted-foreground)">
+              Lifetime access · No subscription
+            </p>
           </div>
-          <div className="mt-6 flex flex-wrap items-baseline gap-x-2 gap-y-1.5">
+          <div className="mt-6 flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
+            <span className="text-xl font-medium text-(--muted-foreground)/70 line-through">
+              $49
+            </span>
             <span className="text-4xl font-bold tracking-tight">{PRO_PRICE}</span>
             <span className="text-sm text-(--muted-foreground)">/ one-time</span>
           </div>
@@ -123,6 +179,7 @@ export default async function ProPage() {
           ) : !viewer && authReady ? (
             <Link
               href="/sign-in"
+              rel="nofollow"
               className="mt-6 flex h-11 w-full items-center justify-center rounded-full bg-(--accent) text-sm font-semibold text-(--accent-foreground) transition-opacity hover:opacity-90"
             >
               Sign in to get Pro
@@ -150,11 +207,70 @@ export default async function ProPage() {
         </div>
       </div>
 
-      {/* Counted, never claimed: the inventory a buyer gets today, derived
-          from the registry at render time so it can never oversell. Styled to
-          match the Pro card above so the list reads as "that card's contents",
-          not as site navigation. */}
-      {(publishedTemplates.length > 0 || proComponents.length > 0) && (
+      {/* Live Pro Component Previews */}
+      {proShowcaseItems.length > 0 && (
+        <section className="mt-16">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-(--muted-foreground)">
+                Live inside Pro
+              </p>
+              <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+                See what you unlock immediately
+              </h2>
+            </div>
+            <Link
+              href="/components?tier=pro"
+              className="text-xs font-medium text-(--muted-foreground) transition-colors hover:text-(--foreground)"
+            >
+              Browse all {proFlagshipCount} Pro components →
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-x-5 gap-y-7 sm:grid-cols-2">
+            {proShowcaseItems.map((item) => (
+              <Link
+                key={item.slug}
+                href={`/components/${item.slug}`}
+                className="gallery-card group"
+              >
+                <KokonutAIPreview slug={item.slug} compact />
+                <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
+                  <span className="truncate text-[13.5px] font-medium tracking-[-0.012em] text-(--foreground)">
+                    {item.name}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-(--foreground)/[0.06] px-2 py-0.5 text-[10px] font-medium tracking-wide text-(--muted-foreground) uppercase">
+                    Pro
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Tech stack & license assurance strip */}
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-(--border) bg-(--muted)/35 px-5 py-4 text-xs text-(--muted-foreground)">
+        {[
+          "React 19",
+          "Next.js & Vite Ready",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "Motion Physics",
+          "Commercial License",
+        ].map((pill) => (
+          <span
+            key={pill}
+            className="rounded-full border border-(--border) bg-(--card) px-3 py-1 font-medium text-(--foreground)"
+          >
+            {pill}
+          </span>
+        ))}
+      </div>
+
+      {/* Counted, never claimed: the exact Pro components unlocked today,
+          derived directly from PRO_FLAGSHIP_SLUGS. */}
+      {proComponentsByGroup.length > 0 && (
         <div
           className="mt-12 rounded-xl border border-(--primary)/30 bg-(--card) p-7"
           style={{ boxShadow: "var(--shadow-md)" }}
@@ -165,49 +281,64 @@ export default async function ProPage() {
               <ProBadge />
             </div>
             <p className="text-sm text-(--muted-foreground)">
-              {publishedTemplates.length} templates
-              {proComponents.length > 0 && ` · ${proComponents.length} components`}
+              {proFlagshipCount} Pro components across {proComponentsByGroup.length} categories
             </p>
           </div>
 
-          <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-(--muted-foreground)">
-            Templates
-          </h3>
-          <ul className="mt-2 grid gap-0.5 sm:grid-cols-2 lg:grid-cols-3">
-            {publishedTemplates.map((t) => (
-              <li key={t.slug}>
-                <Link
-                  href={`/templates/${t.slug}`}
-                  className="group flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-(--muted)"
-                >
-                  {t.name}
-                </Link>
-              </li>
+          <div className="mt-6 space-y-6">
+            {proComponentsByGroup.map(({ group, items }) => (
+              <div key={group}>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-(--muted-foreground)">
+                  {group} · {items.length}
+                </h3>
+                <ul className="mt-2 grid gap-0.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {items.map((c) => (
+                    <li key={c.slug}>
+                      <Link
+                        href={`/components/${c.slug}`}
+                        className="group flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-(--muted)"
+                      >
+                        <span className="truncate">{c.name}</span>
+                        <span className="text-xs text-(--muted-foreground) opacity-0 transition-opacity group-hover:opacity-100">
+                          →
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-
-          {proComponents.length > 0 && (
-            <>
-              <h3 className="mt-6 text-xs font-semibold uppercase tracking-wider text-(--muted-foreground)">
-                Production components
-              </h3>
-              <ul className="mt-2 grid gap-0.5 sm:grid-cols-2 lg:grid-cols-3">
-                {proComponents.map((c) => (
-                  <li key={c.slug}>
-                    <Link
-                      href={`/components/${c.slug}`}
-                      className="group flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-(--muted)"
-                    >
-                      {c.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
+          </div>
         </div>
       )}
 
+      {/* FAQ */}
+      <section className="mt-16">
+        <div className="text-center">
+          <p className="text-xs font-semibold uppercase tracking-wider text-(--muted-foreground)">
+            FAQ
+          </p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight">
+            Common questions before upgrading
+          </h2>
+        </div>
+
+        <div className="mt-8 divide-y divide-(--border) overflow-hidden rounded-2xl border border-(--border) bg-(--card)">
+          {PRO_FAQS.map((item) => (
+            <details key={item.q} className="group px-6 py-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-(--foreground) [&::-webkit-details-marker]:hidden">
+                <span>{item.q}</span>
+                <span className="shrink-0 text-lg leading-none text-(--muted-foreground) transition-transform duration-200 group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 pr-8 text-sm leading-6 text-(--muted-foreground)">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

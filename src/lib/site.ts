@@ -23,3 +23,14 @@ export const SITE_NAME = "Scrim UI";
  * than being spelled out at each call site.
  */
 export const SITE_REPO = "https://github.com/jackyrwj/scrim-ui";
+
+/**
+ * Official X (Twitter) handle for updates, support, and partnerships.
+ */
+export const SITE_X_URL = "https://x.com/scrimuidev";
+
+/**
+ * Companion Figma plugin published on Figma Community.
+ */
+export const CHART_STUDIO_FIGMA_URL =
+  "https://www.figma.com/community/plugin/1688934672862377167/chart-studio-line-chart-bar-chart-area-chart-pie-chart-scatter-chart-radar-chart";

@@ -38,10 +38,17 @@ const nextConfig: NextConfig = {
     "/templates/[slug]": TEMPLATE_FILES,
   },
 
-  /* Guides merged into Inspiration (2026-08-17) — keep old URLs alive. */
+  /* Guides merged into Inspiration (2026-08-17); legacy templates/tools/categories
+     retired in favor of Patterns, Chart Studio, and the flagship Components catalog. */
   redirects: async () => [
     { source: "/guides", destination: "/inspiration", permanent: true },
     { source: "/guides/:slug", destination: "/inspiration/:slug", permanent: true },
+    { source: "/templates", destination: "/patterns", permanent: true },
+    { source: "/templates/:path*", destination: "/patterns", permanent: true },
+    { source: "/tools", destination: "/chart-studio", permanent: true },
+    { source: "/tools/:path*", destination: "/chart-studio", permanent: true },
+    { source: "/categories", destination: "/components", permanent: true },
+    { source: "/categories/:path*", destination: "/components", permanent: true },
 
     /* The project's auto-assigned Vercel alias cannot be deleted, so it is
        sent to the canonical host instead. Matched by exact hostname: preview

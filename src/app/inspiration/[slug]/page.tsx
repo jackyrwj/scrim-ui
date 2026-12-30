@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getInspirationEntry, inspirationEntries } from "@/lib/inspiration";
-import { components } from "@/lib/registry";
+import { kokonutAIComponents } from "@/lib/kokonut-ai-catalog";
 import { pageConfigs } from "@/showcase/registry";
 import { BrandIcon } from "@/components/brands/brand-icon";
 import { PreviewFrame } from "@/components/component-page/preview-frame";
@@ -41,8 +41,16 @@ export default async function InspirationArticlePage({ params }: Props) {
   const entry = getInspirationEntry(slug);
   if (!entry) notFound();
 
-  const linkedComponents = entry.componentSlugs
-    .map((cslug) => components.find((c) => c.slug === cslug))
+  const recommendedFlagshipSlugs = [
+    "ai-prompt",
+    "ai-tool-approval",
+    "ai-diff-review",
+    "ai-citations",
+    "ai-agent-lanes",
+    "ai-voice",
+  ];
+  const linkedComponents = recommendedFlagshipSlugs
+    .map((cslug) => kokonutAIComponents.find((c) => c.slug === cslug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
   return (

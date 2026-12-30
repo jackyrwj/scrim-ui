@@ -39,7 +39,6 @@ import {
   getBrandAsset,
   type DesignSystemCollection,
   type DesignSystemEntry,
-  type DesignSystemLanguage,
   type DesignSystemPlatform,
   type DesignSystemSort,
   type DesignSystemView,
@@ -49,7 +48,6 @@ const STORAGE_KEY = "scrimui-dsh-prefs:v1";
 
 interface StoredPrefs {
   favorites: string[];
-  language: DesignSystemLanguage;
   view: DesignSystemView;
 }
 
@@ -108,10 +106,8 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
   const [collection, setCollection] = useState<DesignSystemCollection>("all");
   const [sort, setSort] = useState<DesignSystemSort>("featured");
   const [view, setView] = useState<DesignSystemView>("list");
-  const [language, setLanguage] = useState<DesignSystemLanguage>("en");
   const [favorites, setFavorites] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
-  const [selected, setSelected] = useState<DesignSystemEntry | null>(null);
 
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -123,7 +119,6 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
         if (Array.isArray(parsed.favorites)) {
           setFavorites(parsed.favorites.filter((x): x is string => typeof x === "string"));
         }
-        if (parsed.language === "zh" || parsed.language === "en") setLanguage(parsed.language);
         if (parsed.view === "grid" || parsed.view === "list") setView(parsed.view);
       }
     } catch {
@@ -136,22 +131,17 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
   useEffect(() => {
     if (!hydrated) return;
     try {
-      const payload: StoredPrefs = { favorites, language, view };
+      const payload: StoredPrefs = { favorites, view };
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Ignore storage write failures
     }
-  }, [favorites, language, view, hydrated]);
+  }, [favorites, view, hydrated]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape" && selected) {
-        setSelected(null);
-        return;
-      }
       if (
         e.key === "/" &&
-        !selected &&
         document.activeElement?.tagName !== "INPUT" &&
         document.activeElement?.tagName !== "TEXTAREA"
       ) {
@@ -161,7 +151,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
     }
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selected]);
+  }, []);
 
   const figmaCount = useMemo(() => systems.filter((s) => Boolean(s.figma)).length, [systems]);
 
@@ -199,11 +189,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                language === "zh"
-                  ? "搜索设计系统、公司或关键词（如 Ant、Shopify、电商…）按 / 聚焦"
-                  : "Search design systems, companies, or tags (press / to focus)…"
-              }
+              placeholder="Search design systems, companies, or tags (press / to focus)…"
               aria-label="Search design systems"
               className="h-10 w-full rounded-xl border border-(--border) bg-(--background) pr-9 pl-9 text-sm text-(--foreground) placeholder:text-(--muted-foreground) focus:border-(--foreground)/40 focus:outline-none"
             />
@@ -235,7 +221,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
                     : "text-(--muted-foreground) hover:text-(--foreground)"
                 }`}
               >
-                {language === "zh" ? "知名优先" : "Featured"}
+                Featured
               </button>
               <button
                 type="button"
@@ -247,35 +233,6 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
                 }`}
               >
                 A–Z
-              </button>
-            </div>
-
-            <div
-              role="group"
-              aria-label="Description language"
-              className="inline-flex rounded-xl border border-(--border) bg-(--background) p-0.5 text-xs"
-            >
-              <button
-                type="button"
-                onClick={() => setLanguage("en")}
-                className={`rounded-lg px-2.5 py-1.5 font-medium transition-colors ${
-                  language === "en"
-                    ? "bg-(--primary-muted) text-(--foreground)"
-                    : "text-(--muted-foreground) hover:text-(--foreground)"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage("zh")}
-                className={`rounded-lg px-2.5 py-1.5 font-medium transition-colors ${
-                  language === "zh"
-                    ? "bg-(--primary-muted) text-(--foreground)"
-                    : "text-(--muted-foreground) hover:text-(--foreground)"
-                }`}
-              >
-                中文
               </button>
             </div>
 
@@ -321,17 +278,17 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
               [
                 {
                   id: "all",
-                  label: language === "zh" ? "全部" : "All",
+                  label: "All",
                   count: systems.length,
                 },
                 {
                   id: "figma",
-                  label: language === "zh" ? "含 Figma" : "Figma Ready",
+                  label: "Figma Ready",
                   count: figmaCount,
                 },
                 {
                   id: "favorites",
-                  label: language === "zh" ? "已收藏" : "Saved",
+                  label: "Saved",
                   count: favorites.length,
                 },
               ] as const
@@ -371,7 +328,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
                       : "text-(--muted-foreground) hover:bg-(--muted) hover:text-(--foreground)"
                   }`}
                 >
-                  {p === "All" && language === "zh" ? "全平台" : p}
+                  {p}
                 </button>
               );
             })}
@@ -381,11 +338,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
 
       {/* Results count */}
       <div className="flex items-center justify-between text-xs text-(--muted-foreground)">
-        <p>
-          {language === "zh"
-            ? `共显示 ${filtered.length} / ${systems.length} 个设计系统`
-            : `Showing ${filtered.length} of ${systems.length} design systems`}
-        </p>
+        <p>{`Showing ${filtered.length} of ${systems.length} design systems`}</p>
         {(query || platform !== "All" || collection !== "all") && (
           <button
             type="button"
@@ -396,7 +349,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
             }}
             className="underline underline-offset-4 hover:text-(--foreground)"
           >
-            {language === "zh" ? "重置筛选" : "Reset filters"}
+            Reset filters
           </button>
         )}
       </div>
@@ -406,21 +359,13 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
         <div className="rounded-2xl border border-dashed border-(--border) py-16 text-center">
           <p className="text-sm font-medium text-(--foreground)">
             {collection === "favorites"
-              ? language === "zh"
-                ? "还没有收藏任何设计系统"
-                : "No saved design systems yet"
-              : language === "zh"
-                ? "没有匹配的设计系统"
-                : "No matching design systems"}
+              ? "No saved design systems yet"
+              : "No matching design systems"}
           </p>
           <p className="mt-1 text-xs text-(--muted-foreground)">
             {collection === "favorites"
-              ? language === "zh"
-                ? "点击列表右侧的书签图标即可将常用体系收藏到本机。"
-                : "Click the bookmark icon on any system to save it locally."
-              : language === "zh"
-                ? "试试更换关键词，或切换回“全平台 / 全部”。"
-                : "Try another keyword or clear your platform filter."}
+              ? "Click the bookmark icon on any system to save it locally."
+              : "Try another keyword or clear your platform filter."}
           </p>
         </div>
       ) : view === "list" ? (
@@ -433,9 +378,10 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
                 key={system.id}
                 className="group flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-(--muted)/50"
               >
-                <button
-                  type="button"
-                  onClick={() => setSelected(system)}
+                <a
+                  href={system.website || system.figma || "#"}
+                  target="_blank"
+                  rel="noreferrer noopener"
                   className="flex min-w-0 flex-1 items-center gap-3.5 text-left"
                 >
                   <BrandMark system={system} />
@@ -449,10 +395,10 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
                       </span>
                     </div>
                     <p className="mt-0.5 line-clamp-1 text-xs text-(--muted-foreground)">
-                      {system.description[language]}
+                      {system.description.en}
                     </p>
                   </div>
-                </button>
+                </a>
 
                 <div className="flex shrink-0 items-center gap-1.5">
                   <div className="hidden items-center gap-1 md:flex">
@@ -520,9 +466,10 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelected(system)}
+                    <a
+                      href={system.website || system.figma || "#"}
+                      target="_blank"
+                      rel="noreferrer noopener"
                       className="flex min-w-0 items-center gap-3 text-left"
                     >
                       <BrandMark system={system} />
@@ -534,7 +481,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
                           {system.company}
                         </p>
                       </div>
-                    </button>
+                    </a>
                     <button
                       type="button"
                       onClick={() => toggleFavorite(system.id)}
@@ -553,7 +500,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
                   </div>
 
                   <p className="mt-3 line-clamp-2 text-xs leading-5 text-(--muted-foreground)">
-                    {system.description[language]}
+                    {system.description.en}
                   </p>
                 </div>
 
@@ -588,7 +535,7 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
                         className="inline-flex items-center gap-1 rounded-lg border border-(--border) bg-(--background) px-2 py-1 text-[11px] font-medium text-(--muted-foreground) transition-colors hover:text-(--foreground)"
                       >
                         <ExternalLink className="h-3 w-3" />
-                        <span>{language === "zh" ? "官网" : "Docs"}</span>
+                        <span>Docs</span>
                       </a>
                     )}
                   </div>
@@ -607,14 +554,10 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
           </span>
           <div>
             <p className="text-sm font-medium text-(--foreground)">
-              {language === "zh"
-                ? "想直接把专业设计体系落地到 AI 产品里？"
-                : "Building an AI product on top of these design systems?"}
+              Building an AI product on top of these design systems?
             </p>
             <p className="mt-0.5 text-xs text-(--muted-foreground)">
-              {language === "zh"
-                ? "浏览 Scrim UI 的开源 AI 组件与完整生产级 Pro 应用模板（流式对话、推理链、工具审批）。"
-                : "Pair them with Scrim UI’s copy-ready AI components and full-stack Pro app templates."}
+              Pair them with Scrim UI’s copy-ready motion, shader &amp; AI React components.
             </p>
           </div>
         </div>
@@ -623,125 +566,16 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
             href="/components"
             className="rounded-full border border-(--border) bg-(--background) px-3.5 py-1.5 text-xs font-medium text-(--foreground) transition-colors hover:bg-(--muted)"
           >
-            {language === "zh" ? "浏览组件" : "Components"}
+            Components
           </Link>
           <Link
             href="/pro"
             className="rounded-full bg-(--primary) px-3.5 py-1.5 text-xs font-medium text-(--primary-foreground) transition-colors hover:bg-(--primary-hover)"
           >
-            {language === "zh" ? "查看 Pro 模板" : "Explore Pro"}
+            Explore Pro
           </Link>
         </div>
       </div>
-
-      {/* Detail Modal */}
-      {selected && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="dsh-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
-          onClick={() => setSelected(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-2xl border border-(--border) bg-(--background) p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3.5">
-                <BrandMark system={selected} large />
-                <div>
-                  <h2 id="dsh-modal-title" className="text-lg font-semibold text-(--foreground)">
-                    {selected.name}
-                  </h2>
-                  <p className="text-xs text-(--muted-foreground)">{selected.company}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Close details"
-                className="rounded-lg p-1.5 text-(--muted-foreground) hover:bg-(--muted) hover:text-(--foreground)"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <p className="mt-4 text-sm leading-6 text-(--foreground)/90">
-              {selected.description[language]}
-            </p>
-
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {selected.platforms.map((p) => (
-                <span
-                  key={p}
-                  className="rounded-md bg-(--muted) px-2 py-0.5 text-xs text-(--muted-foreground)"
-                >
-                  {p}
-                </span>
-              ))}
-              {selected.aliases.slice(0, 6).map((alias) => (
-                <span
-                  key={alias}
-                  className="rounded-md border border-(--border) px-2 py-0.5 text-xs text-(--muted-foreground)"
-                >
-                  {alias}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-(--border) pt-4">
-              <button
-                type="button"
-                onClick={() => toggleFavorite(selected.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
-                  favSet.has(selected.id)
-                    ? "border-(--foreground)/30 bg-(--primary-muted) text-(--foreground)"
-                    : "border-(--border) bg-(--background) text-(--muted-foreground) hover:text-(--foreground)"
-                }`}
-              >
-                <Bookmark
-                  className={`h-3.5 w-3.5 ${favSet.has(selected.id) ? "fill-current" : ""}`}
-                />
-                <span>
-                  {favSet.has(selected.id)
-                    ? language === "zh"
-                      ? "已收藏"
-                      : "Saved"
-                    : language === "zh"
-                      ? "收藏"
-                      : "Save"}
-                </span>
-              </button>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {selected.figma && (
-                  <a
-                    href={selected.figma}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-(--border) bg-(--background) px-4 py-2 text-xs font-medium text-(--foreground) transition-colors hover:bg-(--muted)"
-                  >
-                    <FigmaIcon className="h-3.5 w-3.5" />
-                    <span>{language === "zh" ? "打开 Figma 资源" : "Open Figma Kit"}</span>
-                  </a>
-                )}
-                {selected.website && (
-                  <a
-                    href={selected.website}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-(--primary) px-4 py-2 text-xs font-medium text-(--primary-foreground) transition-colors hover:bg-(--primary-hover)"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    <span>{language === "zh" ? "访问官网文档" : "Visit Docs"}</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -3,14 +3,22 @@
     "id": "ant-design",
     "name": "Ant Design",
     "company": "Alibaba · Ant Group",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://ant.design/",
     "figma": "https://www.antforfigma.com/",
     "description": {
       "en": "An enterprise UI system from Ant Group. Browse patterns for forms, tables, navigation, and complex web applications.",
       "zh": "蚂蚁集团的企业级 UI 设计体系，适合参考表单、表格、导航与复杂 Web 应用的组件模式。"
     },
-    "aliases": ["蚂蚁", "阿里", "Antd", "Alibaba", "企业后台"],
+    "aliases": [
+      "蚂蚁",
+      "阿里",
+      "Antd",
+      "Alibaba",
+      "企业后台"
+    ],
     "featured": true,
     "color": "#2464bb",
     "mark": "A",
@@ -21,14 +29,21 @@
     "id": "polaris-design-system",
     "name": "Polaris",
     "company": "Shopify",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://polaris.shopify.com/design",
-    "figma": "https://www.figma.com/community/file/1293611962331823010",
+    "figma": "",
     "description": {
       "en": "Shopify’s design resources for merchant experiences, with patterns for commerce workflows, content, and product interfaces.",
       "zh": "Shopify 面向商家体验的设计资源，可参考电商业务流程、界面内容和产品组件的组织方式。"
     },
-    "aliases": ["Shopify", "电商", "商家", "commerce"],
+    "aliases": [
+      "Shopify",
+      "电商",
+      "商家",
+      "commerce"
+    ],
     "featured": true,
     "color": "#357648",
     "mark": "P",
@@ -39,9 +54,11 @@
     "id": "mirotone-css-components",
     "name": "Mirotone CSS Components",
     "company": "Miro",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.mirotone.xyz/",
-    "figma": "https://www.figma.com/community/file/1125698230201231315",
+    "figma": "",
     "description": {
       "en": "Explore Miro’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Miro 的设计资源、规范及可用组件库，适用于 Web。"
@@ -56,9 +73,11 @@
     "id": "orbit-design-system",
     "name": "Orbit design system",
     "company": "Kiwicom",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://orbit.kiwi/",
-    "figma": "https://www.figma.com/community/file/832549862383280158",
+    "figma": "",
     "description": {
       "en": "Explore Kiwicom’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Kiwicom 的设计资源、规范及可用组件库，适用于 Web。"
@@ -73,9 +92,11 @@
     "id": "patternfly-design-system",
     "name": "PatternFly Design System",
     "company": "Red Hat",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.patternfly.org/",
-    "figma": "https://www.figma.com/community/file/1300826511900225842",
+    "figma": "",
     "description": {
       "en": "Explore Red Hat’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Red Hat 的设计资源、规范及可用组件库，适用于 Web。"
@@ -90,9 +111,11 @@
     "id": "evergreen-design-system",
     "name": "Evergreen Design System",
     "company": "Twilio · Segment",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://evergreen.segment.com/",
-    "figma": "https://www.figma.com/community/file/974362403539471944",
+    "figma": "",
     "description": {
       "en": "Explore Twilio · Segment’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Twilio · Segment 的设计资源、规范及可用组件库，适用于 Web。"
@@ -107,9 +130,11 @@
     "id": "paste-design-system",
     "name": "Paste Design System",
     "company": "Twilio",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://paste.twilio.design/",
-    "figma": "https://www.figma.com/community/file/1207476064127503112",
+    "figma": "",
     "description": {
       "en": "Explore Twilio’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Twilio 的设计资源、规范及可用组件库，适用于 Web。"
@@ -124,9 +149,11 @@
     "id": "garden-design-system",
     "name": "Garden Design System",
     "company": "Zendesk",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://garden.zendesk.com/",
-    "figma": "https://www.figma.com/community/file/1007120033679451660",
+    "figma": "",
     "description": {
       "en": "Explore Zendesk’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Zendesk 的设计资源、规范及可用组件库，适用于 Web。"
@@ -141,9 +168,11 @@
     "id": "aws-amplify-ui",
     "name": "AWS Amplify UI",
     "company": "Amazon",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://ui.docs.amplify.aws/react/getting-started/installation",
-    "figma": "https://www.figma.com/community/file/1047600760128127424",
+    "figma": "",
     "description": {
       "en": "Explore Amazon’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Amazon 的设计资源、规范及可用组件库，适用于 Web。"
@@ -158,9 +187,11 @@
     "id": "forma-36-design-system",
     "name": "Forma 36 Design System",
     "company": "Contentful",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://f36.contentful.com/",
-    "figma": "https://www.figma.com/community/file/1099314541500153018",
+    "figma": "",
     "description": {
       "en": "Explore Contentful’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Contentful 的设计资源、规范及可用组件库，适用于 Web。"
@@ -175,7 +206,9 @@
     "id": "vitamin-design-system-web",
     "name": "Vitamin Design System-Web",
     "company": "Decathlon",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.decathlon.design/726f8c765/p/75e137-digital-overview",
     "figma": "https://www.figma.com/community/file/1116652932009947171",
     "description": {
@@ -192,7 +225,10 @@
     "id": "vitamin-design-system-android",
     "name": "Vitamin Design System-Android",
     "company": "Decathlon",
-    "platforms": ["Mobile", "Android"],
+    "platforms": [
+      "Mobile",
+      "Android"
+    ],
     "website": "https://www.decathlon.design/726f8c765/p/75e137-digital-overview",
     "figma": "https://www.figma.com/community/file/1116656221679083563",
     "description": {
@@ -209,7 +245,10 @@
     "id": "vitamin-design-system-ios",
     "name": "Vitamin Design System-iOS",
     "company": "Decathlon",
-    "platforms": ["Mobile", "iOS"],
+    "platforms": [
+      "Mobile",
+      "iOS"
+    ],
     "website": "https://www.decathlon.design/726f8c765/p/75e137-digital-overview",
     "figma": "https://www.figma.com/community/file/1116653824026675237",
     "description": {
@@ -226,7 +265,9 @@
     "id": "porsche-design-system",
     "name": "Porsche Design System",
     "company": "Porsche",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://designsystem.porsche.com/v3/",
     "figma": null,
     "description": {
@@ -243,7 +284,9 @@
     "id": "blocks-design-system",
     "name": "Blocks Design System",
     "company": "CBRE Build",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://blocks.cbrebuild.com/",
     "figma": null,
     "description": {
@@ -260,7 +303,9 @@
     "id": "biings-design-system",
     "name": "Biings Design System",
     "company": "Biings Technologies",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://biings.design/#/",
     "figma": null,
     "description": {
@@ -277,7 +322,9 @@
     "id": "wanda-design-system",
     "name": "Wanda Design System",
     "company": "Wonderflow",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design.wonderflow.ai/",
     "figma": null,
     "description": {
@@ -294,7 +341,9 @@
     "id": "leafygreen-design-system",
     "name": "LeafyGreen Design System",
     "company": "MongoDB",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.mongodb.design/",
     "figma": null,
     "description": {
@@ -311,7 +360,9 @@
     "id": "mozilla-protocol-design-system",
     "name": "Mozilla Protocol Design System",
     "company": "Mozilla & Firefox",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://protocol.mozilla.org/",
     "figma": null,
     "description": {
@@ -328,7 +379,9 @@
     "id": "blueprint-design-system",
     "name": "Blueprint Design System",
     "company": "Palantir",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://blueprintjs.com/docs/",
     "figma": null,
     "description": {
@@ -345,7 +398,9 @@
     "id": "sprout-s-component-library",
     "name": "Sprout's component library",
     "company": "Sprout Social",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://seeds.sproutsocial.com/components/",
     "figma": null,
     "description": {
@@ -362,7 +417,9 @@
     "id": "geist-design-system",
     "name": "Geist Design System",
     "company": "Vercel",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://vercel.com/design/introduction",
     "figma": null,
     "description": {
@@ -379,7 +436,9 @@
     "id": "wise-design-system",
     "name": "Wise Design System",
     "company": "Wise",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://wise.design/",
     "figma": null,
     "description": {
@@ -396,7 +455,9 @@
     "id": "canvas-design-system",
     "name": "Canvas Design System",
     "company": "Workday",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://canvas.workday.com/",
     "figma": null,
     "description": {
@@ -413,7 +474,9 @@
     "id": "airtable-apps-ui-kit",
     "name": "Airtable Apps UI Kit",
     "company": "Airtable",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": null,
     "figma": "https://www.figma.com/community/file/862805330899066752",
     "description": {
@@ -431,14 +494,20 @@
     "id": "atlassian-design-system",
     "name": "Atlassian Design System",
     "company": "Atlassian",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://atlassian.design/components",
     "figma": "https://atlassian.design/get-started/design/figma-libraries",
     "description": {
       "en": "Foundations, components, and patterns for collaborative products, shaped by the teams behind Jira and Confluence.",
       "zh": "Jira 与 Confluence 团队的设计体系，涵盖协作产品的设计基础、组件与使用模式。"
     },
-    "aliases": ["Jira", "Confluence", "协作"],
+    "aliases": [
+      "Jira",
+      "Confluence",
+      "协作"
+    ],
     "featured": true,
     "color": "#245bcb",
     "mark": "A",
@@ -449,14 +518,23 @@
     "id": "material-design-3",
     "name": "Material Design 3",
     "company": "Google",
-    "platforms": ["Web", "Mobile", "Android"],
+    "platforms": [
+      "Web",
+      "Mobile",
+      "Android"
+    ],
     "website": "https://m3.material.io/",
     "figma": "https://www.figma.com/community/file/1035203688168086460",
     "description": {
       "en": "Google’s design language for adaptive interfaces, with guidance on components, color, typography, and interaction.",
       "zh": "Google 的界面设计语言，提供组件、色彩、排版与交互规范，适合参考自适应界面的设计方式。"
     },
-    "aliases": ["谷歌", "Google", "Material You", "材料设计"],
+    "aliases": [
+      "谷歌",
+      "Google",
+      "Material You",
+      "材料设计"
+    ],
     "featured": true,
     "color": "#6750a4",
     "mark": "M3",
@@ -467,14 +545,20 @@
     "id": "base-web-design",
     "name": "Base Web Design",
     "company": "Uber",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://baseweb.design/",
     "figma": "https://www.figma.com/community/file/805195278314519508",
     "description": {
       "en": "Explore Uber’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Uber 的设计资源、规范及可用组件库，适用于 Web。"
     },
-    "aliases": ["Uber", "优步", "Base UI"],
+    "aliases": [
+      "Uber",
+      "优步",
+      "Base UI"
+    ],
     "featured": true,
     "color": "#086a59",
     "mark": "BW",
@@ -482,27 +566,12 @@
     "priority": 11
   },
   {
-    "id": "mailchimp-pattern-library",
-    "name": "Mailchimp Pattern Library",
-    "company": "Mailchimp",
-    "platforms": ["Web"],
-    "website": "https://ux.mailchimp.com/",
-    "figma": null,
-    "description": {
-      "en": "Explore Mailchimp’s design resources, guidelines, and available libraries for Web.",
-      "zh": "查看 Mailchimp 的设计资源、规范及可用组件库，适用于 Web。"
-    },
-    "aliases": [],
-    "featured": false,
-    "color": "#086a59",
-    "mark": "MP",
-    "linkStatus": "unchecked"
-  },
-  {
     "id": "cloudscape-design-system",
     "name": "Cloudscape Design System",
     "company": "Amazon",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://cloudscape.design/",
     "figma": "https://www.figma.com/community/file/1217512017324273815",
     "description": {
@@ -519,14 +588,22 @@
     "id": "ios-17-and-ipados-17-library",
     "name": "iOS 17 and iPadOS 17 Library",
     "company": "Apple",
-    "platforms": ["Mobile", "iOS"],
+    "platforms": [
+      "Mobile",
+      "iOS"
+    ],
     "website": "https://developer.apple.com/design/human-interface-guidelines/",
     "figma": "https://developer.apple.com/design/resources/#ios-apps",
     "description": {
       "en": "Explore Apple’s design resources, guidelines, and available libraries for Mobile, iOS.",
       "zh": "查看 Apple 的设计资源、规范及可用组件库，适用于 Mobile、iOS。"
     },
-    "aliases": ["Apple", "苹果", "iPhone", "iPad"],
+    "aliases": [
+      "Apple",
+      "苹果",
+      "iPhone",
+      "iPad"
+    ],
     "featured": true,
     "color": "#2158a4",
     "mark": "I1",
@@ -537,14 +614,20 @@
     "id": "macos-sonoma-library",
     "name": "MacOS Sonoma Library",
     "company": "Apple",
-    "platforms": ["Desktop"],
+    "platforms": [
+      "Desktop"
+    ],
     "website": "https://developer.apple.com/design/human-interface-guidelines/",
     "figma": "https://developer.apple.com/design/resources/#macos-apps",
     "description": {
       "en": "Explore Apple’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Apple 的设计资源、规范及可用组件库，适用于 Web。"
     },
-    "aliases": ["Apple", "苹果", "macOS"],
+    "aliases": [
+      "Apple",
+      "苹果",
+      "macOS"
+    ],
     "featured": false,
     "color": "#4f46e5",
     "mark": "MS",
@@ -554,7 +637,9 @@
     "id": "visionos-library",
     "name": "VisionOS Library",
     "company": "Apple",
-    "platforms": ["XR"],
+    "platforms": [
+      "XR"
+    ],
     "website": "https://developer.apple.com/design/human-interface-guidelines/",
     "figma": "https://developer.apple.com/design/resources/#visionos-apps",
     "description": {
@@ -571,7 +656,9 @@
     "id": "fiori-design-guidelines",
     "name": "Fiori Design Guidelines",
     "company": "SAP",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://experience.sap.com/fiori-design-web/",
     "figma": "https://www.sap.com/design-system/fiori-design-web/v1-136/resources/libraries/design-stencils-for-figma",
     "description": {
@@ -588,14 +675,20 @@
     "id": "lightning-design-system",
     "name": "Lightning Design System",
     "company": "Salesforce",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.lightningdesignsystem.com/",
     "figma": "https://www.figma.com/community/file/854593583696357016",
     "description": {
       "en": "Explore Salesforce’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Salesforce 的设计资源、规范及可用组件库，适用于 Web。"
     },
-    "aliases": ["Salesforce", "销售易", "CRM"],
+    "aliases": [
+      "Salesforce",
+      "销售易",
+      "CRM"
+    ],
     "featured": true,
     "color": "#b42318",
     "mark": "LD",
@@ -606,14 +699,19 @@
     "id": "arco-design",
     "name": "Arco Design",
     "company": "Bytedance",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://arco.design/react/docs/start",
     "figma": "https://www.figma.com/community/file/1053233047330321743",
     "description": {
       "en": "Explore Bytedance’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Bytedance 的设计资源、规范及可用组件库，适用于 Web。"
     },
-    "aliases": ["字节跳动", "ByteDance"],
+    "aliases": [
+      "字节跳动",
+      "ByteDance"
+    ],
     "featured": true,
     "color": "#086a59",
     "mark": "AD",
@@ -624,14 +722,20 @@
     "id": "semi-design",
     "name": "Semi Design",
     "company": "Bytedance",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://semi.design/en-US/",
     "figma": "https://www.figma.com/community/file/1034817675495341827",
     "description": {
       "en": "Explore Bytedance’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Bytedance 的设计资源、规范及可用组件库，适用于 Web。"
     },
-    "aliases": ["字节跳动", "ByteDance", "抖音"],
+    "aliases": [
+      "字节跳动",
+      "ByteDance",
+      "抖音"
+    ],
     "featured": false,
     "color": "#326861",
     "mark": "SD",
@@ -641,14 +745,19 @@
     "id": "tdesign-for-web",
     "name": "TDesign for Web",
     "company": "Tencent",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://tdesign.tencent.com/react/getting-started",
     "figma": "https://www.figma.com/community/file/1053279236128724321",
     "description": {
       "en": "Explore Tencent’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Tencent 的设计资源、规范及可用组件库，适用于 Web。"
     },
-    "aliases": ["腾讯", "Tencent"],
+    "aliases": [
+      "腾讯",
+      "Tencent"
+    ],
     "featured": true,
     "color": "#b54708",
     "mark": "TF",
@@ -659,14 +768,19 @@
     "id": "tdesign-for-mobile",
     "name": "TDesign for Mobile",
     "company": "Tencent",
-    "platforms": ["Mobile"],
+    "platforms": [
+      "Mobile"
+    ],
     "website": "https://tdesign.tencent.com/mobile-react/getting-started",
     "figma": "https://www.figma.com/community/file/1053279585699097956",
     "description": {
       "en": "Explore Tencent’s design resources, guidelines, and available libraries for Mobile.",
       "zh": "查看 Tencent 的设计资源、规范及可用组件库，适用于 Mobile。"
     },
-    "aliases": ["腾讯", "Tencent"],
+    "aliases": [
+      "腾讯",
+      "Tencent"
+    ],
     "featured": false,
     "color": "#6750a4",
     "mark": "TF",
@@ -676,7 +790,10 @@
     "id": "tdesign-for-wechat-miniprogram",
     "name": "TDesign for Wechat MiniProgram",
     "company": "Tencent",
-    "platforms": ["Mobile", "Other"],
+    "platforms": [
+      "Mobile",
+      "Other"
+    ],
     "website": "https://tdesign.tencent.com/miniprogram/getting-started",
     "figma": "https://www.figma.com/community/file/1053279585699097956",
     "description": {
@@ -693,14 +810,20 @@
     "id": "microsoft-fluent-2-web",
     "name": "Fluent 2 · Web",
     "company": "Microsoft",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://fluent2.microsoft.design/",
     "figma": "https://fluent2.microsoft.design/get-started/design",
     "description": {
       "en": "Microsoft’s web design foundations and components, with shared tokens and Figma assets aligned to the code library.",
       "zh": "Microsoft 的 Web 设计基础与组件，提供共享设计变量以及与代码库对应的 Figma 设计资产。"
     },
-    "aliases": ["微软", "Microsoft Fluent UI", "Fluent Design"],
+    "aliases": [
+      "微软",
+      "Microsoft Fluent UI",
+      "Fluent Design"
+    ],
     "featured": true,
     "color": "#1769aa",
     "mark": "F2",
@@ -711,14 +834,21 @@
     "id": "microsoft-fluent-2-ios",
     "name": "Fluent 2 · iOS",
     "company": "Microsoft",
-    "platforms": ["Mobile", "iOS"],
+    "platforms": [
+      "Mobile",
+      "iOS"
+    ],
     "website": "https://fluent2.microsoft.design/",
     "figma": "https://fluent2.microsoft.design/get-started/design",
     "description": {
       "en": "Fluent’s iOS design assets for Microsoft experiences, including code-aligned components and shared design foundations.",
       "zh": "Fluent 的 iOS 设计资源，包含与代码对应的组件与共享设计基础，可参考 Microsoft 移动产品的设计方式。"
     },
-    "aliases": ["微软", "Microsoft", "iPhone"],
+    "aliases": [
+      "微软",
+      "Microsoft",
+      "iPhone"
+    ],
     "featured": false,
     "color": "#1769aa",
     "mark": "F2",
@@ -728,8 +858,10 @@
     "id": "momentum-design-system",
     "name": "Momentum Design System",
     "company": "Cisco",
-    "platforms": ["Web"],
-    "website": "https://momentum.design/system",
+    "platforms": [
+      "Web"
+    ],
+    "website": "https://momentum.design/",
     "figma": null,
     "description": {
       "en": "Explore Cisco’s design resources, guidelines, and available libraries for Web.",
@@ -745,14 +877,20 @@
     "id": "primer-design-system",
     "name": "Primer",
     "company": "GitHub",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://primer.style/",
     "figma": "https://www.figma.com/community/file/854767373644076713",
     "description": {
       "en": "GitHub’s design system for developer experiences. Reference interface foundations, navigation patterns, and reusable components.",
       "zh": "GitHub 面向开发者体验的设计系统，可参考界面基础、导航模式与可复用组件。"
     },
-    "aliases": ["GitHub", "开发者", "developer"],
+    "aliases": [
+      "GitHub",
+      "开发者",
+      "developer"
+    ],
     "featured": true,
     "color": "#333e39",
     "mark": "Pr",
@@ -763,7 +901,9 @@
     "id": "pajamas-design-system",
     "name": "Pajamas Design System",
     "company": "Gitlab",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design.gitlab.com/",
     "figma": "https://www.figma.com/community/file/781156790581391771",
     "description": {
@@ -780,7 +920,9 @@
     "id": "line-design-system",
     "name": "LINE Design System",
     "company": "LINE",
-    "platforms": ["Mobile"],
+    "platforms": [
+      "Mobile"
+    ],
     "website": "https://designsystem.line.me/LDSM/foundation",
     "figma": "https://www.figma.com/community/file/1158289920616858944",
     "description": {
@@ -797,14 +939,21 @@
     "id": "carbon-design-system",
     "name": "Carbon Design System",
     "company": "IBM",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://carbondesignsystem.com/",
     "figma": "https://www.carbondesignsystem.com/getting-started/designing/design-resources",
     "description": {
       "en": "IBM’s design system for digital products. Explore enterprise components, accessibility guidance, and data visualization resources.",
       "zh": "IBM 的数字产品设计系统，涵盖企业级组件、无障碍设计规范与数据可视化资源。"
     },
-    "aliases": ["IBM", "企业", "enterprise", "碳设计"],
+    "aliases": [
+      "IBM",
+      "企业",
+      "enterprise",
+      "碳设计"
+    ],
     "featured": true,
     "color": "#2159ae",
     "mark": "C",
@@ -815,7 +964,9 @@
     "id": "one-ui",
     "name": "One UI",
     "company": "Samsung",
-    "platforms": ["Mobile"],
+    "platforms": [
+      "Mobile"
+    ],
     "website": "https://developer.samsung.com/one-ui/index.html",
     "figma": null,
     "description": {
@@ -832,14 +983,20 @@
     "id": "spectrum-design-system",
     "name": "Spectrum",
     "company": "Adobe",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://spectrum.adobe.com/",
     "figma": "https://www.figma.com/community/file/1211274196563394418",
     "description": {
       "en": "Adobe’s product design system, covering interface foundations, accessible components, and patterns for creative tools.",
       "zh": "Adobe 的产品设计体系，涵盖界面基础、无障碍组件与创意工具的交互模式。"
     },
-    "aliases": ["Adobe", "奥多比", "创意"],
+    "aliases": [
+      "Adobe",
+      "奥多比",
+      "创意"
+    ],
     "featured": true,
     "color": "#bd3c45",
     "mark": "S",
@@ -850,7 +1007,9 @@
     "id": "backstage-design-system",
     "name": "Backstage Design System",
     "company": "Spotify",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://backstage.io/docs/dls/design/",
     "figma": "https://www.figma.com/community/file/850673348101741100",
     "description": {
@@ -868,7 +1027,9 @@
     "id": "elastic-ui-framework",
     "name": "Elastic UI Framework",
     "company": "Elastic",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://eui.elastic.co/#/",
     "figma": "https://www.figma.com/community/file/964536385682658129",
     "description": {
@@ -885,7 +1046,9 @@
     "id": "dell-design-system",
     "name": "Dell Design System",
     "company": "Dell",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.delldesignsystem.com/",
     "figma": null,
     "description": {
@@ -902,7 +1065,9 @@
     "id": "goldman-sach-design-system",
     "name": "Goldman Sach Design System",
     "company": "Goldman Sach",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design.gs.com/home",
     "figma": "https://www.figma.com/community/file/1000116734511828536",
     "description": {
@@ -919,7 +1084,9 @@
     "id": "nord-design-system",
     "name": "Nord Design System",
     "company": "Nordhealth",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://nordhealth.design/",
     "figma": null,
     "description": {
@@ -936,8 +1103,11 @@
     "id": "acorn-design-systems",
     "name": "Acorn Design Systems",
     "company": "Firefox",
-    "platforms": ["Web", "Mobile"],
-    "website": "https://acorn.firefox.com/latest/acorn-aRSAh0Sp",
+    "platforms": [
+      "Web",
+      "Mobile"
+    ],
+    "website": "https://acorn.firefox.com/",
     "figma": null,
     "description": {
       "en": "Explore Firefox’s design resources, guidelines, and available libraries for Web, Mobile.",
@@ -954,7 +1124,9 @@
     "id": "pluralsight-design-system",
     "name": "Pluralsight Design System",
     "company": "Pluralsight",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design-system.pluralsight.com/",
     "figma": "https://www.figma.com/community/file/915654353202115828",
     "description": {
@@ -971,7 +1143,9 @@
     "id": "gestalt-design-system",
     "name": "Gestalt Design System",
     "company": "Pinterest",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://gestalt.pinterest.systems/home",
     "figma": null,
     "description": {
@@ -988,8 +1162,10 @@
     "id": "audi-design-guides",
     "name": "Audi Design Guides",
     "company": "Audi",
-    "platforms": ["Web"],
-    "website": "https://www.audi.com/ci/en/guides/user-interface/components/buttons.html",
+    "platforms": [
+      "Web"
+    ],
+    "website": "https://www.audi.com/ci/en/intro/brand-appearance/user-interface.html",
     "figma": null,
     "description": {
       "en": "Explore Audi’s design resources, guidelines, and available libraries for Web.",
@@ -1005,7 +1181,9 @@
     "id": "w3c-design-system",
     "name": "W3C design system",
     "company": "W3C Org",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design-system.w3.org/components/",
     "figma": null,
     "description": {
@@ -1022,9 +1200,11 @@
     "id": "flowind-design-system",
     "name": "Flowind Design System",
     "company": "Flowind",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://flowindui.framer.website/#home",
-    "figma": "https://www.figma.com/file/w9TOYvMx9NHzu2ZkWEyReC/Flowind-Design-System-%E2%9C%B3-2.0-Preview",
+    "figma": "",
     "description": {
       "en": "Explore Flowind’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Flowind 的设计资源、规范及可用组件库，适用于 Web。"
@@ -1039,14 +1219,19 @@
     "id": "tailwind-ui",
     "name": "Tailwind Plus",
     "company": "Tailwind Labs",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://tailwindcss.com/plus",
     "figma": null,
     "description": {
       "en": "Previously Tailwind UI: application components and page templates. Visit the publisher for current product access and availability.",
       "zh": "原 Tailwind UI，提供应用组件与页面模板，当前产品访问方式与可用性请查看发布方页面。"
     },
-    "aliases": ["Tailwind UI", "Tailwind CSS"],
+    "aliases": [
+      "Tailwind UI",
+      "Tailwind CSS"
+    ],
     "featured": false,
     "color": "#16718d",
     "mark": "Tw",
@@ -1056,7 +1241,9 @@
     "id": "radix-ui",
     "name": "Radix UI",
     "company": "Radix",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.radix-ui.com/",
     "figma": "https://www.figma.com/community/file/1280428825266545105",
     "description": {
@@ -1073,7 +1260,9 @@
     "id": "kolibri-public-ui",
     "name": "KoliBri Public UI",
     "company": "KoliBri",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://public-ui.github.io/en/docs/components/abbr",
     "figma": null,
     "description": {
@@ -1090,7 +1279,9 @@
     "id": "semantic-ui",
     "name": "Semantic UI",
     "company": "Semantic",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://semantic-ui.com/introduction/getting-started.html",
     "figma": null,
     "description": {
@@ -1107,7 +1298,9 @@
     "id": "bootstrap-v5-3",
     "name": "Bootstrap v5.3",
     "company": "Bootstrap",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://getbootstrap.com/docs/5.3/getting-started/introduction/",
     "figma": null,
     "description": {
@@ -1124,7 +1317,9 @@
     "id": "lemon-squeezy-wedges",
     "name": "Lemon Squeezy Wedges",
     "company": "Lemon Squeezy",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.lemonsqueezy.com/wedges/docs",
     "figma": "https://www.lemonsqueezy.com/wedges/figma",
     "description": {
@@ -1141,7 +1336,9 @@
     "id": "open-ui",
     "name": "Open UI",
     "company": "A W3C Community Group",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://open-ui.org/",
     "figma": null,
     "description": {
@@ -1155,27 +1352,12 @@
     "linkStatus": "unchecked"
   },
   {
-    "id": "liquid-oxygen-design-system",
-    "name": "Liquid Oxygen Design System",
-    "company": "Liquid Oxygen",
-    "platforms": ["Web"],
-    "website": "https://liquid.merck.design/liquid/",
-    "figma": null,
-    "description": {
-      "en": "Explore Liquid Oxygen’s design resources, guidelines, and available libraries for Web.",
-      "zh": "查看 Liquid Oxygen 的设计资源、规范及可用组件库，适用于 Web。"
-    },
-    "aliases": [],
-    "featured": false,
-    "color": "#b54708",
-    "mark": "LO",
-    "linkStatus": "unchecked"
-  },
-  {
     "id": "hudl-uniform-design-system",
     "name": "Hudl Uniform Design System",
     "company": "Hudl",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://uniform.hudl.com/",
     "figma": null,
     "description": {
@@ -1192,8 +1374,10 @@
     "id": "clay-ui",
     "name": "Clay UI",
     "company": "Clay",
-    "platforms": ["Web"],
-    "website": "https://clayui.com/docs/get-started/index.html",
+    "platforms": [
+      "Web"
+    ],
+    "website": "https://clayui.com/",
     "figma": null,
     "description": {
       "en": "Explore Clay’s design resources, guidelines, and available libraries for Web.",
@@ -1209,8 +1393,10 @@
     "id": "vuesax-design-system",
     "name": "Vuesax Design System",
     "company": "Vuesax",
-    "platforms": ["Web"],
-    "website": "https://vuesax.com/docs/guide/",
+    "platforms": [
+      "Web"
+    ],
+    "website": "https://vuesax.com/",
     "figma": null,
     "description": {
       "en": "Explore Vuesax’s design resources, guidelines, and available libraries for Web.",
@@ -1226,14 +1412,20 @@
     "id": "shadcn-ui",
     "name": "shadcn/ui",
     "company": "Shadcn",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://ui.shadcn.com/",
     "figma": "https://ui.shadcn.com/docs/figma",
     "description": {
       "en": "Open-source UI components you can adapt to your own product, with patterns for accessible React applications.",
       "zh": "可按产品需求调整的开源 UI 组件，适合参考 React 应用中的无障碍交互与组件模式。"
     },
-    "aliases": ["React", "Tailwind", "开源"],
+    "aliases": [
+      "React",
+      "Tailwind",
+      "开源"
+    ],
     "featured": false,
     "color": "#353d38",
     "mark": "sh",
@@ -1243,7 +1435,9 @@
     "id": "flowbite-library",
     "name": "Flowbite Library",
     "company": "Flowbite",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://flowbite.com/docs/getting-started/introduction/",
     "figma": "https://flowbite.com/figma/",
     "description": {
@@ -1260,7 +1454,9 @@
     "id": "supabase-ui",
     "name": "Supabase UI",
     "company": "Supabase",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://ui.supabase.io/",
     "figma": null,
     "description": {
@@ -1277,7 +1473,9 @@
     "id": "reshaped-design-system",
     "name": "Reshaped Design System",
     "company": "Reshaped",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://reshaped.so/",
     "figma": "https://www.reshaped.so/",
     "description": {
@@ -1294,7 +1492,9 @@
     "id": "progress-design-system",
     "name": "Progress Design System",
     "company": "Progress",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.telerik.com/design-system/docs/",
     "figma": "https://www.figma.com/community/file/971702824494731137",
     "description": {
@@ -1311,7 +1511,9 @@
     "id": "druids-design-system",
     "name": "Druids Design System",
     "company": "Druids",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://druids.datadoghq.com/",
     "figma": null,
     "description": {
@@ -1328,7 +1530,9 @@
     "id": "tetrisly-design-system",
     "name": "Tetrisly Design System",
     "company": "Tetrisly",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://storybook.tetrisly.com/",
     "figma": "https://tetrisly.com/pricing/figma",
     "description": {
@@ -1345,14 +1549,21 @@
     "id": "preline-ui",
     "name": "Preline UI",
     "company": "Htmlstream",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://preline.co/docs/index.html",
     "figma": "https://www.figma.com/community/file/1179068859697769656",
     "description": {
       "en": "A Tailwind-based design system with Figma components, variables, light and dark themes, and complete page templates.",
       "zh": "基于 Tailwind 的设计系统，提供 Figma 组件、设计变量、明暗主题与完整页面模板。"
     },
-    "aliases": ["Tailwind", "免费", "模板", "templates"],
+    "aliases": [
+      "Tailwind",
+      "免费",
+      "模板",
+      "templates"
+    ],
     "featured": true,
     "color": "#5147b0",
     "mark": "Pl",
@@ -1362,7 +1573,9 @@
     "id": "grommet-ui",
     "name": "Grommet UI",
     "company": "Grommet",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://v2.grommet.io/components",
     "figma": null,
     "description": {
@@ -1379,7 +1592,9 @@
     "id": "fido-alliance-design-system",
     "name": "FIDO Alliance Design System",
     "company": "FIDO Alliance",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://fidoalliance.org/design-system/",
     "figma": "https://www.figma.com/community/file/1162501361939459930",
     "description": {
@@ -1396,7 +1611,9 @@
     "id": "morningstar-design-system",
     "name": "Morningstar Design System",
     "company": "Morningstar",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://designsystem.morningstar.com/components/component-status/",
     "figma": null,
     "description": {
@@ -1413,7 +1630,9 @@
     "id": "clarity-design-system",
     "name": "Clarity Design System",
     "company": "Clarity",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://clarity.design/",
     "figma": null,
     "description": {
@@ -1430,7 +1649,9 @@
     "id": "cms-design-system",
     "name": "CMS Design System",
     "company": "CMS",
-    "platforms": ["Other"],
+    "platforms": [
+      "Other"
+    ],
     "website": "https://design.cms.gov/?theme=core",
     "figma": null,
     "description": {
@@ -1447,7 +1668,9 @@
     "id": "marvel-styleguide",
     "name": "Marvel Styleguide",
     "company": "Marvel",
-    "platforms": ["Other"],
+    "platforms": [
+      "Other"
+    ],
     "website": "https://marvelapp.com/styleguide/overview/introduction",
     "figma": null,
     "description": {
@@ -1464,7 +1687,9 @@
     "id": "duet-design-system",
     "name": "Duet Design System",
     "company": "LocalTapiola",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.duetds.com/",
     "figma": null,
     "description": {
@@ -1481,8 +1706,10 @@
     "id": "liferay-design",
     "name": "Liferay Design",
     "company": "Liferay, Inc",
-    "platforms": ["Web"],
-    "website": "https://liferay.design/lexicon/get-started/",
+    "platforms": [
+      "Web"
+    ],
+    "website": "https://liferay.design/",
     "figma": "https://www.figma.com/community/file/961581638760900307",
     "description": {
       "en": "Explore Liferay, Inc’s design resources, guidelines, and available libraries for Web.",
@@ -1498,7 +1725,9 @@
     "id": "prime-design-system",
     "name": "Prime Design System",
     "company": "Thalion",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://primedesignsystem.com/#cta",
     "figma": "https://primedesignsystem.com/",
     "description": {
@@ -1512,27 +1741,12 @@
     "linkStatus": "unchecked"
   },
   {
-    "id": "xconsole-design",
-    "name": "Xconsole Design",
-    "company": "Alibaba · Aliyun",
-    "platforms": ["Web"],
-    "website": "http://xconsole.cloud/cloudbench/outerComponent",
-    "figma": null,
-    "description": {
-      "en": "Explore Alibaba · Aliyun’s design resources, guidelines, and available libraries for Web.",
-      "zh": "查看 Alibaba · Aliyun 的设计资源、规范及可用组件库，适用于 Web。"
-    },
-    "aliases": [],
-    "featured": false,
-    "color": "#086a59",
-    "mark": "XD",
-    "linkStatus": "unchecked"
-  },
-  {
     "id": "clarity-design",
     "name": "Clarity Design",
     "company": "Alibaba · Teambition",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design.teambition.com/",
     "figma": null,
     "description": {
@@ -1549,7 +1763,9 @@
     "id": "fusion-design",
     "name": "Fusion Design",
     "company": "Alibaba",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://fusion.design/pc/?themeid=2",
     "figma": null,
     "description": {
@@ -1566,7 +1782,9 @@
     "id": "element-design",
     "name": "Element Design",
     "company": "Element Plus",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://element-plus.org/en-US/",
     "figma": "https://www.figma.com/community/file/1021254029764378306",
     "description": {
@@ -1583,7 +1801,10 @@
     "id": "vant-weapp",
     "name": "Vant Weapp",
     "company": "Vant",
-    "platforms": ["Mobile", "Other"],
+    "platforms": [
+      "Mobile",
+      "Other"
+    ],
     "website": "https://youzan.github.io/vant-weapp/#/home",
     "figma": null,
     "description": {
@@ -1600,7 +1821,9 @@
     "id": "mand-mobile-design-system",
     "name": "Mand Mobile Design System",
     "company": "DiDi Digits",
-    "platforms": ["Mobile"],
+    "platforms": [
+      "Mobile"
+    ],
     "website": "https://didi.github.io/mand-mobile/#/en-US/docs/introduce",
     "figma": null,
     "description": {
@@ -1617,7 +1840,9 @@
     "id": "view-design",
     "name": "View Design",
     "company": "View",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.iviewui.com/",
     "figma": null,
     "description": {
@@ -1634,7 +1859,9 @@
     "id": "klein-design",
     "name": "Klein Design",
     "company": "Weimob Klein",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://klein.design.weimob.com/guide/start",
     "figma": "https://www.figma.com/community/file/1273160240629079312",
     "description": {
@@ -1651,7 +1878,9 @@
     "id": "nutui",
     "name": "NutUI",
     "company": "JD.com",
-    "platforms": ["Mobile"],
+    "platforms": [
+      "Mobile"
+    ],
     "website": "https://nutui.jd.com/3x/#/en-US/guide/intro",
     "figma": "https://www.figma.com/community/file/969502631994409254",
     "description": {
@@ -1668,7 +1897,9 @@
     "id": "devui-design",
     "name": "DevUI Design",
     "company": "DevUI",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://devui.design/home",
     "figma": null,
     "description": {
@@ -1685,7 +1916,9 @@
     "id": "duolingo-brand-guidelines",
     "name": "Duolingo Brand Guidelines",
     "company": "Duolingo",
-    "platforms": ["Other"],
+    "platforms": [
+      "Other"
+    ],
     "website": "https://design.duolingo.com/",
     "figma": null,
     "description": {
@@ -1702,7 +1935,9 @@
     "id": "volvo-cars-design-portal",
     "name": "Volvo Cars Design Portal",
     "company": "Volvo",
-    "platforms": ["Other"],
+    "platforms": [
+      "Other"
+    ],
     "website": "https://design.volvocars.com/",
     "figma": null,
     "description": {
@@ -1716,27 +1951,13 @@
     "linkStatus": "unchecked"
   },
   {
-    "id": "starbucks-creative-expression",
-    "name": "Starbucks Creative Expression",
-    "company": "Starbucks",
-    "platforms": ["Other"],
-    "website": "https://creative.starbucks.com/?ref=evernote.design",
-    "figma": null,
-    "description": {
-      "en": "Explore Starbucks’s design resources, guidelines, and available libraries for Other.",
-      "zh": "查看 Starbucks 的设计资源、规范及可用组件库，适用于 Other。"
-    },
-    "aliases": [],
-    "featured": false,
-    "color": "#4f46e5",
-    "mark": "SC",
-    "linkStatus": "unchecked"
-  },
-  {
     "id": "chicago-design-system",
     "name": "Chicago Design System",
     "company": "Chicago Gov",
-    "platforms": ["Web", "Other"],
+    "platforms": [
+      "Web",
+      "Other"
+    ],
     "website": "https://design.chicago.gov/?ref=evernote.design",
     "figma": null,
     "description": {
@@ -1753,7 +1974,10 @@
     "id": "u-s-web-design-system",
     "name": "U.S. Web Design System",
     "company": "designsystem.digital.gov",
-    "platforms": ["Web", "Other"],
+    "platforms": [
+      "Web",
+      "Other"
+    ],
     "website": "https://designsystem.digital.gov/",
     "figma": null,
     "description": {
@@ -1770,7 +1994,10 @@
     "id": "gov-uk-design-system",
     "name": "GOV.UK Design System",
     "company": "UK Gov",
-    "platforms": ["Web", "Other"],
+    "platforms": [
+      "Web",
+      "Other"
+    ],
     "website": "https://design-system.service.gov.uk/components/",
     "figma": null,
     "description": {
@@ -1784,27 +2011,16 @@
     "linkStatus": "unchecked"
   },
   {
-    "id": "island-is-design-system",
-    "name": "Island.is design system",
-    "company": "Island Gov",
-    "platforms": ["Web", "Other"],
-    "website": "https://island.is/en/o/digital-iceland/design-system",
-    "figma": "https://www.figma.com/community/file/901454156629060149",
-    "description": {
-      "en": "Explore Island Gov’s design resources, guidelines, and available libraries for Web, Other.",
-      "zh": "查看 Island Gov 的设计资源、规范及可用组件库，适用于 Web、Other。"
-    },
-    "aliases": [],
-    "featured": false,
-    "color": "#326861",
-    "mark": "ID",
-    "linkStatus": "unchecked"
-  },
-  {
     "id": "orange-design-system",
     "name": "Orange Design System",
     "company": "Orange",
-    "platforms": ["Web", "Mobile", "iOS", "Android", "XR"],
+    "platforms": [
+      "Web",
+      "Mobile",
+      "iOS",
+      "Android",
+      "XR"
+    ],
     "website": "https://system.design.orange.com/0c1af118d/p/0127c5-the-orange-design-system/b/02c3d2",
     "figma": null,
     "description": {
@@ -1821,7 +2037,9 @@
     "id": "material-minimal-design-system",
     "name": "Material Minimal Design System",
     "company": "MDBootstrap",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://tw-elements.com/docs/standard/getting-started/quick-start/",
     "figma": "https://www.figma.com/community/file/1255241951305406231",
     "description": {
@@ -1838,7 +2056,9 @@
     "id": "goodbarber-design-system",
     "name": "GoodBarber Design System",
     "company": "GoodBarber",
-    "platforms": ["Mobile"],
+    "platforms": [
+      "Mobile"
+    ],
     "website": "https://www.goodbarber.com/uxdesign/",
     "figma": null,
     "description": {
@@ -1855,8 +2075,10 @@
     "id": "fast-ui-frame",
     "name": "FAST UI Frame",
     "company": "FAST",
-    "platforms": ["Web"],
-    "website": "https://www.fast.design/docs/introduction/",
+    "platforms": [
+      "Web"
+    ],
+    "website": "https://www.fast.design/",
     "figma": null,
     "description": {
       "en": "Explore FAST’s design resources, guidelines, and available libraries for Web.",
@@ -1872,7 +2094,9 @@
     "id": "hololens-mixed-reality-toolkit",
     "name": "HoloLens Mixed Reality Toolkit",
     "company": "Microsoft · Mixed Reality",
-    "platforms": ["XR"],
+    "platforms": [
+      "XR"
+    ],
     "website": "https://learn.microsoft.com/zh-cn/windows/mixed-reality/mrtk-unity/mrtk3-overview/",
     "figma": "https://www.figma.com/community/file/1002678624454538477",
     "description": {
@@ -1889,7 +2113,9 @@
     "id": "figma-design-system",
     "name": "Figma Design System",
     "company": "Figma",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.figma.com/plugin-docs/",
     "figma": "https://www.figma.com/community/file/928108847914589057",
     "description": {
@@ -1906,7 +2132,9 @@
     "id": "floatgrids-vr-design-system",
     "name": "FloatGrids VR Design System",
     "company": "FloatGrids",
-    "platforms": ["XR"],
+    "platforms": [
+      "XR"
+    ],
     "website": "https://floatgrids.com/",
     "figma": "https://www.figma.com/community/file/1087168911388362853",
     "description": {
@@ -1923,14 +2151,21 @@
     "id": "untitled-ui",
     "name": "Untitled UI",
     "company": "Untitle",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.untitledui.com/",
     "figma": "https://www.untitledui.com/figma",
     "description": {
       "en": "A Figma UI kit with reusable components, design variables, and application and website page examples. Free and paid resources are available.",
       "zh": "包含可复用组件、设计变量以及应用与网站页面示例的 Figma UI Kit，提供免费和付费资源。"
     },
-    "aliases": ["完整设计", "UI kit", "模板", "templates"],
+    "aliases": [
+      "完整设计",
+      "UI kit",
+      "模板",
+      "templates"
+    ],
     "featured": true,
     "color": "#6552a0",
     "mark": "U",
@@ -1940,9 +2175,11 @@
     "id": "bold-design-system",
     "name": "Bold Design System",
     "company": "Laboratório Bridge",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://bold.bridge.ufsc.br/en/",
-    "figma": "https://www.figma.com/file/TE9FUDtlgVQ4FWlAPtTagxQU/Bold-Design-System",
+    "figma": "",
     "description": {
       "en": "Explore Laboratório Bridge’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 Laboratório Bridge 的设计资源、规范及可用组件库，适用于 Web。"
@@ -1957,14 +2194,20 @@
     "id": "chakra-ui",
     "name": "Chakra UI",
     "company": "Segun Adebayo",
-    "platforms": ["Web"],
-    "website": "https://chakra-ui.com/docs/components",
+    "platforms": [
+      "Web"
+    ],
+    "website": "https://chakra-ui.com/",
     "figma": "https://www.figma.com/community/file/971408767069651759",
     "description": {
       "en": "A React component system centered on accessible interfaces, composable components, and customizable styling.",
       "zh": "围绕无障碍界面、可组合组件与可定制样式构建的 React 组件体系。"
     },
-    "aliases": ["React", "accessibility", "无障碍"],
+    "aliases": [
+      "React",
+      "accessibility",
+      "无障碍"
+    ],
     "featured": true,
     "color": "#187b7f",
     "mark": "Ch",
@@ -1974,7 +2217,9 @@
     "id": "moon-design-system",
     "name": "Moon Design System",
     "company": "Yolo Group",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://moon.io/",
     "figma": "https://www.figma.com/community/file/1002945721703152933",
     "description": {
@@ -1991,7 +2236,9 @@
     "id": "intergalactic-design-system",
     "name": "Intergalactic Design System",
     "company": "Semrush",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://developer.semrush.com/intergalactic/",
     "figma": "https://www.figma.com/community/file/1085155066176261708",
     "description": {
@@ -2005,27 +2252,12 @@
     "linkStatus": "unchecked"
   },
   {
-    "id": "latitude-design-system",
-    "name": "Latitude Design System",
-    "company": "Latitude",
-    "platforms": ["Web"],
-    "website": "https://www.flexport.com/design",
-    "figma": null,
-    "description": {
-      "en": "Explore Latitude’s design resources, guidelines, and available libraries for Web.",
-      "zh": "查看 Latitude 的设计资源、规范及可用组件库，适用于 Web。"
-    },
-    "aliases": [],
-    "featured": false,
-    "color": "#b54708",
-    "mark": "LD",
-    "linkStatus": "unchecked"
-  },
-  {
     "id": "luna-design-systems",
     "name": "Luna Design Systems",
     "company": "J Sainsbury",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://luna.sainsburys.co.uk/",
     "figma": "https://www.figma.com/community/file/905845717824576262",
     "description": {
@@ -2042,7 +2274,9 @@
     "id": "finastra-design-system",
     "name": "Finastra Design System",
     "company": "Finastra",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design.fusionfabric.cloud/",
     "figma": "https://www.figma.com/community/file/982657631921263317",
     "description": {
@@ -2059,7 +2293,9 @@
     "id": "friday-design-system",
     "name": "Friday Design System",
     "company": "MobileLIVE Inc",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://friday-design-system.netlify.app/",
     "figma": "https://www.figma.com/community/file/1236352277990251711",
     "description": {
@@ -2076,7 +2312,9 @@
     "id": "paradigm-design-systems",
     "name": "Paradigm Design Systems",
     "company": "Mail.ru",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://paradigm.mail.ru/",
     "figma": "https://www.figma.com/community/file/1279086852572807941",
     "description": {
@@ -2093,7 +2331,9 @@
     "id": "palmetto-design-system",
     "name": "Palmetto Design System",
     "company": "Palmetto",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://ux.palmetto.com/",
     "figma": "https://www.figma.com/community/file/1028035387113112169",
     "description": {
@@ -2110,7 +2350,9 @@
     "id": "newskit-design-system",
     "name": "NewsKit Design System",
     "company": "News Corp UK & Ireland Limited",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://newskit.co.uk/components/overview/",
     "figma": "https://www.figma.com/community/file/1225806088244139801",
     "description": {
@@ -2127,7 +2369,11 @@
     "id": "nativebase-library",
     "name": "NativeBase Library",
     "company": "NativeBase",
-    "platforms": ["Web", "Mobile", "iOS"],
+    "platforms": [
+      "Web",
+      "Mobile",
+      "iOS"
+    ],
     "website": "https://docs.nativebase.io/?utm_source=HomePage&utm_medium=Hero_Fold&utm_campaign=NativeBase_3",
     "figma": "https://www.figma.com/community/file/1098591432716522150",
     "description": {
@@ -2144,7 +2390,9 @@
     "id": "vaadin-design-system",
     "name": "Vaadin Design System",
     "company": "Vaadin",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://vaadin.com/design-system",
     "figma": "https://www.figma.com/community/file/843042473942860131",
     "description": {
@@ -2161,7 +2409,9 @@
     "id": "vibe-design-system",
     "name": "Vibe Design System",
     "company": "Monday.com",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://style.monday.com/?path=/docs/welcome--docs",
     "figma": "https://www.figma.com/community/file/940242815162888749",
     "description": {
@@ -2178,7 +2428,9 @@
     "id": "vkui-styleguide",
     "name": "VKUI Styleguide",
     "company": "VK",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://vkcom.github.io/VKUI/#/About",
     "figma": "https://www.figma.com/community/file/842772861518754130",
     "description": {
@@ -2195,7 +2447,9 @@
     "id": "undp-design-system",
     "name": "UNDP Design System",
     "company": "UNDP",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design.undp.org/?path=/docs/getting-started-intro--docs",
     "figma": "https://www.figma.com/community/file/1128400672549109458",
     "description": {
@@ -2212,7 +2466,12 @@
     "id": "block-kit",
     "name": "Block Kit",
     "company": "Slack",
-    "platforms": ["Web", "Mobile", "iOS", "Android"],
+    "platforms": [
+      "Web",
+      "Mobile",
+      "iOS",
+      "Android"
+    ],
     "website": "https://api.slack.com/block-kit",
     "figma": "https://www.figma.com/community/file/769284130491933817",
     "description": {
@@ -2229,7 +2488,9 @@
     "id": "radius-design-kit",
     "name": "Radius Design Kit",
     "company": "Rangle.io",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://radius-ds.netlify.app/?path=/docs/foundations-get-started-overview--page",
     "figma": "https://www.figma.com/community/file/831997833675385869",
     "description": {
@@ -2246,9 +2507,11 @@
     "id": "vtex-design-system",
     "name": "VTEX Design System",
     "company": "VTEX",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://styleguide.vtex.com/",
-    "figma": "https://www.figma.com/file/a94lX91ZmYGIDBxvb8shwLn8/00.-Styleguide---Library",
+    "figma": "",
     "description": {
       "en": "Explore VTEX’s design resources, guidelines, and available libraries for Web.",
       "zh": "查看 VTEX 的设计资源、规范及可用组件库，适用于 Web。"
@@ -2263,7 +2526,9 @@
     "id": "flamingo-design-system",
     "name": "Flamingo Design System",
     "company": "Heetch",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://flamingo.pages.dev/?path=/story/design-system-colors--interface-colors",
     "figma": "https://www.figma.com/community/file/859195262232492832",
     "description": {
@@ -2280,7 +2545,9 @@
     "id": "kyper-design-system",
     "name": "Kyper Design System",
     "company": "MX",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://kyper.netlify.app/?path=/story/guidelines-introduction--page",
     "figma": "https://www.figma.com/community/file/832648547778609189",
     "description": {
@@ -2297,7 +2564,9 @@
     "id": "anvil-design-system",
     "name": "Anvil Design System",
     "company": "Servicetitan",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://anvil.servicetitan.com/",
     "figma": null,
     "description": {
@@ -2314,7 +2583,9 @@
     "id": "nsw-digital-design-system",
     "name": "NSW Digital Design System",
     "company": "Digital.NSW",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.digital.nsw.gov.au/delivery/digital-service-toolkit/design-system",
     "figma": null,
     "description": {
@@ -2328,27 +2599,12 @@
     "linkStatus": "unchecked"
   },
   {
-    "id": "heartbeat-design-system",
-    "name": "Heartbeat Design System",
-    "company": "Heartbeat",
-    "platforms": ["Mobile"],
-    "website": "https://pulse.heartbeat.ua/design-tips/accessibility",
-    "figma": null,
-    "description": {
-      "en": "Explore Heartbeat’s design resources, guidelines, and available libraries for Mobile.",
-      "zh": "查看 Heartbeat 的设计资源、规范及可用组件库，适用于 Mobile。"
-    },
-    "aliases": [],
-    "featured": false,
-    "color": "#4f46e5",
-    "mark": "HD",
-    "linkStatus": "unchecked"
-  },
-  {
     "id": "mixpanel-design-system",
     "name": "Mixpanel Design System",
     "company": "Mixpanel",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://design.mixpanel.com/",
     "figma": null,
     "description": {
@@ -2365,7 +2621,9 @@
     "id": "fundamental-library",
     "name": "Fundamental Library",
     "company": "SAP",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://sap.github.io/fundamental/#fl-libraries",
     "figma": null,
     "description": {
@@ -2382,7 +2640,9 @@
     "id": "cedar-design-system",
     "name": "Cedar Design System",
     "company": "REI",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://rei.github.io/rei-cedar-docs/",
     "figma": null,
     "description": {
@@ -2399,7 +2659,9 @@
     "id": "skyline-design-system",
     "name": "Skyline Design System",
     "company": "Benevity",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://skyline.benevity.org/",
     "figma": null,
     "description": {
@@ -2416,7 +2678,9 @@
     "id": "yoga-design-system",
     "name": "Yoga Design System",
     "company": "Gympass",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://gympass.github.io/yoga/",
     "figma": null,
     "description": {
@@ -2433,7 +2697,9 @@
     "id": "bolt-design-system",
     "name": "Bolt Design System",
     "company": "Bolt",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://boltdesignsystem.com/",
     "figma": null,
     "description": {
@@ -2450,7 +2716,10 @@
     "id": "beeline-design-system",
     "name": "Beeline Design System",
     "company": "Beeline",
-    "platforms": ["Web", "Mobile"],
+    "platforms": [
+      "Web",
+      "Mobile"
+    ],
     "website": "https://beelinedesignsystem.com/",
     "figma": null,
     "description": {
@@ -2467,7 +2736,9 @@
     "id": "dynatrace-design-system",
     "name": "Dynatrace Design System",
     "company": "Barista",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://barista.dynatrace.com/components/get-started",
     "figma": null,
     "description": {
@@ -2484,7 +2755,9 @@
     "id": "ratio-design-system",
     "name": "Ratio Design System",
     "company": "Рамблер",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://ui-kit.rambler.ru/#/",
     "figma": null,
     "description": {
@@ -2501,7 +2774,9 @@
     "id": "instructure-ui",
     "name": "Instructure UI",
     "company": "Instructure",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://instructure.design/#index",
     "figma": null,
     "description": {
@@ -2518,7 +2793,9 @@
     "id": "vanilla-framework",
     "name": "Vanilla Framework",
     "company": "Canonical Ltd",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://vanillaframework.io/docs",
     "figma": null,
     "description": {
@@ -2535,7 +2812,9 @@
     "id": "quantum-design-system",
     "name": "Quantum Design System",
     "company": "Catho",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://catho.github.io/quantum/?path=/docs/introduction-gettingstarted--docs",
     "figma": null,
     "description": {
@@ -2552,7 +2831,9 @@
     "id": "thumbprint-design-system",
     "name": "Thumbprint Design System",
     "company": "Thumbtack",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://thumbprint.design/",
     "figma": null,
     "description": {
@@ -2569,7 +2850,9 @@
     "id": "astro-design-system",
     "name": "Astro Design System",
     "company": "Astro",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.astrouxds.com/",
     "figma": "https://www.figma.com/community/file/1203068683334364243",
     "description": {
@@ -2586,7 +2869,9 @@
     "id": "daisyui",
     "name": "daisyUI",
     "company": "Pouya Saadeghi",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://daisyui.com/",
     "figma": null,
     "description": {
@@ -2603,14 +2888,20 @@
     "id": "nextui",
     "name": "HeroUI",
     "company": "HeroUI",
-    "platforms": ["Web"],
+    "platforms": [
+      "Web"
+    ],
     "website": "https://www.heroui.com/",
     "figma": "https://www.figma.com/community/file/1267584376234254760",
     "description": {
       "en": "Previously NextUI: a customizable component library for React interfaces. The indexed Figma file is a legacy NextUI resource.",
       "zh": "原 NextUI，提供可定制的 React 界面组件。当前收录的 Figma 链接指向历史 NextUI 资源。"
     },
-    "aliases": ["NextUI", "React", "Tailwind"],
+    "aliases": [
+      "NextUI",
+      "React",
+      "Tailwind"
+    ],
     "featured": false,
     "color": "#604db0",
     "mark": "H",

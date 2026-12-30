@@ -4,7 +4,9 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { kokonutAIComponents } from "@/lib/kokonut-ai-catalog";
+import { type AutoDemoMode, useAutoDemo } from "@/lib/use-auto-demo";
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -17,7 +19,7 @@ function TileSkeleton({ height = "h-44" }: { height?: string }) {
   );
 }
 
-const StatusIsland = dynamic(() => import("@/components/kokonut-ai/status-island"), {
+const AppleActivityCard = dynamic(() => import("@/components/kokonut-ai/apple-activity-card"), {
   ssr: false,
   loading: () => <TileSkeleton height="h-44" />,
 });
@@ -47,34 +49,19 @@ const PullCord = dynamic(() => import("@/components/kokonut-ai/pull-cord"), {
   loading: () => <TileSkeleton height="h-40" />,
 });
 
-const BenchoLiqToggle = dynamic(() => import("@/components/bencho/liq-toggle/Toggle"), {
+const FlowField = dynamic(() => import("@/components/kokonut-ai/flow-field"), {
   ssr: false,
-  loading: () => <TileSkeleton height="h-40" />,
+  loading: () => <TileSkeleton height="h-44" />,
 });
 
-const BenchoEyeTracker = dynamic(() => import("@/components/bencho/eye-tracker/Watcher"), {
+const CausticsBackground = dynamic(() => import("@/components/kokonut-ai/caustics-background"), {
   ssr: false,
-  loading: () => <TileSkeleton height="h-40" />,
+  loading: () => <TileSkeleton height="h-44" />,
 });
 
-const BenchoDock = dynamic(() => import("@/components/bencho/dock/GlassDock"), {
+const AIVoice = dynamic(() => import("@/components/kokonut-ai/ai-voice"), {
   ssr: false,
-  loading: () => <TileSkeleton height="h-40" />,
-});
-
-const TearButton = dynamic(() => import("@/components/kokonut-ai/tear-button"), {
-  ssr: false,
-  loading: () => <TileSkeleton height="h-40" />,
-});
-
-const SlideToConfirm = dynamic(() => import("@/components/kokonut-ai/slide-to-confirm"), {
-  ssr: false,
-  loading: () => <TileSkeleton height="h-40" />,
-});
-
-const HoldButton = dynamic(() => import("@/components/kokonut-ai/hold-button"), {
-  ssr: false,
-  loading: () => <TileSkeleton height="h-40" />,
+  loading: () => <TileSkeleton height="h-44" />,
 });
 
 function LiveLiquidGauge() {
@@ -104,11 +91,64 @@ function LiveLiquidGauge() {
   );
 }
 
+function LiveDetentDial() {
+  const [value, setValue] = useState(21);
+  const [userControlled, setUserControlled] = useState(false);
+
+  useEffect(() => {
+    if (userControlled) return;
+    const stops = [24.5, 18.5, 26.5, 22];
+    let step = 0;
+    const timer = window.setInterval(() => {
+      setValue(stops[step % stops.length]);
+      step += 1;
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [userControlled]);
+
+  return (
+    <DetentDial
+      value={value}
+      onValueChange={(next) => {
+        setUserControlled(true);
+        setValue(next);
+      }}
+    />
+  );
+}
+
+function LiveLiquidSlider() {
+  const [value, setValue] = useState(1200);
+  const [userControlled, setUserControlled] = useState(false);
+
+  useEffect(() => {
+    if (userControlled) return;
+    const levels = [1650, 650, 1800, 1050];
+    let step = 0;
+    const timer = window.setInterval(() => {
+      setValue(levels[step % levels.length]);
+      step += 1;
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, [userControlled]);
+
+  return (
+    <LiquidSlider
+      value={value}
+      onValueChange={(next) => {
+        setUserControlled(true);
+        setValue(next);
+      }}
+    />
+  );
+}
+
 interface BentoTileProps {
   title: string;
   hint: string;
   href: string;
   delay?: number;
+  autoDemo?: AutoDemoMode;
   className?: string;
   stageClassName?: string;
   children: ReactNode;
@@ -119,43 +159,50 @@ function BentoTile({
   hint,
   href,
   delay = 0,
+  autoDemo = "none",
   className = "",
   stageClassName = "",
   children,
 }: BentoTileProps) {
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useAutoDemo(stageRef, {
+    enabled: autoDemo !== "none",
+    mode: autoDemo,
+    seed: title,
+    intervalMs: 2400,
+  });
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay, ease: EASE_OUT }}
-      className={`group/tile flex flex-col overflow-hidden rounded-2xl border border-(--border) bg-(--card)/95 shadow-(--shadow-sm) backdrop-blur-md transition-[border-color,box-shadow] duration-200 hover:border-(--foreground)/20 hover:shadow-(--shadow-md) ${className}`}
+      className={`group/tile flex flex-col ${className}`}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-(--border)/70 px-4 py-2.5">
+      <div
+        ref={stageRef}
+        className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-[22px] bg-[#f4f5f7] p-5 ring-1 ring-inset ring-black/[0.055] transition-[background-color,box-shadow] duration-300 group-hover/tile:bg-[#eff0f4] group-hover/tile:ring-black/[0.13] sm:p-6 dark:bg-[#131316] dark:ring-white/[0.08] dark:group-hover/tile:bg-[#17171b] dark:group-hover/tile:ring-white/[0.16] ${stageClassName}`}
+      >
+        {children}
+      </div>
+
+      <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
         <div className="flex min-w-0 items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500/80"
-          />
-          <span className="truncate text-xs font-medium tracking-[-0.01em] text-(--foreground)">
+          <span className="truncate text-[13.5px] font-medium tracking-[-0.012em] text-(--foreground)">
             {title}
           </span>
           <span className="hidden truncate text-[11px] text-(--muted-foreground) sm:inline">
-            · {hint}
+            {hint}
           </span>
         </div>
         <Link
           href={href}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-(--muted-foreground) transition-colors hover:bg-(--muted) hover:text-(--foreground)"
+          className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-medium text-(--muted-foreground) transition-colors hover:text-(--foreground)"
         >
           <span>Code</span>
           <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5" />
         </Link>
-      </div>
-
-      <div
-        className={`relative flex flex-1 items-center justify-center overflow-hidden bg-(--stage)/70 p-5 sm:p-6 ${stageClassName}`}
-      >
-        {children}
       </div>
     </motion.div>
   );
@@ -181,29 +228,18 @@ export function HeroBentoShowcase() {
           href="/components"
           className="hidden items-center gap-1 transition-colors hover:text-(--foreground) sm:inline-flex"
         >
-          <span>Explore all 141 flagship components</span>
+          <span>Explore all {kokonutAIComponents.length} flagship components</span>
           <ArrowUpRight className="h-3 w-3" />
         </Link>
       </motion.div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
-        {/* Row 1: Hero Physical Motion Trio */}
-        <BentoTile
-          title="Status Island"
-          hint="Morphing dynamic pill"
-          href="/components/status-island"
-          delay={0.26}
-          className="lg:col-span-4"
-          stageClassName="min-h-[260px]"
-        >
-          <StatusIsland />
-        </BentoTile>
-
+        {/* Row 1: Hero Physical Motion Trio — Liquid Gauge leads slot #1 */}
         <BentoTile
           title="Liquid Gauge"
           hint="Live waves · drag to fill"
           href="/components/liquid-gauge"
-          delay={0.32}
+          delay={0.26}
           className="lg:col-span-4"
           stageClassName="min-h-[260px]"
         >
@@ -211,14 +247,27 @@ export function HeroBentoShowcase() {
         </BentoTile>
 
         <BentoTile
+          title="Caustics Water"
+          hint="Real-time shimmering light"
+          href="/components/caustics-background"
+          delay={0.32}
+          className="lg:col-span-4"
+          stageClassName="min-h-[260px] !p-0"
+        >
+          <div className="relative h-[260px] w-full overflow-hidden">
+            <CausticsBackground />
+          </div>
+        </BentoTile>
+
+        <BentoTile
           title="Detent Dial"
-          hint="Drag & spin ticks"
+          hint="Auto-sweeping · drag to spin"
           href="/components/detent-dial"
           delay={0.38}
           className="md:col-span-2 lg:col-span-4"
           stageClassName="min-h-[260px]"
         >
-          <DetentDial />
+          <LiveDetentDial />
         </BentoTile>
 
         {/* Row 2: Mechanical & Elastic Controls */}
@@ -238,72 +287,64 @@ export function HeroBentoShowcase() {
 
         <BentoTile
           title="Liquid Slider"
-          hint="Elastic spring scrub"
+          hint="Auto-breathing · drag to pour"
           href="/components/liquid-slider"
           delay={0.46}
           className="lg:col-span-4"
           stageClassName="min-h-[240px]"
         >
           <div className="w-full max-w-xs">
-            <LiquidSlider />
+            <LiveLiquidSlider />
           </div>
         </BentoTile>
 
         <BentoTile
           title="Pull Cord Switch"
-          hint="Pull down to toggle"
+          hint="Auto-toggling · pull to switch"
           href="/components/pull-cord"
           delay={0.5}
+          autoDemo="click"
           className="md:col-span-2 lg:col-span-3"
           stageClassName="min-h-[240px]"
         >
           <PullCord />
         </BentoTile>
 
-        {/* Row 3: Bencho Signature Physics Trio */}
+        {/* Row 3: Always-Alive Shaders & AI Motion Trio */}
         <BentoTile
-          title="Liquid Toggle"
-          hint="Metaball goo switch · Bencho"
-          href="/components/bencho-liq-toggle"
+          title="Flow Field"
+          hint="Live particle currents"
+          href="/components/flow-field"
           delay={0.54}
           className="lg:col-span-4"
-          stageClassName="bencho-scope min-h-[210px]"
+          stageClassName="min-h-[220px] !p-0"
         >
-          <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-            <defs>
-              <filter id="liq-goo" x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
-                <feGaussianBlur in="SourceGraphic" stdDeviation={7} result="smear" />
-                <feColorMatrix
-                  in="smear"
-                  type="matrix"
-                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10"
-                />
-              </filter>
-            </defs>
-          </svg>
-          <BenchoLiqToggle />
+          <div className="relative h-[220px] w-full overflow-hidden">
+            <FlowField />
+          </div>
         </BentoTile>
 
         <BentoTile
-          title="Eye Tracker"
-          hint="Follows your cursor · Bencho"
-          href="/components/bencho-eye-tracker"
+          title="Apple Activity Rings"
+          hint="Animated concentric rings"
+          href="/components/apple-activity-card"
           delay={0.58}
+          autoDemo="click"
           className="lg:col-span-4"
-          stageClassName="bencho-scope min-h-[210px]"
+          stageClassName="min-h-[220px]"
         >
-          <BenchoEyeTracker />
+          <AppleActivityCard />
         </BentoTile>
 
         <BentoTile
-          title="Magnifying Dock"
-          hint="Spring wave dock · Bencho"
-          href="/components/bencho-dock"
+          title="AI Voice Waveform"
+          hint="Live scrolling audio spectrum"
+          href="/components/ai-voice"
           delay={0.62}
           className="md:col-span-2 lg:col-span-4"
-          stageClassName="bencho-scope min-h-[210px]"
+          stageClassName="min-h-[220px]"
         >
-          <BenchoDock />
+          <AIVoice />
         </BentoTile>
       </div>
     </div>

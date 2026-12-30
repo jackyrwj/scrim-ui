@@ -204,21 +204,15 @@ body {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--card);
-  box-shadow: var(--shadow-sm);
-  transition:
-    transform 220ms var(--ease-out-expo),
-    border-color 180ms ease,
-    box-shadow 220ms var(--ease-out-expo);
+  background: transparent;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: none;
 }
 
 .gallery-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--foreground) 22%, var(--border));
-  box-shadow: var(--shadow-md);
+  transform: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -88,11 +88,11 @@ export default async function DashboardPage({
             <>
               <p className="mt-4 text-3xl font-bold">Pro</p>
               <p className="mt-2 text-sm text-(--muted-foreground)">
-                Lifetime access to every Pro component and template.
+                Lifetime access to every Pro component and future release.
               </p>
               <div className="mt-5 flex gap-4 text-sm font-medium">
                 <Link href="/components" className="underline">Components</Link>
-                <Link href="/templates" className="underline">Templates</Link>
+                <Link href="/patterns" className="underline">Patterns</Link>
               </div>
             </>
           ) : (

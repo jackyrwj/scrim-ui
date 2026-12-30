@@ -14,7 +14,7 @@ export function AccountNav({ mobile = false }: { mobile?: boolean }) {
        section carries links only. */
     return (
       <Show when="signed-out">
-        <Link href="/sign-in" className={menuRow}>
+        <Link href="/sign-in" rel="nofollow" className={menuRow}>
           Sign in
         </Link>
       </Show>
@@ -26,6 +26,7 @@ export function AccountNav({ mobile = false }: { mobile?: boolean }) {
       <Show when="signed-out">
         <Link
           href="/sign-in"
+          rel="nofollow"
           className="hidden h-8 items-center rounded-full bg-(--primary-muted) px-3 text-xs font-medium transition-colors hover:bg-(--muted) sm:flex"
         >
           Sign in

@@ -95,7 +95,7 @@ export function CatalogSidebar({ mobile = false, ...props }: CatalogSidebarProps
           Browse all {props.label.toLowerCase()}
           <ChevronDown size={16} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180" />
         </summary>
-        <div className="max-h-[65dvh] overflow-y-auto border-t border-(--border) px-2 py-4">
+        <div className="max-h-[65dvh] overflow-y-auto border-t border-(--border) px-2 py-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
           <CatalogLinks {...props} />
         </div>
       </details>
@@ -103,7 +103,7 @@ export function CatalogSidebar({ mobile = false, ...props }: CatalogSidebarProps
   }
 
   return (
-    <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 overflow-y-auto px-4 py-10 lg:block">
+    <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-56 shrink-0 overflow-y-auto px-4 py-10 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden lg:block">
       <CatalogLinks {...props} />
     </aside>
   );

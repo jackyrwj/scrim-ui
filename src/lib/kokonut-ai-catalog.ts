@@ -16,7 +16,7 @@ export interface KokonutAIComponent {
   description: string;
   sourceFile: string;
   group: FlagshipGroup;
-  source: "bencho" | "kokonut";
+  source: "bencho" | "kokonut" | "fancy";
   featured?: boolean;
 }
 
@@ -1478,6 +1478,510 @@ export const kokonutAIComponents: KokonutAIComponent[] = [
     "group": "Tactile Controls",
     "source": "kokonut",
     "featured": false
+  },
+  {
+    "slug": "bencho-drag-ball",
+    "name": "Dragging ball",
+    "tagline": "Gooey spring-trailing draggable physics sphere",
+    "description": "Interactive draggable metaball that swells on hover, pinches under press, and stretches with a spring-driven gooey tail. MIT licensed from Bencho.",
+    "sourceFile": "bencho/drag-ball/Ball.tsx",
+    "group": "Bencho Physics",
+    "source": "bencho"
+  },
+  {
+    "slug": "bencho-huddle",
+    "name": "Voice huddle",
+    "tagline": "Live voice room with animated speaker waves and join/leave transitions",
+    "description": "Compact huddle room card where participant orbs smoothly reflow on join or leave, with live speaker waveforms and mute controls. MIT licensed from Bencho.",
+    "sourceFile": "bencho/huddle/Huddle.tsx",
+    "group": "Bencho Physics",
+    "source": "bencho"
+  },
+  {
+    "slug": "dot-field",
+    "name": "Dot field",
+    "tagline": "Interactive reactive dot matrix canvas background",
+    "description": "Subtle interactive dot matrix background that ripples and illuminates around the cursor. Built with HTML Canvas and React.",
+    "sourceFile": "kokonut-ai/dot-field.tsx",
+    "group": "Shader & Backgrounds",
+    "source": "kokonut"
+  },
+  {
+    "slug": "smooth-drawer",
+    "name": "Smooth drawer",
+    "tagline": "Spring-animated bottom drawer with tactile backdrop",
+    "description": "Mobile-first bottom sheet drawer with smooth spring physics, drag-to-dismiss, and crisp elevation.",
+    "sourceFile": "kokonut-ai/smooth-drawer.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "kokonut"
+  },
+  {
+    "slug": "slide-text-button",
+    "name": "Slide text button",
+    "tagline": "Dual-layer button with vertical text slide reveal on hover",
+    "description": "Crisp CTA button that slides a secondary label into place with spring easing on hover.",
+    "sourceFile": "kokonut-ai/slide-text-button.tsx",
+    "group": "Tactile Controls",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-support-composer",
+    "name": "Support composer",
+    "tagline": "Rich support & AI helpdesk message composer with attachments",
+    "description": "Production-ready support reply composer with quick macro actions, attachment previews, and keyboard submission.",
+    "sourceFile": "kokonut-ai/pro-support-composer.tsx",
+    "group": "Composer & Input",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-image-generation-card",
+    "name": "Image generation card",
+    "tagline": "AI image generation progress and gallery card",
+    "description": "Interactive AI image synthesis card showing prompt metadata, live generation shimmer, aspect ratio badges, and quick export actions.",
+    "sourceFile": "kokonut-ai/pro-image-generation-card.tsx",
+    "group": "Agent & Workflow",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-leaderboard",
+    "name": "Leaderboard",
+    "tagline": "Animated rankings table with delta indicators",
+    "description": "Polished leaderboard component with animated rank transitions, trend indicators, and period filters.",
+    "sourceFile": "kokonut-ai/pro-leaderboard.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-stats-headline",
+    "name": "Stats headline",
+    "tagline": "Animated KPI headline with NumberFlow rolling digits",
+    "description": "High-impact metric headline with smooth rolling number transitions and comparative trend pills.",
+    "sourceFile": "kokonut-ai/pro-stats-headline.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-trial-status-banner",
+    "name": "Trial status banner",
+    "tagline": "Dismissible SaaS trial countdown and upgrade banner",
+    "description": "Clean trial status banner showing remaining days, usage progress, and inline upgrade CTA.",
+    "sourceFile": "kokonut-ai/pro-trial-status-banner.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-split-button",
+    "name": "Split button",
+    "tagline": "Primary action button paired with a dropdown menu",
+    "description": "Accessible split button combining a default primary action with secondary options in a crisp Radix dropdown.",
+    "sourceFile": "kokonut-ai/pro-split-button.tsx",
+    "group": "Tactile Controls",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-date-range-picker",
+    "name": "Date range picker",
+    "tagline": "Preset-driven calendar range selector for dashboards",
+    "description": "Dashboard date range picker with quick presets (7D, 30D, QTD), custom range selection, and clean keyboard navigation.",
+    "sourceFile": "kokonut-ai/pro-date-range-picker.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-upgrade-dialog",
+    "name": "Upgrade dialog",
+    "tagline": "Conversion-focused plan upgrade modal with billing toggle",
+    "description": "Polished SaaS upgrade dialog featuring monthly/annual pricing toggle, feature checklist, and smooth modal motion.",
+    "sourceFile": "kokonut-ai/pro-upgrade-dialog.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-filter-toolbar",
+    "name": "Filter toolbar",
+    "tagline": "Multi-facet filter bar with active chips and clear controls",
+    "description": "Composable filter toolbar for tables and catalogs with active pill badges, sort menus, and instant reset.",
+    "sourceFile": "kokonut-ai/pro-filter-toolbar.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-activity-feed",
+    "name": "Activity feed",
+    "tagline": "Real-time workspace activity timeline with filter tabs",
+    "description": "Structured audit and activity feed with avatars, timestamps, event badges, and smooth list insertions.",
+    "sourceFile": "kokonut-ai/pro-activity-feed.tsx",
+    "group": "Response & Context",
+    "source": "kokonut"
+  },
+  {
+    "slug": "pro-action-search-bar",
+    "name": "Command action bar",
+    "tagline": "Keyboard-first command palette and quick action search",
+    "description": "Fast command search bar with keyboard navigation, grouped actions, shortcut hints, and instant filtering.",
+    "sourceFile": "kokonut-ai/pro-action-search-bar.tsx",
+    "group": "Composer & Input",
+    "source": "kokonut"
+  },
+  {
+    "slug": "letter-swap",
+    "name": "Letter Swap",
+    "tagline": "A text component that swaps the letters vertically on hover.",
+    "description": "A text component that swaps the letters vertically on hover. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/letter-swap-forward-anim.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "letter-3d-swap",
+    "name": "Letter 3D Swap",
+    "tagline": "A text component that swap the letters in a text with a box 3D effect.",
+    "description": "A text component that swap the letters in a text with a box 3D effect. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/letter-3d-swap.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "random-letter-swap",
+    "name": "Random Letter Swap",
+    "tagline": "A text component that randomly swaps the letters vertically on hover.",
+    "description": "A text component that randomly swaps the letters vertically on hover. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/random-letter-swap-forward-anim.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "vertical-cut-reveal",
+    "name": "Vertical Cut Reveal",
+    "tagline": "A text component that reveals the text with a cut reveal effect.",
+    "description": "A text component that reveals the text with a cut reveal effect. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/vertical-cut-reveal.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "text-rotate",
+    "name": "Text Rotate",
+    "tagline": "A text component that switches the rendered text from a list.",
+    "description": "A text component that switches the rendered text from a list. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/text-rotate.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "variable-font-hover-by-letter",
+    "name": "Variable Font Hover By Letter",
+    "tagline": "A text component that animates the font variation settings of letters. Works only with variable ",
+    "description": "A text component that animates the font variation settings of letters. Works only with variable fonts. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/variable-font-hover-by-letter.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "variable-font-hover-by-random-letter",
+    "name": "Variable Font Hover By Random Letter",
+    "tagline": "A text component that animates the font variation settings of letters in a random order. Works o",
+    "description": "A text component that animates the font variation settings of letters in a random order. Works only with variable fonts. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/variable-font-hover-by-random-letter.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "scroll-and-swap",
+    "name": "Scroll and Swap Text",
+    "tagline": "A text component that swaps the letters vertically on scroll.",
+    "description": "A text component that swaps the letters vertically on scroll. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/scroll-and-swap-text.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "text-cursor-proximity",
+    "name": "Text Cursor Proximity",
+    "tagline": "A text component that animates the letters based on the cursor proximity",
+    "description": "A text component that animates the letters based on the cursor proximity MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/text-cursor-proximity.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "variable-font-and-cursor",
+    "name": "Variable Font And Cursor",
+    "tagline": "A text component that animates the font variation settings based on the cursor position. Works o",
+    "description": "A text component that animates the font variation settings based on the cursor position. Works only with variable fonts. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/variable-font-and-cursor.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "variable-font-cursor-proximity",
+    "name": "Variable Font Cursor Proximity",
+    "tagline": "A text component that animates the font variation settings of letters based on the cursor proxim",
+    "description": "A text component that animates the font variation settings of letters based on the cursor proximity. Works only with variable fonts. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/variable-font-cursor-proximity.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "breathing-text",
+    "name": "Breathing Text",
+    "tagline": "A text component that animates the font variation settings of letters in a breathing effect cont",
+    "description": "A text component that animates the font variation settings of letters in a breathing effect continuously. Works only with variable fonts. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/breathing-text.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "underline-animation",
+    "name": "Underline Animation",
+    "tagline": "A component that animates a text underline.",
+    "description": "A component that animates a text underline. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/examples/text/underline-demo.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "underline-to-background",
+    "name": "Underline To Background",
+    "tagline": "A text component that animates a text underline into a text background.",
+    "description": "A text component that animates a text underline into a text background. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/underline-to-background.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "basic-number-ticker",
+    "name": "Basic Number Ticker",
+    "tagline": "A component that animates a number from one value to another.",
+    "description": "A component that animates a number from one value to another. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/basic-number-ticker.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "typewriter",
+    "name": "Typewriter",
+    "tagline": "A component that types out a text, one letter at a time.",
+    "description": "A component that types out a text, one letter at a time. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/typewriter.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "scramble-hover",
+    "name": "Scramble Hover",
+    "tagline": "A text component that scrambles the text on hover.",
+    "description": "A text component that scrambles the text on hover. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/scramble-hover.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "text-highlighter",
+    "name": "Text Highlighter",
+    "tagline": "An animated text highlighting component with multiple trigger modes and directional animations.",
+    "description": "An animated text highlighting component with multiple trigger modes and directional animations. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/text-highlighter.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "scramble-in",
+    "name": "Scramble In",
+    "tagline": "A text component that reveals the text with a scrambled part in front.",
+    "description": "A text component that reveals the text with a scrambled part in front. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/scramble-in.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "text-along-path",
+    "name": "Text Along Path",
+    "tagline": "A text component that animates along an SVG path.",
+    "description": "A text component that animates along an SVG path. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/text/text-along-path.tsx",
+    "group": "Typography & Text",
+    "source": "fancy"
+  },
+  {
+    "slug": "box-carousel",
+    "name": "Box Carousel",
+    "tagline": "A 3D carousel component that displays items in a rotating box/cube layout with drag support and ",
+    "description": "A 3D carousel component that displays items in a rotating box/cube layout with drag support and smooth animations. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/carousel/box-carousel.tsx",
+    "group": "Motion & Physics",
+    "source": "fancy"
+  },
+  {
+    "slug": "animated-gradient-svg",
+    "name": "Animated Gradient With SVG",
+    "tagline": "An animated multi-color gradient background effect with SVG elements.",
+    "description": "An animated multi-color gradient background effect with SVG elements. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/examples/background/animated-gradient-demo.tsx",
+    "group": "Shader & Backgrounds",
+    "source": "fancy"
+  },
+  {
+    "slug": "pixel-trail",
+    "name": "Pixel Trail",
+    "tagline": "A pixelated trail effect that recolors grid pixels as you move your cursor.",
+    "description": "A pixelated trail effect that recolors grid pixels as you move your cursor. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/background/pixel-trail.tsx",
+    "group": "Shader & Backgrounds",
+    "source": "fancy"
+  },
+  {
+    "slug": "elastic-line",
+    "name": "Elastic Line",
+    "tagline": "A wobbly svg line with a spring cursor interaction.",
+    "description": "A wobbly svg line with a spring cursor interaction. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/physics/elastic-line.tsx",
+    "group": "Motion & Physics",
+    "source": "fancy"
+  },
+  {
+    "slug": "gravity",
+    "name": "Gravity",
+    "tagline": "A set of wrapper components for creating physics-based gravity animations with Matter.js.",
+    "description": "A set of wrapper components for creating physics-based gravity animations with Matter.js. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/physics/gravity.tsx",
+    "group": "Motion & Physics",
+    "source": "fancy"
+  },
+  {
+    "slug": "cursor-attractor-and-gravity",
+    "name": "Cursor Attractor & Gravity",
+    "tagline": "A set of wrapper components for creating physics-based attractors and gravity animations with Ma",
+    "description": "A set of wrapper components for creating physics-based attractors and gravity animations with Matter.js. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/physics/cursor-attractor-and-gravity.tsx",
+    "group": "Motion & Physics",
+    "source": "fancy"
+  },
+  {
+    "slug": "image-trail",
+    "name": "Image Trail",
+    "tagline": "A component that creates a trail effect on cursor/touch movement. Works also with videos, svgs, ",
+    "description": "A component that creates a trail effect on cursor/touch movement. Works also with videos, svgs, or any type of html elements. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/image/image-trail.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "parallax-floating",
+    "name": "Parallax Floating",
+    "tagline": "A component that creates a parallax floating effect on cursor/touch movement. Works also with vi",
+    "description": "A component that creates a parallax floating effect on cursor/touch movement. Works also with videos, svgs, or any type of html elements. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/image/parallax-floating.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "gooey-svg-filter",
+    "name": "Gooey SVG Filter",
+    "tagline": "An svg filter component that creates a gooey effect on the background. Can be used to create flu",
+    "description": "An svg filter component that creates a gooey effect on the background. Can be used to create fluid interfaces or rounded-at-all-corners panels. Limited support for Safari. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/filter/gooey-svg-filter.tsx",
+    "group": "Shader & Backgrounds",
+    "source": "fancy"
+  },
+  {
+    "slug": "pixelate-svg-filter",
+    "name": "Pixelate SVG Filter",
+    "tagline": "A filter component that applies a pixelation effect with an SVG filter. Safari is not supported.",
+    "description": "A filter component that applies a pixelation effect with an SVG filter. Safari is not supported. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/filter/pixelate-svg-filter.tsx",
+    "group": "Shader & Backgrounds",
+    "source": "fancy"
+  },
+  {
+    "slug": "drag-elements",
+    "name": "Drag Elements",
+    "tagline": "Drag any html element — image, div, video — around freely in a container.",
+    "description": "Drag any html element — image, div, video — around freely in a container. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/drag-elements.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "circling-elements",
+    "name": "Circling Elements",
+    "tagline": "A component that creates a circling effect on its children.",
+    "description": "A component that creates a circling effect on its children. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/circling-elements.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "media-between-text",
+    "name": "Media Between Text",
+    "tagline": "A component that animates a media (image or video) between two text elements.",
+    "description": "A component that animates a media (image or video) between two text elements. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/media-between-text.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "css-box",
+    "name": "3D CSS Box",
+    "tagline": "A simple 3D box component with \"CSS-only\" 3D transforms.",
+    "description": "A simple 3D box component with \"CSS-only\" 3D transforms. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/css-box.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "screensaver",
+    "name": "Screensaver",
+    "tagline": "A component that animates its child with the infamous screensaver effect.",
+    "description": "A component that animates its child with the infamous screensaver effect. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/screensaver.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "sticky-footer",
+    "name": "Sticky Footer",
+    "tagline": "A demo showcasing a footer that sticks to the bottom of the page.",
+    "description": "A demo showcasing a footer that sticks to the bottom of the page. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/examples/blocks/sticky-footer-demo.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "float",
+    "name": "Float",
+    "tagline": "A component that creates a gentle floating effect on its child.",
+    "description": "A component that creates a gentle floating effect on its child. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/float.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "stacking-cards",
+    "name": "Stacking Cards",
+    "tagline": "A component used in websites to display layered cards that stack on top of one another, often wi",
+    "description": "A component used in websites to display layered cards that stack on top of one another, often with interactive animations. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/stacking-cards.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "simple-marquee",
+    "name": "Simple Marquee",
+    "tagline": "A simple marquee component for scrolling HTML elements.",
+    "description": "A simple marquee component for scrolling HTML elements. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/simple-marquee.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
+  },
+  {
+    "slug": "marquee-along-svg-path",
+    "name": "Marquee Along SVG Path",
+    "tagline": "A component that scrolls html elements along an SVG path.",
+    "description": "A component that scrolls html elements along an SVG path. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/marquee-along-svg-path.tsx",
+    "group": "Interactive Cards & UI",
+    "source": "fancy"
   }
 ];
 
@@ -1486,3 +1990,87 @@ export function getKokonutAIComponent(slug: string): KokonutAIComponent | undefi
 }
 
 export const featuredKokonutAIComponents = kokonutAIComponents.filter((c) => c.featured);
+
+/**
+ * Curated Pro component slugs (42 of 141).
+ *
+ * Kept in one single set so moving any component between Free and Pro is a
+ * one-line change. Every component page and interactive preview stays public
+ * and indexable; only the source code block is gated for Pro items.
+ */
+export const PRO_FLAGSHIP_SLUGS = new Set<string>([
+  // Shader & Backgrounds (7)
+  "caustics-background",
+  "drape-background",
+  "flow-field",
+  "halftone-background",
+  "ink-background",
+  "rain-glass-background",
+  "topo-background",
+  // Agent & Workflow (4)
+  "ai-tool-approval",
+  "ai-agent-lanes",
+  "ai-message-queue",
+  "ai-loading",
+  // Response & Context (7)
+  "ai-diff-review",
+  "ai-citations",
+  "ai-voice",
+  "ai-branches",
+  "ai-inline-edit",
+  "ai-memory",
+  "ai-redact",
+  // Motion & Physics (6)
+  "liquid-gauge",
+  "receipt-printer",
+  "page-flip",
+  "activity-terrain",
+  "apple-activity-card",
+  "card-stack",
+  // Tactile Controls (5)
+  "detent-dial",
+  "liquid-slider",
+  "pull-cord",
+  "marking-menu",
+  "wheel-picker",
+  // Interactive Cards & UI (7)
+  "clip-trimmer",
+  "focal-point-picker",
+  "liquid-glass-card",
+  "photo-straighten",
+  "seat-map",
+  "signature-pad",
+  "timezone-planner",
+  // Bencho Physics (6)
+  "bencho-folding-bill",
+  "bencho-glass-bubble",
+  "bencho-ascii-wake",
+  "bencho-particles",
+  "bencho-time-scrubber",
+  "bencho-voice-note",
+  // Fancy & Extended Pro Components
+  "pro-support-composer",
+  "pro-image-generation-card",
+  "pro-leaderboard",
+  "pro-date-range-picker",
+  "pro-upgrade-dialog",
+  "pro-filter-toolbar",
+  "variable-font-cursor-proximity",
+  "pixel-trail",
+  "gravity",
+  "image-trail",
+  "parallax-floating",
+  "gooey-svg-filter",
+  "drag-elements",
+  "circling-elements",
+  "media-between-text",
+  "css-box",
+  "marquee-along-svg-path",
+]);
+
+export function isFlagshipPro(slug: string): boolean {
+  return PRO_FLAGSHIP_SLUGS.has(slug);
+}
+
+export const proFlagshipCount = kokonutAIComponents.filter((c) => PRO_FLAGSHIP_SLUGS.has(c.slug)).length;
+export const freeFlagshipCount = kokonutAIComponents.length - proFlagshipCount;

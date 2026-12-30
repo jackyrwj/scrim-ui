@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ArrowUpRight, BarChart3 } from "lucide-react";
 import { CatalogHeader } from "@/components/site/catalog-header";
 import { JsonLd } from "@/components/site/json-ld";
 import { DesignSystemsHub } from "@/components/design-systems/design-systems-hub";
@@ -10,7 +11,7 @@ import {
   figmaDesignSystemCount,
   getSystemsForCollection,
 } from "@/lib/design-systems";
-import { SITE_URL } from "@/lib/site";
+import { CHART_STUDIO_FIGMA_URL, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Design Systems Hub — 153 Official Design Systems & Figma Kits",
@@ -49,6 +50,45 @@ export default function DesignSystemsPage() {
           </Link>
         ))}
       </nav>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-(--border) bg-(--card) px-5 py-4 shadow-(--shadow-sm)">
+        <div className="flex items-start gap-3">
+          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-(--border) bg-(--stage) text-(--foreground)">
+            <BarChart3 className="h-4 w-4" />
+          </span>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-semibold tracking-[-0.01em] text-(--foreground)">
+                Designing dashboards in Figma?
+              </span>
+              <span className="rounded-full bg-(--primary-muted) px-2 py-0.5 text-[10px] font-medium text-(--foreground)">
+                Our Figma Plugin
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs text-(--muted-foreground)">
+              Try Chart Studio — 43 ECharts visualizations with CSV/Excel import, built for Figma,
+              FigJam &amp; Slides.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/chart-studio"
+            className="inline-flex items-center gap-1 rounded-full border border-(--border) px-3.5 py-1.5 text-xs font-medium text-(--foreground) transition-colors hover:bg-(--muted)"
+          >
+            <span>Try Web Sandbox</span>
+          </Link>
+          <a
+            href={CHART_STUDIO_FIGMA_URL}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-1 rounded-full bg-(--primary) px-3.5 py-1.5 text-xs font-medium text-(--primary-foreground) transition-colors hover:bg-(--primary-hover)"
+          >
+            <span>Install in Figma</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
 
       <DesignSystemsHub systems={designSystems} />
     </div>

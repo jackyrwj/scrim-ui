@@ -79,11 +79,11 @@ export function CheckoutReturn({ sessionId }: { sessionId: string | null }) {
           >
             Open your dashboard
           </Link>
-          <Link href="/templates" className="inline-flex h-10 items-center text-sm font-medium underline">
-            Go to the templates
-          </Link>
-          <Link href="/components" className="inline-flex h-10 items-center text-sm font-medium text-(--muted-foreground) underline">
+          <Link href="/components" className="inline-flex h-10 items-center text-sm font-medium underline">
             Browse components
+          </Link>
+          <Link href="/patterns" className="inline-flex h-10 items-center text-sm font-medium text-(--muted-foreground) underline">
+            Explore patterns
           </Link>
         </div>
       </div>

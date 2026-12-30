@@ -1,0 +1,33 @@
+.drg-well {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.drg-goo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.drg-trail,
+.drg-ball {
+  grid-area: 1 / 1;
+  border-radius: 999px;
+  background: var(--foreground, #17181a);
+  will-change: transform;
+}
+
+.drg-trail {
+  pointer-events: none;
+}
+
+.drg-ball {
+  cursor: grab;
+  touch-action: none;
+}
+
+.drg-ball:active {
+  cursor: grabbing;
+}

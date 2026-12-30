@@ -1,33 +1,31 @@
 import Link from "next/link";
-import { ArrowUpRight, BarChart3, Layers, Sparkles } from "lucide-react";
+import { ArrowUpRight, BarChart3, Layers, Lock, Sparkles } from "lucide-react";
 import { HeroBentoShowcase } from "@/components/site/hero-bento-showcase";
 import { HeroAnimatedHeader } from "@/components/site/hero-animated-title";
 import { DesignSystemsMarquee } from "@/components/site/design-systems-marquee";
-import { featuredTools } from "@/lib/tools";
 import { designSystems, figmaDesignSystemCount } from "@/lib/design-systems";
-import { kokonutAIComponents } from "@/lib/kokonut-ai-catalog";
+import { isFlagshipPro, kokonutAIComponents } from "@/lib/kokonut-ai-catalog";
 import { flagshipPatterns } from "@/lib/flagship-patterns";
 import { KokonutAIPreview } from "@/components/component-page/kokonut-ai-preview";
-import { ToolCard } from "@/components/site/tool-card";
 import DotField from "@/components/ui/dot-field";
 
-const HERO_BENTO_SLUGS = new Set([
-  "status-island",
-  "liquid-gauge",
-  "detent-dial",
-  "split-flap-text",
-  "liquid-slider",
-  "pull-cord",
-  "tear-button",
-  "slide-to-confirm",
-  "hold-button",
-]);
+const HOME_ALIVE_SLUGS = [
+  "rain-glass-background",
+  "ink-background",
+  "topo-background",
+  "halftone-background",
+  "apple-activity-card",
+  "ai-loading",
+  "dynamic-text",
+  "glitch-text",
+  "background-paths",
+];
 
 export default function Home() {
   const totalComponents = kokonutAIComponents.length;
-  const galleryKokonutComponents = kokonutAIComponents
-    .filter((item) => !HERO_BENTO_SLUGS.has(item.slug))
-    .slice(0, 9);
+  const galleryKokonutComponents = HOME_ALIVE_SLUGS.map((slug) =>
+    kokonutAIComponents.find((item) => item.slug === slug),
+  ).filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   return (
     <div>
@@ -58,8 +56,58 @@ export default function Home() {
           />
         </div>
 
-        <div className="relative mt-9 pb-14 sm:mt-11 sm:pb-16">
-          <HeroBentoShowcase />
+        {/* Featured Visual Component Gallery — leads right inside the Hero */}
+        <div className="relative mx-auto mt-10 max-w-[1280px] px-4 pb-14 sm:mt-12 sm:px-6 sm:pb-16">
+          <div className="mb-4 flex items-center justify-between px-1">
+            <div className="flex items-center gap-2 text-[11px] font-medium text-(--muted-foreground)">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span>Featured Shaders, Motion &amp; AI Components</span>
+            </div>
+            <Link
+              href="/components"
+              className="group inline-flex items-center gap-1 text-xs font-medium text-(--muted-foreground) transition-colors hover:text-(--foreground)"
+            >
+              <span>{totalComponents} components in the library</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
+
+          <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {galleryKokonutComponents.map((item) => {
+              const isPro = isFlagshipPro(item.slug);
+              return (
+                <article key={item.slug} className="gallery-card group">
+                  <KokonutAIPreview slug={item.slug} compact />
+                  <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
+                    <h3 className="truncate text-[13.5px] font-medium tracking-[-0.012em] text-(--foreground)">
+                      {item.name}
+                    </h3>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      {isPro && (
+                        <span className="rounded-full bg-(--foreground)/[0.06] px-2 py-0.5 text-[10px] font-medium tracking-wide text-(--muted-foreground) uppercase">
+                          Pro
+                        </span>
+                      )}
+                      <ArrowUpRight
+                        size={14}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                        className="text-(--muted-foreground) opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground) group-hover:opacity-100"
+                      />
+                    </div>
+                  </div>
+                  <Link
+                    href={`/components/${item.slug}`}
+                    aria-label={`View ${item.name}`}
+                    className="absolute inset-0 z-10 rounded-[22px]"
+                  />
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -69,48 +117,23 @@ export default function Home() {
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3 border-b border-(--border) pb-5">
           <div>
             <p className="text-xs font-medium tracking-wide text-(--muted-foreground) uppercase">
-              Motion &amp; AI Component Library
+              Interactive Physics Playground
             </p>
             <h2 className="mt-1 text-xl font-semibold tracking-[-0.025em] text-(--foreground)">
-              More interactive components
+              Live Motion Lab
             </h2>
           </div>
           <Link
             href="/components"
             className="group inline-flex items-center gap-1 text-xs font-medium text-(--muted-foreground) transition-colors hover:text-(--foreground)"
           >
-            <span>{totalComponents} components in the library</span>
+            <span>Explore all {totalComponents} components</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
-        <section>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {galleryKokonutComponents.map((item) => (
-              <article key={item.slug} className="gallery-card group">
-                <KokonutAIPreview slug={item.slug} compact />
-                <div className="flex items-center justify-between gap-3 px-5 py-4">
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-medium tracking-[-0.01em]">{item.name}</h3>
-                    <p className="mt-1 truncate text-xs text-(--muted-foreground)">
-                      {item.tagline}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    size={15}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className="shrink-0 text-(--muted-foreground) transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)"
-                  />
-                </div>
-                <Link
-                  href={`/components/${item.slug}`}
-                  aria-label={`View ${item.name}`}
-                  className="absolute inset-0 z-10 rounded-2xl"
-                />
-              </article>
-            ))}
-          </div>
+        <section className="-mx-4 sm:-mx-6">
+          <HeroBentoShowcase />
         </section>
 
         <section className="mt-20">
@@ -120,44 +143,34 @@ export default function Home() {
             href="/patterns"
             label="All patterns"
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {flagshipPatterns.slice(0, 3).map((pattern) => (
               <article key={pattern.slug} className="gallery-card group">
                 <KokonutAIPreview slug={pattern.heroComponentSlug} compact />
-                <div className="flex items-center justify-between gap-3 px-5 py-4">
+                <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
                   <div className="min-w-0">
-                    <h3 className="text-sm font-medium tracking-[-0.01em]">{pattern.name}</h3>
-                    <p className="mt-1 truncate text-xs text-(--muted-foreground)">
-                      {pattern.componentSlugs.length} interactive modules · {pattern.eyebrow}
-                    </p>
+                    <h3 className="truncate text-[13.5px] font-medium tracking-[-0.012em] text-(--foreground)">
+                      {pattern.name}
+                    </h3>
                   </div>
-                  <ArrowUpRight
-                    size={15}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className="shrink-0 text-(--muted-foreground) transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)"
-                  />
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className="text-[11px] text-(--muted-foreground)">
+                      {pattern.componentSlugs.length} modules
+                    </span>
+                    <ArrowUpRight
+                      size={14}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className="text-(--muted-foreground) opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground) group-hover:opacity-100"
+                    />
+                  </div>
                 </div>
                 <Link
                   href={`/patterns/${pattern.slug}`}
                   aria-label={`View ${pattern.name}`}
-                  className="absolute inset-0 z-10 rounded-2xl"
+                  className="absolute inset-0 z-10 rounded-[22px]"
                 />
               </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-20">
-          <SectionHeading
-            eyebrow="Browser Utilities"
-            title="Tools for your workflow"
-            href="/tools"
-            label="All tools"
-          />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredTools.slice(0, 3).map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
             ))}
           </div>
         </section>
@@ -199,7 +212,7 @@ export default function Home() {
             </Link>
 
             <Link
-              href="/tools/chart-studio"
+              href="/chart-studio"
               className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-(--border) bg-(--card) p-6 shadow-(--shadow-sm) transition-all duration-200 hover:-translate-y-0.5 hover:border-(--foreground)/25 hover:shadow-(--shadow-md) lg:col-span-2"
             >
               <div className="flex items-start justify-between gap-3">
@@ -207,7 +220,7 @@ export default function Home() {
                   <BarChart3 className="h-5 w-5" />
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-(--primary-muted) px-2.5 py-1 text-[11px] font-medium text-(--foreground)">
-                  Free Browser Studio
+                  Figma Plugin · Web Sandbox
                 </span>
               </div>
               <div className="mt-6">
@@ -216,8 +229,8 @@ export default function Home() {
                   <ArrowUpRight className="h-4 w-4 text-(--muted-foreground) transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-(--foreground)" />
                 </h3>
                 <p className="mt-1.5 text-xs leading-5 text-(--muted-foreground)">
-                  Design interactive charts visually in your browser with Apache ECharts — tweak
-                  themes, edit data live, and export clean configs.
+                  Try 43 ECharts visualizations in your browser or install our official Figma
+                  plugin to insert editable charts into Figma, FigJam &amp; Slides.
                 </p>
               </div>
             </Link>
