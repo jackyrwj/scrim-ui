@@ -125,7 +125,7 @@ export function HeroAnimatedHeader({
         transition={{ duration: 0.55, delay: 0.06, ease: EASE_OUT }}
         className="display-title display-title--hero relative z-10 text-4xl leading-[1.12] font-semibold tracking-[-0.04em] sm:text-6xl"
       >
-        <span className="block">Design and build</span>
+        <span className="block">Design and build{" "}</span>
         <span className="mt-1 block h-[1.24em] w-full overflow-hidden">
           <span
             className="display-title--hero block whitespace-nowrap pb-[0.08em] will-change-transform"

@@ -33,7 +33,9 @@ export default function Home() {
           aria-hidden="true"
           className="absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_75%_55%_at_50%_18%,#000_25%,transparent_100%)] dark:opacity-18"
         >
-          <DotField spacing={26} seed={42} className="h-full w-full" />
+          <DotField spacing={26} seed={42} className="h-full w-full">
+            <span />
+          </DotField>
         </div>
         <div
           aria-hidden="true"
