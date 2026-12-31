@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, BarChart3, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, BarChart3 } from "lucide-react";
 import { OutboundLink } from "./outbound-link";
 import { ScrimBadge } from "./scrim-mark";
 import { NewsletterForm } from "./newsletter-form";
+import { CopyEmailButton, PartnerButton } from "./partner-button";
 import {
   CHART_STUDIO_FIGMA_URL,
   FRIEND_LINKS,
-  SITE_EMAIL,
   SITE_REPO,
   SITE_X_URL,
 } from "@/lib/site";
@@ -194,13 +194,7 @@ export function SiteFooter() {
                 </OutboundLink>
               </li>
               <li>
-                <a
-                  href={`mailto:${SITE_EMAIL}`}
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-(--foreground)"
-                >
-                  <Mail className="h-3 w-3 opacity-70" />
-                  <span>{SITE_EMAIL}</span>
-                </a>
+                <CopyEmailButton />
               </li>
               <li>
                 <OutboundLink
@@ -238,12 +232,7 @@ export function SiteFooter() {
                 <ArrowUpRight className="h-3 w-3 opacity-60" />
               </OutboundLink>
             ))}
-            <a
-              href={`mailto:${SITE_EMAIL}?subject=Scrim%20UI%20Friend%20Link%20Exchange`}
-              className="text-(--muted-foreground)/80 underline decoration-(--border) underline-offset-4 transition-colors hover:text-(--foreground)"
-            >
-              Partner with us
-            </a>
+            <PartnerButton />
           </div>
         </div>
 
