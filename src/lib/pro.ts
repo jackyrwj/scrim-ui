@@ -53,28 +53,29 @@ export const FREE_PLAN = {
   priceCents: 0,
   currency: "USD",
   features: [
-    "Full source for 99 free motion & AI React components",
-    "All 153 official Design Systems & 82 Figma kit links",
-    "Interactive previews for every component — no account required",
+    "Full source for 138 free motion & AI React components",
+    "All 146 official Design Systems & 69 Figma kit links",
+    "Live interactive previews for every component — no account required",
     "MIT licensed for personal & commercial projects",
   ],
 } as const;
 
 export const PRO_PLAN = {
-  name: "Pro",
+  name: "Pro Forever",
   /** Cents, so the display and the checkout agree on one number. */
   priceCents: 1999,
+  /** Original anchor price shown struck through during the launch sale. */
+  regularPriceCents: 4900,
   currency: "USD",
   /** One-time. A subscription would promise a release cadence not yet earned. */
   billing: "One-time payment",
   features: [
-    "Everything in Free",
-    "Full TypeScript source for all 42 Pro flagship components",
-    "Shader backgrounds, physics micro-interactions & AI agent workflows",
-    "Complete AI app templates and multi-component patterns",
-    "Unlimited personal and client projects",
-    "Lifetime access and all future Pro component releases",
-    "Ad-free browsing across Scrim UI",
+    "Everything in Free (138 MIT components + 146 design systems)",
+    "Full TypeScript source for all 59 Pro flagship components",
+    "WebGL shaders, tactile physics controls & AI agent workflows",
+    "10 complete interactive AI patterns & multi-component blueprints",
+    "Unlimited personal, SaaS, and client commercial projects",
+    "Lifetime access — every future Pro component included, never renews",
   ],
 } as const;
 
