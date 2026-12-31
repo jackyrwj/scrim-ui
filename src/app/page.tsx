@@ -15,9 +15,6 @@ const HOME_ALIVE_SLUGS = [
   "topo-background",
   "halftone-background",
   "apple-activity-card",
-  "ai-loading",
-  "dynamic-text",
-  "glitch-text",
   "background-paths",
 ];
 
