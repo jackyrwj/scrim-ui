@@ -30,7 +30,39 @@ export const SITE_REPO = "https://github.com/jackyrwj/scrim-ui";
 export const SITE_X_URL = "https://x.com/scrimuidev";
 
 /**
+ * Official domain contact & support emails (routed via Cloudflare Email Routing).
+ */
+export const SITE_EMAIL = "hello@scrimui.dev";
+export const SITE_SUPPORT_EMAIL = "support@scrimui.dev";
+
+/**
  * Companion Figma plugin published on Figma Community.
  */
 export const CHART_STUDIO_FIGMA_URL =
   "https://www.figma.com/community/plugin/1688934672862377167/chart-studio-line-chart-bar-chart-area-chart-pie-chart-scatter-chart-radar-chart";
+
+/**
+ * Curated partner & friend links rendered in the footer.
+ * Keep this list selective (5-8 high-relevance tools/projects max) for SEO hygiene.
+ */
+export const FRIEND_LINKS: ReadonlyArray<{
+  name: string;
+  href: string;
+  description: string;
+}> = [
+  {
+    name: "Chart Studio for Figma",
+    href: CHART_STUDIO_FIGMA_URL,
+    description: "43 ECharts types to editable Figma vectors",
+  },
+  {
+    name: "Local LLM",
+    href: "https://local-llm.org",
+    description: "Local AI models, benchmarks & self-hosting guides",
+  },
+  {
+    name: "shadcn/ui Directory",
+    href: "https://ui.shadcn.com/docs/directory",
+    description: "Official shadcn registry directory listing @scrimui",
+  },
+];

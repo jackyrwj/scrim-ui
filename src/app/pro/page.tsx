@@ -49,7 +49,7 @@ const PRO_FAQS = [
   },
   {
     q: "What if I run into a bug or compatibility issue?",
-    a: "DM @scrimuidev on X or open an issue on GitHub via the footer links. We actively maintain compatibility with the latest React, Next.js, and Tailwind releases.",
+    a: "Email support@scrimui.dev, DM @scrimuidev on X, or open an issue on GitHub via the footer links. We actively maintain compatibility with the latest React, Next.js, and Tailwind releases.",
   },
 ];
 

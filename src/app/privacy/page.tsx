@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_NAME } from "@/lib/site";
+import { SITE_EMAIL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "How Scrim UI uses analytics, advertising, account and payment services, and how to opt out.",
 };
 
-const UPDATED = "September 24, 2026";
+const UPDATED = "December 31, 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -100,6 +100,22 @@ export default function PrivacyPage() {
           that applies across every site using Analytics. Browser tracking protection and content
           blockers can also prevent advertising from loading. Site content and Pro access are not
           gated on analytics or advertising.
+        </p>
+      </Section>
+
+      <Section title="Newsletter &amp; Contact">
+        <p>
+          If you subscribe to the Scrim UI newsletter, your email address is stored solely to send
+          occasional updates about new components, patterns, and releases. We never sell or share
+          subscriber emails with third parties, and you can unsubscribe at any time by replying to
+          any email or writing to{" "}
+          <a
+            href={`mailto:${SITE_EMAIL}`}
+            className="text-(--foreground) underline underline-offset-4"
+          >
+            {SITE_EMAIL}
+          </a>
+          .
         </p>
       </Section>
 

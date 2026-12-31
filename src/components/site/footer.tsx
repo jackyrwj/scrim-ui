@@ -1,8 +1,15 @@
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, BarChart3 } from "lucide-react";
+import { ArrowUp, ArrowUpRight, BarChart3, Mail } from "lucide-react";
 import { OutboundLink } from "./outbound-link";
 import { ScrimBadge } from "./scrim-mark";
-import { CHART_STUDIO_FIGMA_URL, SITE_REPO, SITE_X_URL } from "@/lib/site";
+import { NewsletterForm } from "./newsletter-form";
+import {
+  CHART_STUDIO_FIGMA_URL,
+  FRIEND_LINKS,
+  SITE_EMAIL,
+  SITE_REPO,
+  SITE_X_URL,
+} from "@/lib/site";
 
 const productLinks = [
   { href: "/components", label: "Components" },
@@ -81,6 +88,8 @@ export function SiteFooter() {
                 </Link>
               </div>
             </div>
+
+            <NewsletterForm source="footer" />
           </div>
 
           {/* Product */}
@@ -185,6 +194,15 @@ export function SiteFooter() {
                 </OutboundLink>
               </li>
               <li>
+                <a
+                  href={`mailto:${SITE_EMAIL}`}
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-(--foreground)"
+                >
+                  <Mail className="h-3 w-3 opacity-70" />
+                  <span>{SITE_EMAIL}</span>
+                </a>
+              </li>
+              <li>
                 <OutboundLink
                   href="https://github.com/jackyrwj/scrim-ui/issues"
                   item="feedback"
@@ -203,8 +221,34 @@ export function SiteFooter() {
           </div>
         </div>
 
+        {/* Curated Friends & Partners Bar */}
+        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-(--border)/70 pt-5 text-xs text-(--muted-foreground)">
+          <span className="text-[11px] font-semibold tracking-wider text-(--foreground)/80 uppercase">
+            Friends
+          </span>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            {FRIEND_LINKS.map((item) => (
+              <OutboundLink
+                key={item.href}
+                href={item.href}
+                item={`friend-${item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                className="inline-flex items-center gap-0.5 transition-colors hover:text-(--foreground)"
+              >
+                <span>{item.name}</span>
+                <ArrowUpRight className="h-3 w-3 opacity-60" />
+              </OutboundLink>
+            ))}
+            <a
+              href={`mailto:${SITE_EMAIL}?subject=Scrim%20UI%20Friend%20Link%20Exchange`}
+              className="text-(--muted-foreground)/80 underline decoration-(--border) underline-offset-4 transition-colors hover:text-(--foreground)"
+            >
+              Partner with us
+            </a>
+          </div>
+        </div>
+
         {/* Bottom Legal & Back-to-top bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-(--border)/70 pt-6 text-xs text-(--muted-foreground) sm:flex-row">
+        <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-(--border)/70 pt-5 text-xs text-(--muted-foreground) sm:flex-row">
           <p>
             © {new Date().getFullYear()}{" "}
             <Link href="/" className="font-medium text-(--foreground)">
