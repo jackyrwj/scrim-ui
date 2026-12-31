@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { resources, resourceCategories } from "@/lib/resources";
 import { ResourcesBrowser } from "@/components/resources/resources-browser";
 import { AdsterraBanner } from "@/components/ads/adsterra-banner";
@@ -33,13 +34,13 @@ export default function ResourcesPage() {
         Curated by hand, with source attribution. Some resources are freemium — check the vendor
         for current pricing and terms. Looking for official brand design systems and Figma kits?
         Browse the{" "}
-        <a href="/design-systems" className="font-medium text-(--foreground) underline underline-offset-4">
+        <Link href="/design-systems" className="font-medium text-(--foreground) underline underline-offset-4">
           Design Systems Hub
-        </a>{" "}
+        </Link>{" "}
         or{" "}
-        <a href="/design-systems/figma" className="font-medium text-(--foreground) underline underline-offset-4">
+        <Link href="/design-systems/figma" className="font-medium text-(--foreground) underline underline-offset-4">
           Figma Design System Kits
-        </a>
+        </Link>
         .
       </p>
     </div>

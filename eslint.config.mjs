@@ -20,9 +20,12 @@ const eslintConfig = defineConfig([
     "templates/**",
     "demo/**",
     ".demo-build/**",
-    // Imported public AICSS components are preserved as upstream source.
+    // Imported upstream showcase components are preserved as upstream source.
     // The integration pages are linted; upstream hooks use different rules.
     "src/aicss-source/**",
+    "src/components/kokonut-ai/**",
+    "src/components/bencho/**",
+    "src/components/fancy/**",
   ]),
 ]);
 

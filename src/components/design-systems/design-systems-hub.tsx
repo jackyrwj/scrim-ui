@@ -112,20 +112,27 @@ export function DesignSystemsHub({ systems }: { systems: DesignSystemEntry[] }) 
   const searchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<StoredPrefs>;
-        if (Array.isArray(parsed.favorites)) {
-          setFavorites(parsed.favorites.filter((x): x is string => typeof x === "string"));
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled) return;
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<StoredPrefs>;
+          if (Array.isArray(parsed.favorites)) {
+            setFavorites(parsed.favorites.filter((x): x is string => typeof x === "string"));
+          }
+          if (parsed.view === "grid" || parsed.view === "list") setView(parsed.view);
         }
-        if (parsed.view === "grid" || parsed.view === "list") setView(parsed.view);
+      } catch {
+        // Ignore storage read failures
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Ignore storage read failures
-    } finally {
-      setHydrated(true);
-    }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
