@@ -144,8 +144,8 @@ export function verifyPurchaseContract(
   if (purchase.currency?.toLowerCase() !== expected.currency.toLowerCase()) {
     return { ok: false, reason: "Checkout currency does not match." };
   }
-  if (purchase.amountTotal === null || purchase.amountTotal < expected.amountSubtotal) {
-    return { ok: false, reason: "Checkout total is below the Pro price." };
+  if (purchase.amountTotal === null || purchase.amountTotal < 0) {
+    return { ok: false, reason: "Checkout total is invalid." };
   }
   if (!purchase.clientReferenceId || purchase.metadataUserId !== purchase.clientReferenceId) {
     return { ok: false, reason: "Checkout is not tied to an authenticated account." };
@@ -177,7 +177,9 @@ export function purchaseFromEvent(event: VerifiedEvent): Purchase | null {
     return null;
   }
   const session = event.data.object;
-  if (session.payment_status !== "paid") return null;
+  if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") {
+    return null;
+  }
 
   const details = session.customer_details as { email?: string } | undefined;
   const email = details?.email ?? (session.customer_email as string | undefined) ?? "";

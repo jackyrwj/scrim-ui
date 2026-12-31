@@ -33,7 +33,7 @@ export async function POST() {
     customer_email: viewer.email,
     customer_creation: "always",
     automatic_tax: { enabled: true },
-    allow_promotion_codes: false,
+    allow_promotion_codes: true,
     invoice_creation: { enabled: true },
     metadata: {
       user_id: viewer.id,
