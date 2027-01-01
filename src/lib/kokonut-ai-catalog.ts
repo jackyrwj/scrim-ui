@@ -1982,6 +1982,15 @@ export const kokonutAIComponents: KokonutAIComponent[] = [
     "sourceFile": "fancy/components/blocks/marquee-along-svg-path.tsx",
     "group": "Interactive Cards & UI",
     "source": "fancy"
+  },
+  {
+    "slug": "element-along-svg-path",
+    "name": "Element Along SVG Path",
+    "tagline": "Animate React elements smoothly along any custom SVG path or scroll curve.",
+    "description": "Animate any React element, badge, or card along a custom SVG path with auto-looping or scroll-linked Motion progress, reversible direction, and path guide controls. MIT licensed from Fancy Components.",
+    "sourceFile": "fancy/components/blocks/element-along-svg-path.tsx",
+    "group": "Motion & Physics",
+    "source": "fancy"
   }
 ];
 

@@ -203,6 +203,7 @@ const registry: Record<string, ComponentType<any>> = {
   "stacking-cards": dynamic(() => import("@/components/fancy/examples/blocks/stacking-cards-demo"), { ssr: false }),
   "simple-marquee": dynamic(() => import("@/components/fancy/examples/blocks/simple-marquee-demo"), { ssr: false }),
   "marquee-along-svg-path": dynamic(() => import("@/components/fancy/examples/blocks/marquee-along-svg-path-demo"), { ssr: false }),
+  "element-along-svg-path": dynamic(() => import("@/components/fancy/examples/blocks/element-along-svg-path-demo"), { ssr: false }),
 };
 
 function BenchoGooFilter() {
