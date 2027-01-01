@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail, X } from "lucide-react";
 import { SITE_EMAIL, SITE_X_URL } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
 export function CopyEmailButton() {
   const [copied, setCopied] = useState(false);
@@ -10,6 +11,7 @@ export function CopyEmailButton() {
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(SITE_EMAIL);
+      trackEvent("copy_email", { source: "footer" });
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -50,6 +52,7 @@ export function PartnerButton() {
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(SITE_EMAIL);
+      trackEvent("copy_email", { source: "partner_dialog" });
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -62,7 +65,10 @@ export function PartnerButton() {
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          trackEvent("partner_open", { source: "footer" });
+          setOpen(true);
+        }}
         className="cursor-pointer text-(--muted-foreground)/85 underline decoration-(--border) underline-offset-4 transition-colors hover:text-(--foreground)"
       >
         Partner with us

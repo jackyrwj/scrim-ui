@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { type ComponentType, useEffect, useRef, useState } from "react";
 import { useAutoDemo } from "@/lib/use-auto-demo";
+import { trackEvent } from "@/lib/analytics";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const registry: Record<string, ComponentType<any>> = {
@@ -233,6 +234,7 @@ export function KokonutAIPreview({
   const Comp = registry[slug];
   const hostRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const interactedRef = useRef(false);
   const [visible, setVisible] = useState(!compact);
 
   useEffect(() => {
@@ -306,8 +308,15 @@ export function KokonutAIPreview({
     );
   }
 
+  const handleFirstInteract = () => {
+    if (interactedRef.current) return;
+    interactedRef.current = true;
+    trackEvent("preview_interact", { slug });
+  };
+
   return (
     <div
+      onPointerDown={handleFirstInteract}
       className={`flex min-h-[360px] w-full items-center justify-center overflow-x-auto rounded-2xl border border-(--border) bg-(--stage) p-6 sm:p-10 ${
         isBencho ? "bencho-scope" : ""
       }`}

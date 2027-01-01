@@ -15,6 +15,7 @@ import { clerkConfigured, getViewer } from "@/lib/auth.server";
 import { databaseConfigured } from "@/lib/db.server";
 import { KokonutAIPreview } from "./kokonut-ai-preview";
 import { CodeBlock } from "./code-block";
+import { TrackedLink } from "@/components/site/tracked-cta";
 
 function readSource(sourceFile: string): string {
   try {
@@ -132,21 +133,25 @@ export async function KokonutAIDetail({ slug }: { slug: string }) {
                 updates.
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-                <Link
+                <TrackedLink
                   href="/pro"
+                  event="pro_paywall_click"
+                  params={{ slug: entry.slug, group: entry.group }}
                   className="inline-flex items-center gap-1.5 rounded-full bg-(--primary) px-5 py-2 text-xs font-medium text-(--primary-foreground) shadow-(--shadow-sm) transition-colors hover:bg-(--primary-hover)"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Get Pro — {PRO_PRICE} one-time</span>
-                </Link>
+                </TrackedLink>
                 {authReady && (
-                  <Link
-                    href="/sign-in"
+                  <TrackedLink
+                    href={`/sign-in?redirect_url=/components/${entry.slug}`}
                     rel="nofollow"
+                    event="pro_paywall_signin"
+                    params={{ slug: entry.slug }}
                     className="inline-flex items-center rounded-full border border-(--border) px-4 py-2 text-xs font-medium text-(--foreground) transition-colors hover:bg-(--muted)"
                   >
                     Already Pro? Sign in
-                  </Link>
+                  </TrackedLink>
                 )}
               </div>
             </div>

@@ -16,6 +16,7 @@ import { databaseConfigured } from "@/lib/db.server";
 import { stripeApiConfigured } from "@/lib/stripe-client.server";
 import { ProBadge } from "@/components/pro/pro-badge";
 import { KokonutAIPreview } from "@/components/component-page/kokonut-ai-preview";
+import { TrackedLink, TrackedSubmitButton } from "@/components/site/tracked-cta";
 
 const PRO_SHOWCASE_SLUGS = [
   "liquid-gauge",
@@ -251,18 +252,25 @@ export default async function ProPage() {
                   Open Pro dashboard
                 </Link>
               ) : !viewer && authReady ? (
-                <Link
+                <TrackedLink
                   href="/sign-in?redirect_url=/pro"
                   rel="nofollow"
+                  event="pro_checkout_click"
+                  params={{ source: "pro_page", signedIn: false }}
                   className="flex h-11 w-full items-center justify-center rounded-full bg-white text-sm font-semibold text-slate-950 shadow-sm transition-transform hover:scale-[1.01] hover:bg-indigo-50"
                 >
                   Get Pro Forever — {PRO_PRICE}
-                </Link>
+                </TrackedLink>
               ) : checkoutReady ? (
                 <form action="/api/checkout/session" method="post">
-                  <button className="flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-white text-sm font-semibold text-slate-950 shadow-sm transition-transform hover:scale-[1.01] hover:bg-indigo-50">
+                  <TrackedSubmitButton
+                    type="submit"
+                    event="pro_checkout_click"
+                    params={{ source: "pro_page", signedIn: true }}
+                    className="flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-white text-sm font-semibold text-slate-950 shadow-sm transition-transform hover:scale-[1.01] hover:bg-indigo-50"
+                  >
                     Get Pro Forever — {PRO_PRICE}
-                  </button>
+                  </TrackedSubmitButton>
                 </form>
               ) : (
                 <div className="rounded-xl border border-dashed border-white/25 px-4 py-3 text-center text-sm text-indigo-100/80">

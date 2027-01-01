@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 export function NewsletterForm({ source = "footer" }: { source?: string }) {
   const [email, setEmail] = useState("");
@@ -39,7 +40,9 @@ export function NewsletterForm({ source = "footer" }: { source?: string }) {
       }
 
       setEmail("");
-      setStatus(data.alreadySubscribed ? "already" : "success");
+      const already = Boolean(data.alreadySubscribed);
+      trackEvent("newsletter_subscribe", { source, alreadySubscribed: already });
+      setStatus(already ? "already" : "success");
     } catch {
       setStatus("error");
       setErrorMessage("Network error. Please try again.");
