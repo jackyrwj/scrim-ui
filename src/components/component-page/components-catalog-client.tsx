@@ -8,12 +8,15 @@ import {
   FLAGSHIP_GROUPS,
   type KokonutAIComponent,
   isFlagshipPro,
+  isRecentlyAdded,
+  sortFlagshipComponents,
 } from "@/lib/kokonut-ai-catalog";
 import { KokonutAIPreview } from "./kokonut-ai-preview";
 
 const PAGE_SIZE = 24;
 
 type TierFilter = "all" | "free" | "pro";
+type SortMode = "newest" | "featured";
 
 export function ComponentsCatalogClient({
   items,
@@ -30,6 +33,7 @@ export function ComponentsCatalogClient({
   const activeGroupSlug = FLAGSHIP_GROUPS.some((g) => g.slug === groupParam) ? groupParam : "all";
 
   const [tier, setTier] = useState<TierFilter>("all");
+  const [sortMode, setSortMode] = useState<SortMode>("newest");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -46,7 +50,7 @@ export function ComponentsCatalogClient({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return items.filter((item) => {
+    const matched = items.filter((item) => {
       if (activeGroup && item.group !== activeGroup.key) return false;
       const isPro = isFlagshipPro(item.slug);
       if (tier === "free" && isPro) return false;
@@ -62,7 +66,8 @@ export function ComponentsCatalogClient({
       }
       return true;
     });
-  }, [items, activeGroup, tier, query]);
+    return sortFlagshipComponents(matched, sortMode);
+  }, [items, activeGroup, tier, query, sortMode]);
 
   const shouldPaginate = activeGroupSlug === "all" && !query.trim();
   const displayed = shouldPaginate ? filtered.slice(0, visibleCount) : filtered;
@@ -103,32 +108,63 @@ export function ComponentsCatalogClient({
         })}
       </nav>
 
-      {/* Tier filter + search */}
+      {/* Tier filter + sort + search */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-(--border)/70 pb-4">
-        <div className="inline-flex items-center gap-1 rounded-full border border-(--border) bg-(--card) p-1 text-xs">
-          {(
-            [
-              { key: "all", label: `All (${items.length})` },
-              { key: "free", label: `Free (${freeCount})` },
-              { key: "pro", label: `Pro (${proCount})` },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.key}
-              type="button"
-              onClick={() => {
-                setTier(opt.key);
-                setVisibleCount(PAGE_SIZE);
-              }}
-              className={
-                tier === opt.key
-                  ? "cursor-pointer rounded-full bg-(--primary-muted) px-3 py-1 font-medium text-(--foreground)"
-                  : "cursor-pointer rounded-full px-3 py-1 text-(--muted-foreground) transition-colors hover:text-(--foreground)"
-              }
-            >
-              {opt.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center gap-1 rounded-full border border-(--border) bg-(--card) p-1 text-xs">
+            {(
+              [
+                { key: "all", label: `All (${items.length})` },
+                { key: "free", label: `Free (${freeCount})` },
+                { key: "pro", label: `Pro (${proCount})` },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => {
+                  setTier(opt.key);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className={
+                  tier === opt.key
+                    ? "cursor-pointer rounded-full bg-(--primary-muted) px-3 py-1 font-medium text-(--foreground)"
+                    : "cursor-pointer rounded-full px-3 py-1 text-(--muted-foreground) transition-colors hover:text-(--foreground)"
+                }
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="inline-flex items-center gap-1 rounded-full border border-(--border) bg-(--card) p-1 text-xs"
+            role="group"
+            aria-label="Sort components"
+          >
+            {(
+              [
+                { key: "newest", label: "Newest" },
+                { key: "featured", label: "Featured" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => {
+                  setSortMode(opt.key);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className={
+                  sortMode === opt.key
+                    ? "cursor-pointer rounded-full bg-(--primary-muted) px-3 py-1 font-medium text-(--foreground)"
+                    : "cursor-pointer rounded-full px-3 py-1 text-(--muted-foreground) transition-colors hover:text-(--foreground)"
+                }
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="relative w-full sm:w-64">
@@ -192,6 +228,7 @@ export function ComponentsCatalogClient({
         <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2 xl:grid-cols-3">
           {displayed.map((item) => {
             const isPro = isFlagshipPro(item.slug);
+            const isNew = isRecentlyAdded(item.addedAt);
             return (
               <article key={item.slug} className="gallery-card group">
                 <KokonutAIPreview slug={item.slug} compact />
@@ -200,6 +237,11 @@ export function ComponentsCatalogClient({
                     {item.name}
                   </h3>
                   <div className="flex shrink-0 items-center gap-1.5">
+                    {isNew && (
+                      <span className="rounded-full bg-emerald-500/12 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-emerald-600 uppercase dark:text-emerald-400">
+                        New
+                      </span>
+                    )}
                     {isPro && (
                       <span className="rounded-full bg-(--foreground)/[0.06] px-2 py-0.5 text-[10px] font-medium tracking-wide text-(--muted-foreground) uppercase">
                         Pro

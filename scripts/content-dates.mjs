@@ -74,6 +74,27 @@ function dirsIn(rel) {
     .map((e) => e.name);
 }
 
+/** Recursively collect repo-relative file paths under a directory. */
+function filesIn(rel) {
+  const abs = path.join(ROOT, rel);
+  if (!fs.existsSync(abs)) return [];
+  const results = [];
+  const stack = [rel];
+  while (stack.length > 0) {
+    const dirRel = stack.pop();
+    const dirAbs = path.join(ROOT, dirRel);
+    for (const entry of fs.readdirSync(dirAbs, { withFileTypes: true })) {
+      const childRel = `${dirRel}/${entry.name}`;
+      if (entry.isDirectory()) {
+        stack.push(childRel);
+      } else if (entry.isFile()) {
+        results.push(childRel);
+      }
+    }
+  }
+  return results;
+}
+
 function main() {
   const dates = fileDates();
   const out = {};
@@ -92,10 +113,16 @@ function main() {
     ...dirsIn("templates").map((d) => `templates/${d}`),
     ...dirsIn("src/app/tools").map((d) => `src/app/tools/${d}`),
 
+    /* Live flagship component source files (matched by sitemap.ts). */
+    ...filesIn("src/components/kokonut-ai"),
+
     /* Entries that live as records inside one file share that file's date.
        Coarse, but true: the file did change on that day. Per-entry precision
        would mean parsing `git log -L` line ranges, which breaks the first
        time a record moves. */
+    "src/lib/kokonut-ai-catalog.ts",
+    "src/lib/flagship-patterns.ts",
+    "src/lib/design-systems.ts",
     "src/lib/registry.ts",
     "src/lib/icon-guide.ts",
     "src/lib/resources.ts",
@@ -106,6 +133,8 @@ function main() {
     /* Index pages: each is its own route file. */
     "src/app/page.tsx",
     "src/app/components/page.tsx",
+    "src/app/chart-studio/page.tsx",
+    "src/app/design-systems/page.tsx",
     "src/app/patterns/page.tsx",
     "src/app/templates/page.tsx",
     "src/app/tools/page.tsx",

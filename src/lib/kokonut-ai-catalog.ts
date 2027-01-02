@@ -18,6 +18,8 @@ export interface KokonutAIComponent {
   group: FlagshipGroup;
   source: "bencho" | "kokonut" | "fancy";
   featured?: boolean;
+  /** ISO date (YYYY-MM-DD) when this component was shipped. Components with addedAt sort first in "newest" view. */
+  addedAt?: string;
 }
 
 export const FLAGSHIP_GROUPS: { key: FlagshipGroup; slug: string; description: string }[] = [
@@ -2079,6 +2081,35 @@ export const PRO_FLAGSHIP_SLUGS = new Set<string>([
 
 export function isFlagshipPro(slug: string): boolean {
   return PRO_FLAGSHIP_SLUGS.has(slug);
+}
+
+export function isRecentlyAdded(addedAt?: string, windowDays = 14): boolean {
+  if (!addedAt) return false;
+  const ts = Date.parse(addedAt);
+  if (Number.isNaN(ts)) return false;
+  const diffDays = (Date.now() - ts) / (1000 * 60 * 60 * 24);
+  return diffDays >= -1 && diffDays <= windowDays;
+}
+
+export function sortFlagshipComponents(
+  items: KokonutAIComponent[],
+  mode: "newest" | "featured" = "newest",
+): KokonutAIComponent[] {
+  if (mode === "featured") return items;
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => {
+      const aDate = a.item.addedAt ?? "";
+      const bDate = b.item.addedAt ?? "";
+      if (aDate && bDate) {
+        if (aDate !== bDate) return bDate.localeCompare(aDate);
+        return a.index - b.index;
+      }
+      if (aDate) return -1;
+      if (bDate) return 1;
+      return a.index - b.index;
+    })
+    .map((entry) => entry.item);
 }
 
 export const proFlagshipCount = kokonutAIComponents.filter((c) => PRO_FLAGSHIP_SLUGS.has(c.slug)).length;

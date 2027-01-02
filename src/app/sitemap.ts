@@ -25,12 +25,23 @@ function lastModified(key: string, fallback: Date): Date {
   return iso ? new Date(iso) : fallback;
 }
 
+function newestModified(keys: string[], fallback: Date): Date {
+  let best: Date | null = null;
+  for (const key of keys) {
+    const iso = (contentDates as Record<string, string>)[key];
+    if (!iso) continue;
+    const d = new Date(iso);
+    if (!best || d > best) best = d;
+  }
+  return best ?? fallback;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: BASE_URL, lastModified: lastModified("src/app/page.tsx", now), changeFrequency: "weekly", priority: 1 },
-    { url: `${BASE_URL}/components`, lastModified: lastModified("src/app/components/page.tsx", now), changeFrequency: "weekly", priority: 0.9 },
+    { url: BASE_URL, lastModified: newestModified(["src/app/page.tsx", "src/lib/kokonut-ai-catalog.ts"], now), changeFrequency: "weekly", priority: 1 },
+    { url: `${BASE_URL}/components`, lastModified: newestModified(["src/app/components/page.tsx", "src/lib/kokonut-ai-catalog.ts"], now), changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE_URL}/chart-studio`, lastModified: lastModified("src/app/chart-studio/page.tsx", now), changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/patterns`, lastModified: lastModified("src/app/patterns/page.tsx", now), changeFrequency: "weekly", priority: 0.8 },
     { url: `${BASE_URL}/design-systems`, lastModified: lastModified("src/app/design-systems/page.tsx", now), changeFrequency: "weekly", priority: 0.85 },

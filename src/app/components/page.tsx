@@ -11,8 +11,7 @@ import { ComponentsCatalogClient } from "@/components/component-page/components-
 
 export const metadata: Metadata = {
   title: "Interactive Motion & AI UI Components",
-  description:
-    "Explore 141 copy-ready React physics micro-interactions, Bencho blocks, shader backgrounds, and AI interface components powered by Motion.",
+  description: `Explore ${kokonutAIComponents.length} copy-ready React physics micro-interactions, Bencho blocks, shader backgrounds, and AI interface components powered by Motion.`,
 };
 
 export default function ComponentsPage() {
